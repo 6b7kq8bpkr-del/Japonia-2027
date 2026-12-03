@@ -36,7 +36,7 @@ export const BOOKINGS = [
     "id": "hanaori-bath-v5",
     "due": "2027-04-20",
     "when": "Przed pobytem, jeśli wybieracie wspólny onsen",
-    "what": "Zarezerwować dwie łaźnie kashikiri 6.05 około 16:30, po jednej na rodzinę",
+    "what": "Zarezerwować dwie łaźnie kashikiri 6.05 około 17:00, po jednej na rodzinę",
     "note": "Hanaori ma dwie prywatne łaźnie, więc obie rodziny mogą się kąpać jednocześnie. Według strony hotelu: 40 minut, {{hanaori.bath}} za łaźnię, czynne 15:00-22:00 i rano 7:00-9:30, rezerwacja online tylko dla gości; kiedy otwiera się zapis, trzeba zapytać recepcję (+81 460-83-8739). Bez opłaty za anulowanie według maila hotelu. Kąpiel kończy się co najmniej 30 minut przed kolacją. Na dziś nie planujemy publicznych kąpieli z dziećmi. Bez dostępnego kashikiri korzystamy z prywatnej wanny przy pokoju, bez wody termalnej."
   },
   {

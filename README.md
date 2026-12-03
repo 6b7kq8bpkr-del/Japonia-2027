@@ -63,3 +63,7 @@ Skrypt buduje, testuje i wdraża na Vercel; przerywa się na pierwszym błędzie
 
 ### Ochrona panelu prywatnego
 Na Vercel 26.11.2026 włączono regułę WAF „Ochrona prywatnych rezerwacji”: POST `/api/rezerwacje`, 10 żądań / 60 s na adres IP, powyżej limitu HTTP 429. Reguła działa na brzegu sieci, niezależnie od instancji funkcji; nie ogranicza przeglądania publicznej agendy. Status sprawdza `vercel firewall rules list`. Nie włączano płatnego planu ani dodatkowych usług.
+
+### Godziny odcinków
+- `data/odcinki.mjs` zawiera przejazdy i szacunki czasu. `data/korekty-czasow.mjs` stosuje korekty audytu przed eksportem przez `data/index.mjs`, synchronizując godziny kroków, mapy i odcinki. Wszystkie widoki korzystają z tych samych danych.
+- Karta odcinka pokazuje wyjazd i dotarcie; osobne kroki przyjazdu nie oznaczają ponownego naliczania jazdy. `route[6]` może zawierać przedział `departure` / `arrival` dla dojścia zależnego od wcześniejszego transportu.

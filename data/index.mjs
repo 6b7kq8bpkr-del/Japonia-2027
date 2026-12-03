@@ -1,3 +1,4 @@
+import {applyTimingCorrections} from './korekty-czasow.mjs';
 import {ODCINKI as RAW_ROUTES} from './odcinki.mjs';
 import {POKEMON} from './warianty.mjs';
 // Jedno wejście do danych: wczytuje pliki i podstawia fakty z fakty.mjs w miejsce {{kluczy}}.
@@ -12,6 +13,7 @@ export const fill = s => s.replace(/\{\{([a-z0-9.]+)(\|h)?\}\}/g, (m,k,h) => {
 });
 const deep = v => typeof v==='string' ? fill(v) : Array.isArray(v) ? v.map(deep)
   : (v && typeof v==='object') ? Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])) : v;
+applyTimingCorrections(dni.DAYS, dni.STEPX, RAW_ROUTES);
 export const DAYS = deep(dni.DAYS).map(d=>['2027-05-04','2027-05-05'].includes(d.date)?{...d,brief:{...d.brief,check:POKEMON.note+' '+d.brief.check}}:d);
 export const GEO = deep(dni.GEO), DAYRAIN = deep(dni.DAYRAIN), DAYCROWD = deep(dni.DAYCROWD);
 GEO['2027-05-05'] = POKEMON.maps.find(v=>v.id===POKEMON.state).points;

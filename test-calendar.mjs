@@ -23,6 +23,6 @@ for(const [id,fact] of [['nozomi51-cancel','n51.odj'],['nozomi6-cancel','n6.odj'
 for(const l of ics.split('\r\n'))assert(Buffer.byteLength(l)<=75,'RFC5545 folding');
 const form=readFileSync('rezerwacje.html','utf8');assert.match(form,/<form[^>]*action="\/api\/rezerwacje"[^>]*target="_top"/);
 for(const file of ['index.html','druk.html','days/2027-05-06.html'])assert(!/Pokoje w Japonii .*wymagają jeszcze potwierdzenia|Druga rodzina: pokój i warunki jej rezerwacji do potwierdzenia|rezerwacja nie jest jeszcze potwierdzona/.test(readFileSync(file,'utf8')));
-const day=DAYS.find(x=>x.date==='2027-05-03');assert.equal(day.tl.find(x=>x[1]==='Do Asakusy')[0],'16:00');
+const day=DAYS.find(x=>x.date==='2027-05-03');assert.equal(day.tl.find(x=>x[1]==='Wyjście z hotelu do Asakusy')[0],'16:00');
 assert.match(readFileSync('druk.html','utf8'),/Terminy i przypomnienia/);
 console.log('PASS: oddzielne płatności, strefy czasu, alarmy P7D, stałe UID, spójne statusy i wyjście formularza z ramki');

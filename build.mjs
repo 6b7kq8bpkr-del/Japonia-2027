@@ -221,7 +221,12 @@ function stepRoute(d,time,interactive=false){
   const [ride,walk,wait,note]=timing;
   const mins=range=>range[0]===range[1]?range[0]+' min':range.join('-')+' min';
   const total=[0,1].map(i=>ride[i]+walk[i]+wait[i]);
-  const duration='<div class="route-duration"><p><b>Orientacyjnie razem: '+mins(total)+'</b></p><p>Jazda: '+mins(ride)+' · Dojścia: '+mins(walk)+' · Oczekiwanie / przesiadki: '+mins(wait)+'</p><p class="note">'+esc(note)+'</p><p class="note">Szacunek planistyczny dla grupy, bez zwiedzania. Rozkłady, korki i kolejki mogą zmienić czas.</p></div>';
+  const start=time.split(':').reduce((a,v)=>a*60+Number(v),0);
+  const clock=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const arrival=r[6]?.arrival||(total[0]===total[1]?clock(start+total[0]):clock(start+total[0])+'-'+clock(start+total[1]));
+  const departure=r[6]?.departure||time;
+  const milestones='<p><b>Wyjazd / wyjście:</b> '+esc(departure)+' · <b>Dotarcie:</b> '+esc(arrival)+'</p>';
+  const duration='<div class="route-duration">'+milestones+'<p><b>Orientacyjnie razem: '+mins(total)+'</b></p><p>Jazda: '+mins(ride)+' · Dojścia: '+mins(walk)+' · Oczekiwanie / przesiadki: '+mins(wait)+'</p><p class="note">'+esc(note)+'</p><p class="note">Szacunek planistyczny dla grupy, bez zwiedzania. Rozkłady, korki i kolejki mogą zmienić czas.</p></div>';
   const travelmode=/Pieszo/.test(mode)?'walking':/taksów|samochod|van/i.test(mode)?'driving':'transit';
   const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode='+travelmode;
   const points=indices.map(i=>GEO[d.date][i]);
@@ -1240,7 +1245,7 @@ function niezbednikPage(){
       '<b>Buty zdejmujemy tam, gdzie wskazuje gospodarz lub oznaczenia</b>, szczególnie w tradycyjnych wnętrzach. Nie oznacza to zdejmowania butów na całym terenie świątyni.',
       '<b>W transporcie rozmawiamy cicho</b>, telefon wyciszony, bez rozmów telefonicznych w wagonie. Najpierw pozwalamy wysiąść, potem wchodzimy zgodnie z kolejką; plecak zdejmujemy w tłoku.',
       '<b>Posiłek na siedząco:</b> ekiben pasuje do dalekobieżnego shinkansena; w zatłoczonym metrze nie planujemy jedzenia. Na targu korzystajcie z miejsca wskazanego przez sprzedawcę.',
-      '<b>Kąpiele:</b> na dziś wybieramy wyłącznie prywatne, bez publicznych łaźni z dziećmi. Hanaori Deluxe ma prywatną wannę na świeżym powietrzu, ale bez wody termalnej. Bez dostępnego kashikiri zostaje wanna przy pokoju. Wspólny rodzinny onsen kashikiri wymaga osobnej rezerwacji (propozycja 6.05 około 16:30: dwie łaźnie naraz, po jednej na rodzinę, 40 minut, {{hanaori.bath}} za łaźnię). Nie jest jeszcze zamówiony.'])}
+      '<b>Kąpiele:</b> na dziś wybieramy wyłącznie prywatne, bez publicznych łaźni z dziećmi. Hanaori Deluxe ma prywatną wannę na świeżym powietrzu, ale bez wody termalnej. Bez dostępnego kashikiri zostaje wanna przy pokoju. Wspólny rodzinny onsen kashikiri wymaga osobnej rezerwacji (propozycja 6.05 około 17:00: dwie łaźnie naraz, po jednej na rodzinę, 40 minut, {{hanaori.bath}} za łaźnię). Nie jest jeszcze zamówiony.'])}
     ${seg('🛍️ Tax-free',[
       '<b>Od 1.11.2026 obowiązuje nowy system zwrotu</b>, więc dotyczy waszego wyjazdu. W sklepie tax-free okazujecie paszport i płacicie kwotę brutto; zwrot następuje po potwierdzeniu wywozu przez urząd celny, zgodnie z procedurą sklepu/operatora.',
       'Zachowajcie towary i dokumenty do kontroli przed wywozem, także przed oddaniem bagażu rejestrowanego. Nie zakładajcie automatycznej wypłaty gotówki na lotnisku. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00019.html" target="_blank" rel="noopener">Oficjalne zasady nowego systemu →</a>',
