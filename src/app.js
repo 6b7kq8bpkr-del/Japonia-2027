@@ -20,7 +20,7 @@ document.addEventListener('keydown',function(e){
 var bt=document.getElementById('totop');
 if(bt){addEventListener('scroll',function(){bt.classList.toggle('show',scrollY>500);});
   bt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});}
-var on=document.querySelector('.pills a.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'});
+var on=document.querySelector('.pills a.on'); if(on) on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-(on.parentElement.clientWidth-on.offsetWidth)/2;
 // scroll reveal (runs early so a later error can't leave sections hidden)
 (function(){
   var secs=[].slice.call(document.querySelectorAll('main>section'));
@@ -40,19 +40,6 @@ if(pg){var upd=function(){var h=document.documentElement,m=h.scrollHeight-h.clie
 var cd=document.getElementById('cd');
 var previewTime=new URLSearchParams(location.search).get('teraz'); var clockNow=previewTime?new Date(previewTime):new Date(); if(isNaN(clockNow))clockNow=new Date();
 if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-clockNow)/86400000));cd.textContent=days;}
-// home hero: parallax bg + fading scroll cue
-(function(){
-  var hbg=document.querySelector('.hero.home .hbg'), cue=document.querySelector('.scrollcue');
-  if(!hbg&&!cue) return;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, raf=null;
-  function frame(){ var y=scrollY||pageYOffset||0;
-    if(hbg&&!reduce) hbg.style.transform='translate3d(0,'+(y*0.22)+'px,0)';
-    if(cue) cue.style.opacity=Math.max(0,1-y/240);
-    raf=null;
-  }
-  addEventListener('scroll',function(){ if(raf==null) raf=requestAnimationFrame(frame); },{passive:true});
-  frame();
-})();
 (function(){
   var geoEl=document.getElementById('geo'); if(!geoEl) return;
   var btn=document.getElementById('mapActivate'), mapDiv=document.getElementById('map');
@@ -379,4 +366,45 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
   function check(){if(!navigator.serviceWorker.controller){show();return;}var channel=new MessageChannel();channel.port1.onmessage=function(e){state=e.data;channel.port1.close();show();};navigator.serviceWorker.controller.postMessage('offline-status',[channel.port2]);show();}
   if('serviceWorker' in navigator){navigator.serviceWorker.ready.then(check);navigator.serviceWorker.addEventListener('controllerchange',check);}else show();
   addEventListener('online',check);addEventListener('offline',show);document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+})();
+
+/* Filtrowanie etapów zachowuje daty, odnośniki i dostęp do pełnej trasy. Bez JS widać wszystkie dni. */
+(function(){
+  var filter=document.querySelector('.stage-filter'), list=document.getElementById('lista-dni');
+  if(!filter||!list)return;
+  var rows=Array.from(list.querySelectorAll('[data-stage]')), status=document.getElementById('filter-status');
+  var buttons=Array.from(filter.querySelectorAll('button')), back=document.getElementById('powrot');
+  filter.hidden=false;status.hidden=false;
+  function select(button){
+    var stage=button.dataset.stageFilter,count=0;
+    rows.forEach(function(row){row.hidden=stage!=='all'&&row.dataset.stage!==stage;if(!row.hidden)count++;});
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+    if(back)back.hidden=stage!=='all'&&stage!=='hakone';
+    status.textContent=button.textContent+' · '+count+' z '+rows.length+' dni programu';
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){select(b);});});
+  select(buttons[0]);
+})();
+
+/* Skróty sekcji zostają pod menu, niezależnie od szerokości ekranu i zawijania tekstu. */
+(function(){
+  var bar=document.querySelector('.topbar'),nav=document.querySelector('.section-nav');
+  if(!bar||!nav)return;
+  var links=Array.from(nav.querySelectorAll('a[href^="#"]'));
+  var sections=links.map(function(a){return document.getElementById(a.hash.slice(1));});
+  function sizing(){document.documentElement.style.setProperty('--topbar-height',bar.offsetHeight+'px');document.documentElement.style.setProperty('--section-nav-height',nav.offsetHeight+'px');}
+  function mark(){
+    var index=-1,edge=bar.offsetHeight+nav.offsetHeight+32;
+    sections.forEach(function(section,i){
+      if(!section)return;
+      // Mapa obok agendy nie przejmuje zaznaczenia przy przewijaniu planu.
+      if(innerWidth>1000&&['trasa','mapa'].includes(section.id)&&location.hash!==links[i].hash)return;
+      if(section.getBoundingClientRect().top<=edge)index=i;
+    });
+    links.forEach(function(a,i){if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  }
+  sizing();mark();addEventListener('hashchange',mark);
+  if('ResizeObserver' in window)new ResizeObserver(function(){sizing();mark();}).observe(bar);
+  addEventListener('resize',function(){sizing();mark();});
+  var pending=false;addEventListener('scroll',function(){if(pending)return;pending=true;requestAnimationFrame(function(){mark();pending=false;});},{passive:true});
 })();

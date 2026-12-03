@@ -133,15 +133,15 @@ const TIMING_NOTE = 'Wszystkie godziny są miejscowe. Loty według e-biletów; p
 const TABS = [['index.html','Agenda'],['atrakcje.html','Atrakcje'],['hotele.html','Hotele'],['niezbednik.html','Niezbędnik'],['pogoda.html','Przed wyjazdem'],['koszty.html','Koszty'],['decyzje.html','Przygotowania'],['druga-para.html','Druga rodzina'],['rezerwacje.html','Rezerwacje 🔒']];
 function nav(active,prefix){
   const link = (h,l) => `<a href="${prefix}${h}"${h===active?' class="on" aria-current="page"':''}>${l}</a>`;
-  const more = [...TABS.filter(([h])=>!['index.html','rezerwacje.html'].includes(h)),['loty.html','Loty'],['druk.html','Druk / PDF'],['pokaz.html','Prezentacja']];
-  return `<div class="topbar"><div class="navrow"><a class="brand" href="${prefix}index.html"><span class="bj" aria-hidden="true">日本</span>Japonia 2027<span class="bcode">27.04-08.05</span></a><nav class="tabs primary-nav" aria-label="Nawigacja główna">${link('index.html','Agenda')}${link('index.html#trasa','Mapa')}${link('rezerwacje.html','Rezerwacje')}<details class="nav-more"><summary${more.some(([h])=>h===active)?' class="on"':''}>Więcej</summary><div class="nav-menu">${more.map(([h,l])=>link(h,l)).join('')}</div></details></nav></div></div>`;
+  const more = [...TABS.filter(([h])=>!['index.html','rezerwacje.html','niezbednik.html'].includes(h)),['loty.html','Loty'],['druk.html','Druk / PDF'],['pokaz.html','Prezentacja']];
+  return `<div class="topbar"><div class="navrow"><a class="brand" href="${prefix}index.html"><span class="bj" aria-hidden="true">日本</span>Japonia 2027<span class="bcode">27.04-08.05</span></a><nav class="tabs primary-nav" aria-label="Nawigacja główna">${link('index.html','Agenda')}${link('index.html#trasa','Mapa')}${link('rezerwacje.html','Rezerwacje')}${link('niezbednik.html','Niezbędnik')}<details class="nav-more"><summary${more.some(([h])=>h===active)?' class="on"':''}>Więcej</summary><div class="nav-menu">${more.map(([h,l])=>link(h,l)).join('')}</div></details></nav></div></div>`;
 }
 function pills(curIdx){
   const items = DAYS.map((d,i)=>{
     const [dd] = d.dd.split(' ');
-    return `<a href="${d.date}.html"${(i===curIdx?' class="on" aria-current="date"':'')}><b>${i+1}</b><span>${d.date.slice(8,10)}.${d.date.slice(5,7)}</span></a>`;
+    return `<a href="${d.date}.html" aria-label="${esc('Dzień '+(i+1)+', '+d.dd+': '+d.title)}" title="${esc(d.title)}"${(i===curIdx?' class="on" aria-current="date"':'')}><b>${i+1}</b><span>${d.date.slice(8,10)}.${d.date.slice(5,7)}</span></a>`;
   }).join('');
-  return `<div class="pills">${items}</div>`;
+  return `<nav class="pills" aria-label="Wybierz dzień podróży">${items}</nav>`;
 }
 function shell({title,desc,prefix,active,inner,pillsIdx}){
   return `<!DOCTYPE html>
@@ -228,19 +228,18 @@ function dayPage(d,i){
   const mapModes=modes.length?'<div class="map-modes" role="group" aria-label="Widok mapy">'+modes.map((m,i)=>'<button type="button" data-map-mode="'+i+'" aria-pressed="'+(i===0)+'">'+m.label+'</button>').join('')+'</div><script type="application/json" id="geo-modes">'+JSON.stringify(modes)+'</script>':'';
   const gdir=geo.length?'https://www.google.com/maps/dir/'+geo.map(g=>g[0]+','+g[1]).join('/'):'#';
   const brief=d.brief;
-  const mapSec=geo.length?'<section id="mapa"><h2 class="stitle">Mapa dnia</h2><div class="card">'+mapModes+'<div class="maphold"><button class="mapbtn" id="mapActivate">Aktywuj mapę</button><div id="map" class="map"></div></div><ol class="maplegend">'+geo.map((g,i)=>'<li><span class="mn">'+(i+1)+'</span> '+g[2]+'</li>').join('')+'</ol><a class="gmap" href="'+gdir+'" target="_blank" rel="noopener">Otwórz punkty w Google Maps ↗</a><p class="note">Linia łączy punkty orientacyjnie. Google Maps może domyślnie wybrać samochód; ustawcie właściwy środek transportu i datę.</p><script type="application/json" id="geo">'+JSON.stringify(geo)+'</script></div></section>':'';
+  const mapSec=geo.length?'<section id="mapa"><h2 class="stitle">Mapa dnia</h2><div class="card">'+mapModes+'<div class="maphold"><button class="mapbtn" id="mapActivate">Aktywuj mapę</button><div id="map" class="map"></div></div><details class="map-points"><summary>Punkty na mapie</summary><ol class="maplegend">'+geo.map((g,i)=>'<li><span class="mn">'+(i+1)+'</span> '+g[2]+'</li>').join('')+'</ol></details><a class="gmap" href="'+gdir+'" target="_blank" rel="noopener">Otwórz punkty w Google Maps ↗</a><p class="note">Linia łączy punkty orientacyjnie. Google Maps może domyślnie wybrać samochód; ustawcie właściwy środek transportu i datę.</p><script type="application/json" id="geo">'+JSON.stringify(geo)+'</script></div></section>':'';
   const weather=WXGEO[d.date]||geo[0];
   const inner = '<header class="hero kb day-hero"><div class="hbg"><div class="hbg-img" style="background:'+heroBg(d.city,DAYIMG[d.date])+'"></div></div><div class="hero-inner">'+
     '<p class="eyebrow">Dzień '+(i+1)+' z '+DAYS.length+' · '+d.dow+' · '+d.dd+'</p><h1>'+d.title+'</h1><p class="lead">'+d.lead+'</p></div></header>'+
     '<nav class="section-nav" aria-label="Skróty tego dnia"><a href="#skrot">W minutę</a><a href="#plan">Godziny</a><a href="#mapa">Mapa</a><a href="#warunki">Plan B</a><a href="#nocleg">Nocleg</a><a href="../rezerwacje.html">Bilety 🔒</a></nav>'+
     '<section id="skrot" class="day-brief"><h2 class="stitle">Ten dzień w minutę</h2><div class="brief-stats"><div><span>Start</span><b>'+brief.start+'</b></div><div><span>Koniec</span><b>'+brief.end+'</b></div><div><span>Tempo podstawowe</span><b class="pace '+d.level+'">'+LEVEL_LABEL[d.level]+'</b></div></div>'+
     '<p class="brief-focus">'+brief.focus+'</p><dl class="brief-rules"><div><dt>Chronimy</dt><dd>'+brief.must+'</dd></div><div><dt>Można odpuścić</dt><dd>'+brief.cut+'</dd></div><div class="guard"><dt>Sprawdź</dt><dd>'+brief.check+'</dd></div></dl></section>'+
-    '<section id="plan"><div class="section-heading"><h2 class="stitle">Godzina po godzinie</h2><button class="reset" type="button" id="timelineToggle" aria-expanded="false">Rozwiń szczegóły</button></div><p class="note timing-note">'+TIMING_NOTE+'</p><div class="card"><ul class="tline" data-date="'+d.date+'">'+tl+'</ul></div></section>'+
+    '<div class="day-workspace"><section id="plan"><div class="section-heading"><h2 class="stitle">Godzina po godzinie</h2><button class="reset" type="button" id="timelineToggle" aria-expanded="false">Rozwiń szczegóły</button></div><p class="note timing-note">'+TIMING_NOTE+'</p><div class="card"><ul class="tline" data-date="'+d.date+'">'+tl+'</ul></div></section>'+mapSec+'</div>'+
     '<section id="warunki"><h2 class="stitle">Gdy warunki się zmienią</h2><div class="dayflag rain"><b>Plan B:</b> '+(DAYRAIN[d.date]||brief.cut)+'</div>'+
     (DAYCROWD[d.date]?'<div class="dayflag"><b>Tłum i tempo:</b> '+DAYCROWD[d.date]+'</div>':'')+
     (weather?'<div class="dayflag wxday" data-date="'+d.date+'" data-la="'+weather[0]+'" data-lo="'+weather[1]+'" style="display:none"></div>':'')+
     (d.pc?'<details class="card option-detail"><summary>'+d.pc.q+'</summary>'+d.pc.opts.map(o=>'<p><b>'+o[0]+'</b><br>Za: '+o[1]+'.<br>Przeciw: '+o[2]+'.</p>').join('')+'</details>':'')+'</section>'+
-    mapSec+
     '<section id="nocleg"><h2 class="stitle">Gdzie śpimy</h2>'+
     (H?'<div class="card"><b>'+H.name+'</b><p>'+H.stay+'</p><p class="note">'+H.cancel+'</p>'+hotelStatus(H.id)+'<div class="linklist"><a href="../hotele.html#'+H.id+'">Pokój i rezerwacja</a><a href="'+gmapsQ(H.mapsq||H.name)+'" target="_blank" rel="noopener">Dojazd w Google Maps ↗</a></div></div>':'<div class="card">'+(d.date==='2027-04-28'?'Noc w samolocie do Japonii.':'Noc w podróży powrotnej; lądowanie WAW 8 maja o {{lot.waw.przylot}}.')+'</div>')+'</section>'+
     '<section><h2 class="stitle">Przydatne na miejscu</h2><div class="card"><ul class="tips">'+d.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="linklist" style="margin-top:1rem">'+d.links.map(l=>'<a href="../atrakcje.html#'+l.id+'">'+l.label+'</a>').join('')+'</div></div></section>'+
@@ -271,12 +270,13 @@ function indexPage(){
   const CITYNAME={tokio:'Tokio',hakone:'Hakone',kioto:'Kioto',nara:'Nara',osaka:'Osaka',abudhabi:'Abu Zabi'};
   const DOW3={'poniedziałek':'pon','wtorek':'wt','środa':'śr','czwartek':'czw','piątek':'pt','sobota':'sob','niedziela':'nd'};
   const cards = DAYS.map((d,i)=>{const it=DAYINT[d.date]; const [dnum,mon]=d.dd.split(' '); const mm=mon.startsWith('kw')?'04':'05';
-    return `<li><a href="days/${d.date}.html">
+    const stage = i<2?'abudhabi':i<6?'kioto':i<9?'tokio':'hakone';
+    return `<li data-stage="${stage}"><a href="days/${d.date}.html">
     <span class="tt-n">${String(i+1).padStart(2,'0')}</span>
     <span class="tt-date"><b>${dnum}.${mm}</b><i>${DOW3[d.dow]||d.dow}</i></span>
     <span class="tt-city" style="--c:rgb(${CITY[d.city].c1})">${CITYNAME[d.city]||d.city}</span>
     <span class="tt-title">${d.title}<small>${d.brief.start} · ${intLbl[it[0]]}${['2027-04-29','2027-05-07'].includes(d.date)?' (podróż)':''}</small></span>
-    ${it?`<span class="tt-int ${it[0]}" title="${intLbl[it[0]]} dzień" aria-label="${intLbl[it[0]]} dzień"></span>`:'<span></span>'}
+    ${it?`<span class="tt-int ${it[0]}" aria-hidden="true"></span>`:'<span></span>'}
     <img class="tt-img" src="${small(DAYIMG[d.date])}" alt="" width="88" height="56" loading="${i<3?'eager':'lazy'}" decoding="async">
   </a></li>`;}).join('');
   const quick = `<div class="lines">
@@ -293,49 +293,52 @@ function indexPage(){
   const inner = `
   <section id="dzis" class="today" hidden aria-live="polite"></section>
   <script type="application/json" id="terminy-data">${JSON.stringify({terminy:DEADLINES.map(d=>({d:d.date,l:d.label,t:d.title,h:d.href,taskIds:d.taskIds})),sprawy:BOOKINGS.filter(b=>b.due&&!/^✅/.test(b.when)).map(b=>({id:b.id,w:b.what,due:b.due,from:b.from||null}))}).replace(/</g,'\\u003c')}</script>
-  <header class="hero home">
+  <header class="hero home journey-cover">
     <div class="hbg"><div class="hbg-img" style="background-image:url('${IMG.fuji}')"></div></div>
     <div class="hgrad"></div>
     <div class="hero-inner">
-      <p class="eyebrow">Przewodnik dwóch rodzin · 7 osób · 11 dni programu + powrót · Narita → Kioto → Tokio → Hakone</p>
+      <p class="eyebrow">27 kwietnia - 8 maja · dwie rodziny · jeden wspólny plan</p>
       <h1>Japonia 2027</h1>
-      <p class="lead">27 kwietnia - 8 maja 2027. Noc w Abu Zabi, cztery noce w Kioto z dniem w Narze, trzy w Tokio i prywatna kąpiel w Hakone. Jelenie w Narze, Złoty Pawilon, herbata KOTO i czas na odpoczynek. Powrót do Warszawy 8 maja o {{lot.waw.przylot}}.</p>
-      <div class="chips"><span class="chip hanko">Bilety kupione dla 7 osób</span><span class="chip">stopover: voucher drugiej rodziny w toku</span><span class="chip">8 nocy w Japonii</span><span class="chip">Dzień Dziecka w Tokio</span><span class="chip">ryokan nad jeziorem</span></div>
+      <p class="lead">Bramy Kioto, energia Tokio i spokojny finał nad jeziorem. Nasza Japonia, z miejscem na zachwyt i odpoczynek.</p>
+      <div class="hero-actions"><a class="hero-primary" href="#dni">Odkryj plan dzień po dniu <span aria-hidden="true">↘</span></a><a href="#trasa">Zobacz trasę ↗</a></div>
+      <div class="cover-caption">7 osób · 8 nocy w Japonii · własne tempo</div>
     </div>
     <div class="scrollcue" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   </header>
-  <section id="pilnuj" class="watch" hidden></section>
+  <nav class="route-ribbon" aria-label="Etapy podróży">
+    <a href="days/2027-04-27.html"><small>27-28 kwietnia</small><b>Abu Zabi</b><span>Przystanek w drodze</span></a>
+    <a href="days/2027-04-29.html"><small>29 kwietnia - 2 maja</small><b>Kioto i Nara</b><span>Świątynie, herbata, jelenie</span></a>
+    <a href="days/2027-05-03.html"><small>3-5 maja</small><b>Tokio</b><span>Sumo i urodziny Marcela</span></a>
+    <a href="days/2027-05-06.html"><small>6-7 maja</small><b>Hakone</b><span>Jezioro i prywatna kąpiel</span></a>
+  </nav>
   <script type="application/json" id="agenda">${JSON.stringify(DAYS.map(d=>({d:d.date,t:d.title,dd:d.dow+' '+d.dd,hotel:d.stay,transport:d.tl.filter(x=>/pociąg|Shinkansen|Nozomi|Kodama|Romancecar|Narita Express|transfer|lotnisko/i.test(x[1])).map(x=>[x[0],x[1]]),s:d.tl.map(([time,title])=>[time,title])}))).replace(/</g,'\\u003c')}</script>
 
-  <section class="statband" aria-label="Podróż w liczbach">
-    <div class="stt hl"><b id="cd">—</b><span>dni do wylotu</span></div>
-    <div class="stt"><b>11</b><span>dni programu</span></div>
-    <div class="stt"><b>3</b><span>bazy w Japonii</span></div>
-    <div class="stt"><b>8</b><span>nocy w Japonii</span></div>
-    <div class="stt"><b>7</b><span>osób we wspólnej podróży</span></div>
-  </section>
-
-  ${readiness()}
-  <nav class="section-nav" aria-label="Skróty agendy"><a href="#dni">Dni</a><a href="#trasa">Mapa Japonii</a><a href="#terminy">Terminy</a><a href="#hotelowe-chwile">Hotele</a><a href="druk.html">Druk / PDF</a></nav>
+  <nav class="section-nav" aria-label="Skróty agendy"><a href="#dni">Dzień po dniu</a><a href="#trasa">Mapa</a><a href="#terminy">Terminy</a><a href="#hotelowe-chwile">Hotele</a><a href="druk-skrot.html">Plan do druku ↗</a></nav>
+  <div class="planner-layout">
   <section id="dni">
-    <h2 class="stitle">Dzień po dniu</h2>
-    <p class="lead-p">Każdy dzień zaczyna się krótkim podsumowaniem: po co jedziemy, co chronimy i co można odpuścić. Dalej są godziny, mapa, nocleg i plan B. W Golden Week rezerwacje wymagają wyprzedzenia; oba duże przejazdy kolejowe wypadają w tym okresie.</p>
-    <ol class="tt">${cards}</ol><div class="return-note" id="powrot"><b>8 maja · sobota · {{lot.waw.przylot}}</b><span>Lądowanie w Warszawie. Spokojny powrót do domu i weekend na odpoczynek.</span></div>
+    <div class="section-heading"><div><p class="eyebrow">11 dni programu + powrót</p><h2 class="stitle">Dzień po dniu</h2></div><span class="departure-count"><b id="cd">—</b> dni do wylotu</span></div>
+    <p class="lead-p">Wybierz dzień, aby zobaczyć godziny, mapę, nocleg i plan B. Każdy ma swój najważniejszy punkt i przestrzeń na zmianę zdania.</p>
+    <div class="stage-filter" role="group" aria-label="Filtruj dni według etapu" hidden>
+      ${[['all','Cała podróż'],['abudhabi','Abu Zabi'],['kioto','Kioto i Nara'],['tokio','Tokio'],['hakone','Hakone']].map(([id,label])=>`<button type="button" data-stage-filter="${id}" aria-pressed="${id==='all'}" aria-controls="lista-dni">${label}</button>`).join('')}
+    </div><p class="filter-status" id="filter-status" role="status" aria-live="polite" hidden></p>
+    <ol class="tt" id="lista-dni">${cards}</ol><div class="return-note" id="powrot"><b>8 maja · sobota · {{lot.waw.przylot}}</b><span>Lądowanie w Warszawie. Spokojny powrót do domu i weekend na odpoczynek.</span></div>
     <p class="note" style="margin-top:0.75rem">Znacznik przy wierszu to obciążenie dnia: <b style="color:var(--success)">●</b> lekki · <b style="color:var(--warn)">●</b> średni · <b style="color:var(--hanko)">●</b> intensywny. Zaplecze planu: <a href="decyzje.html">Przygotowania</a>.</p>
   </section>
 
-  <section id="trasa">
-    <h2 class="stitle">Nasza trasa po Japonii</h2>
-    <p class="lead-p">Cała podróż na jednej mapie: z Narity shinkansenem do Kioto (cztery noce), 1.05 wycieczka do Nary i powrót do tej samej bazy, potem Tokio (trzy noce), Hakone i lotnisko. 2.05 w Kioto: Złoty Pawilon i herbata KOTO. Osaka i Arashiyama pozostają alternatywami, nie dodatkowymi dniami. Abu Zabi jest poza tą mapą.</p>
+  <section id="trasa" class="route-aside">
+    <p class="eyebrow">Cała trasa · Japonia</p><h2 class="stitle">Zorientuj się w podróży</h2>
+    <p class="lead-p">Kioto 4 noce → Tokio 3 noce → Hakone 1 noc. Nara to wycieczka z Kioto, bez zmiany hotelu. Abu Zabi jest poza tą mapą.</p>
     <div class="card">
       <div class="maphold"><button class="mapbtn" id="mapActivate">🗺️ Aktywuj mapę</button><div id="map" class="map"></div></div>
-      <ol class="maplegend">${JPSTOPS.map(s=>`<li>${s[2]}</li>`).join('')}</ol>
+      <details class="map-points"><summary>Przystanki i przejazdy</summary><ol class="maplegend">${JPSTOPS.map(s=>`<li>${s[2]}</li>`).join('')}</ol></details>
       <a class="gmap" href="https://www.google.com/maps/dir/Narita+Airport/Kyoto,+Japan/Tokyo,+Japan/Hakone,+Kanagawa/Narita+Airport" target="_blank" rel="noopener">📍 Otwórz trasę w Google Maps ↗</a>
       <p class="note" style="margin-top:0.375rem">Linia jest schematem, nie przebiegiem torów. Nara to wypad z Kioto bez zmiany hotelu; po Hakone wracacie przez Odawarę i Shinagawę na Naritę. Dokładne wejścia do hoteli otwierajcie z ich kart.</p>
       <script type="application/json" id="geo">${JSON.stringify(JPSTOPS)}</script><script type="application/json" id="geo-route">${JSON.stringify(JPROUTE)}</script>
     </div>
   </section>
 
+  </div>
+  ${readiness()}
   <section id="siodemka"><h2 class="stitle">Jak podróżujemy w siódemkę</h2><div class="card"><ul class="tips">
       <li><b>Dwie rodziny, loty i shinkanseny kupione.</b> Loty i oba długie przejazdy kolejowe są kupione dla obu rodzin. Pociągi drugiej rodziny są osobnymi rezerwacjami na naszym koncie SmartEX. Hotele w Japonii są potwierdzone dla obu rodzin; voucher stopover drugiej rodziny pozostaje do otrzymania. Wspólne bilety na atrakcje kupuje jedna osoba.</li>
       <li><b>Taksówka zabiera cztery osoby.</b> Siedem osób to dwa samochody: minivany i duże auta z aplikacji mieszczą najwyżej sześć. Jedno auto dla wszystkich to tylko dziewięcioosobowy van zamówiony wcześniej. Tam, gdzie się da, jedziemy metrem, pociągiem albo autobusem.</li>
@@ -347,7 +350,8 @@ function indexPage(){
       <li><b>Każda rodzina ma swoje terminy.</b> Rezerwacje hoteli drugiej rodziny mają własne terminy bezpłatnego anulowania; sprawdzajcie je w jej potwierdzeniach, nie w naszych.</li>
       <li><b>Rozdzielamy się, gdy zainteresowania się różnią.</b> Popołudnie 2.05, zakupy w Harajuku 4.05 i Kiyomizu po sjeście 30.04 to naturalne momenty na dwa tempa.</li>
     </ul></div></section>
-  <section id="terminy"><h2 class="stitle">Najważniejsze terminy</h2><p class="lead-p">Strona odlicza dni do każdego terminu, a najbliższy pokazuje pod zdjęciem głównym. Żeby telefon przypomniał o nich sam, <a href="terminy.ics">dodajcie terminy do kalendarza</a> (osobne płatności, godziny sprzedaży i przypomnienia tydzień przed anulowaniem). Stan zestawienia: ${TRIP.reviewed}. Importujcie do osobnego kalendarza „Japonia 2027” i włączcie powiadomienia. Jeśli macie starszy import, zastąpcie go nowym w tym osobnym kalendarzu, żeby nie zdublować terminów. Plik nie synchronizuje się automatycznie; nie usuwa się innych kalendarzy.</p>${deadlineList('',true)}</section>
+  <section id="pilnuj" class="watch" hidden></section>
+  <section id="terminy"><h2 class="stitle">Najważniejsze terminy</h2><p class="lead-p">Strona odlicza dni do każdego terminu, a najbliższy wyróżnia nad listą. Żeby telefon przypomniał o nich sam, <a href="terminy.ics">dodajcie terminy do kalendarza</a> (osobne płatności, godziny sprzedaży i przypomnienia tydzień przed anulowaniem). Stan zestawienia: ${TRIP.reviewed}. Importujcie do osobnego kalendarza „Japonia 2027” i włączcie powiadomienia. Jeśli macie starszy import, zastąpcie go nowym w tym osobnym kalendarzu, żeby nie zdublować terminów. Plik nie synchronizuje się automatycznie; nie usuwa się innych kalendarzy.</p>${deadlineList('',true)}</section>
   ${hotelHighlights()}
   <section>
     <h2 class="stitle">Przewodnik</h2>
