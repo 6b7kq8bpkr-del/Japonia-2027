@@ -1,3 +1,4 @@
+import {appsGuide} from './data/aplikacje.mjs';
 import {POKEMON} from './data/warianty.mjs';
 import budget from './data/budget.cjs';
 import rail from './lib/rail.cjs';
@@ -784,6 +785,7 @@ function drukPage(){
 
   <section class="pg" id="dwie-rodziny"><h2>Podróżujemy razem</h2><p>${GROUP_RULE}</p><p>${TIMING_NOTE}</p><p>Loty, trzy shinkanseny i hotele w Japonii są zarezerwowane dla obu rodzin. Miejsca w pociągach będą potwierdzone bliżej podróży. Pozostałe przejazdy i atrakcje wymagają rezerwacji.</p><p>Potwierdzenia, terminy płatności i rozliczenia: prywatna zakładka na stronie, dostępna po podaniu hasła.</p></section>
   ${days}
+  <section class="pg apps-print">${appsGuide()}</section>
   <section class="pg preparation"><h2>Przed wyjazdem: rezerwacje i przygotowanie</h2><p class="note">Koordynator wspólnych rezerwacji pilnuje atrakcji i przejazdów dla siedmiu osób; każda rodzina swoich dokumentów, płatności i bagażu. Ustalcie konkretne osoby w grupie. Poniżej pełne wskazówki do kroków z agendy.</p>${preparation}</section>
   <section class="pg deadlines-print"><h2>Terminy i przypomnienia</h2><p>Stan ${TRIP.reviewed}. Godziny w opisach wskazują strefę czasową. Osobne płatności i anulowania obu rodzin; kwoty i numery pozostają w zakładce prywatnej.</p><p><a href="https://japonia-2027.vercel.app/terminy.ics">Pobierz kalendarz</a>. Anulowanie hoteli i przegląd shinkansenów mają alarm tydzień wcześniej. Sam wydruk nie wysyła przypomnień.</p><table class="agenda"><thead><tr><th>Termin</th><th>Co zrobić</th></tr></thead><tbody>${DEADLINES.map(d=>`<tr><td>${d.label}</td><td><b>${d.title}</b><span class="dsc">${d.text}</span></td></tr>`).join('')}</tbody></table></section>
 
@@ -1213,10 +1215,10 @@ function niezbednikPage(){
       '<b>W transporcie rozmawiamy cicho</b>, telefon wyciszony, bez rozmów telefonicznych w wagonie. Najpierw pozwalamy wysiąść, potem wchodzimy zgodnie z kolejką; plecak zdejmujemy w tłoku.',
       '<b>Posiłek na siedząco:</b> ekiben pasuje do dalekobieżnego shinkansena; w zatłoczonym metrze nie planujemy jedzenia. Na targu korzystajcie z miejsca wskazanego przez sprzedawcę.',
       '<b>Kąpiele:</b> na dziś wybieramy wyłącznie prywatne, bez publicznych łaźni z dziećmi. Hanaori Deluxe ma prywatną wannę na świeżym powietrzu, ale bez wody termalnej. Bez dostępnego kashikiri zostaje wanna przy pokoju. Wspólny rodzinny onsen kashikiri wymaga osobnej rezerwacji (propozycja 6.05 około 16:30: dwie łaźnie naraz, po jednej na rodzinę, 40 minut, {{hanaori.bath}} za łaźnię). Nie jest jeszcze zamówiony.'])}
-    ${seg('🛍️ Tax-free i aplikacje',[
+    ${seg('🛍️ Tax-free',[
       '<b>Od 1.11.2026 obowiązuje nowy system zwrotu</b>, więc dotyczy waszego wyjazdu. W sklepie tax-free okazujecie paszport i płacicie kwotę brutto; zwrot następuje po potwierdzeniu wywozu przez urząd celny, zgodnie z procedurą sklepu/operatora.',
       'Zachowajcie towary i dokumenty do kontroli przed wywozem, także przed oddaniem bagażu rejestrowanego. Nie zakładajcie automatycznej wypłaty gotówki na lotnisku. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00019.html" target="_blank" rel="noopener">Oficjalne zasady nowego systemu →</a>',
-      'Warto mieć: <b>Google Maps</b>, <b>Google Translate</b> (tłumaczy menu aparatem — bardzo się przydaje), <b>Navitime</b> lub Japan Travel do połączeń kolejowych.'])}
+      'Przygotowanie telefonu: <a href="#aplikacje">lista aplikacji i instrukcja Suica krok po kroku</a>.'])}
     ${seg('🗣️ Pięć zwrotów, które załatwiają 90% sytuacji',[
       '<i lang="ja">Sumimasen</i> (すみません) — „przepraszam / przepraszam, czy mogę…" — uniwersalne zagajenie.',
       '<i lang="ja">Arigatō gozaimasu</i> (ありがとうございます) — „dziękuję" w formie grzecznej.',
@@ -1225,6 +1227,7 @@ function niezbednikPage(){
       '<i lang="ja">Kore o kudasai</i> (これをください) — „poproszę to" (wskazując palcem — działa zawsze).'])}
   </section>
 
+  <section id="aplikacje">${appsGuide()}</section>
   <section id="nadgryzieni">
     <h2 class="stitle">Z podcastu do naszego planu</h2>
     <p class="lead-p">Nadgryzieni 512: Japonia. Na podstawie automatycznej transkrypcji odcinka ze stycznia 2025, z weryfikacją zasad operatorów 3.12.2026. Wskazówki dopasowane do siedmiu osób, naszych biletów i późniejszych poranków.</p>
