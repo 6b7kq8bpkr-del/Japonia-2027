@@ -6,7 +6,7 @@ const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=requ
  assert.equal(B.total(B.OUR_HOTELS),500443);
  const pairs=[['29.04','n51.odj','n51.przyj'],['3.05','n6.odj','n6.przyj'],['7.05','kodama.odj','kodama.przyj']];
  for(const [date,start,end] of pairs){const row=railRows.find(r=>r[0]===date&&/Nozomi|Kodama/.test(r[2]));assert(row[2].includes(F[start])&&row[2].includes(F[end]));assert.equal(row[3],'done');}
- assert(railRows.find(r=>r[0]==='1.05'&&r[1]==='Kintetsu-Nara → Kioto')[5].includes('15:30'));
+ assert(railRows.find(r=>r[0]==='1.05'&&r[1]==='Kintetsu-Nara → Kioto')[5].includes('16:35'));
  assert(BOOKINGS.find(b=>b.id==='hanaori-transfer-v5').when.includes('20.04'));
  assert(DEADLINES.some(d=>d.id==='hanaori-transfer-reconfirm'&&d.utc==='2027-05-06T07:00:00Z'));
  for(const d of DAYS){for(const file of ['days/'+d.date+'.html','druk.html','druk-skrot.html','pokaz.html']){
