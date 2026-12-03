@@ -1,3 +1,4 @@
+import {ODCINKI as RAW_ROUTES} from './odcinki.mjs';
 import {POKEMON} from './warianty.mjs';
 // Jedno wejście do danych: wczytuje pliki i podstawia fakty z fakty.mjs w miejsce {{kluczy}}.
 import {F} from './fakty.mjs';
@@ -18,3 +19,5 @@ export const STEPX = Object.fromEntries(Object.entries(dni.STEPX).map(([d,o])=>[
 export const BOOKINGS = deep(sprawy.BOOKINGS).map(b=>({...b,owner:b.owner||(/paszport|ubezpieczenie|płatności|internet|IC|kalendarz/i.test(b.what)?'Każda rodzina':'Koordynator wspólnych rezerwacji')})), DEADLINES = deep(sprawy.DEADLINES).sort((a,b)=>a.date.localeCompare(b.date));
 export const HOTELS = deep(hotele.HOTELS);
 export {F};
+
+export const ODCINKI = Object.fromEntries(Object.entries(RAW_ROUTES).map(([d,o])=>[d,Object.fromEntries(Object.entries(o).map(([k,v])=>[fill(k),deep(v)]))]));

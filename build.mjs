@@ -14,7 +14,7 @@ import {ZDJECIA} from './data/zdjecia.mjs';
 import {PYTANIA, PYTANIA_OGOLNE} from './data/pytania.mjs';
 import {PRACTICAL_UPDATES, PODCAST} from './data/praktyka.mjs';
 import {CENY, DP_DECYZJE, DP_KUPIONE} from './data/druga-para.mjs';
-import {DAYS, GEO, DAYRAIN, DAYCROWD, STEPX, BOOKINGS, DEADLINES, HOTELS, fill} from './data/index.mjs';
+import {DAYS, GEO, DAYRAIN, DAYCROWD, STEPX, ODCINKI, BOOKINGS, DEADLINES, HOTELS, fill} from './data/index.mjs';
 /* Każda strona HTML przechodzi przez fill(): tokeny {{klucz}} z szablonów zamieniają się na fakty z data/fakty.mjs. */
 const page = (file, html) => fs.writeFileSync(DIR + '/' + file, fill(html));
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -213,23 +213,33 @@ function dayMeta(d){
     <p class="note" style="margin-top:0.375rem">Katalog orientacyjny. Przed zakupem sprawdźcie cenę według wieku dzieci w dniu wizyty, godziny oraz warunki u operatora. Marcel kończy 13 lat 5 maja.</p>
   </section>` : '';
 }
+// Jeden opis odcinka dla strony, prezentacji i PDF. Link nie zakłada lokalizacji użytkownika.
+function stepRoute(d,time,interactive=false){
+  const r=ODCINKI[d.date]?.[time];
+  if(!r)return '';
+  const [from,to,mode,purpose,indices]=r;
+  const travelmode=/Pieszo/.test(mode)?'walking':/taksów|samochod|van/i.test(mode)?'driving':'transit';
+  const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode='+travelmode;
+  const points=indices.map(i=>GEO[d.date][i]);
+  return '<div class="step-route"><p class="route-caption">Odcinek podróży</p><p class="route-path"><b>'+esc(from)+'</b> → <b>'+esc(to)+'</b></p><p><b>Jak:</b> '+esc(mode)+'</p><p><b>Cel:</b> '+esc(purpose)+'</p><div class="steptools"><a href="'+esc(url)+'" target="_blank" rel="noopener">Trasa w Google Maps ↗</a><a href="'+gmapsQ(to)+'" target="_blank" rel="noopener">Miejsce docelowe ↗</a>'+(interactive&&points.length?'<button type="button" class="step-focus" data-points="'+esc(JSON.stringify(points))+'" data-label="'+esc(from+' → '+to)+'">Zobacz odcinek na mapie dnia</button>':'')+'</div><p class="note">Google Maps wyznacza aktualne połączenia. Ustaw datę podróży; obowiązują pociąg i godzina z biletu.</p></div>';
+}
 function dayPage(d,i){
   const prefix='../', prev=DAYS[i-1], next=DAYS[i+1], H=HOTELS.find(h=>h.id===d.stay);
   const metadata=dayMeta(d);
   // Krok: opis „na miejscu”, pod nim link do mapy i kartka dla taksówkarza (STEPX), na końcu zwijane „Przed wyjazdem”.
   const stepExtra=(time,pre)=>{ const x=(STEPX[d.date]||{})[time]||{};
-    return (x.map?'<p class="steptools"><a href="'+gmapsQ(x.map)+'" target="_blank" rel="noopener">Pokaż na mapie ↗</a></p>':'')+
+    return (x.map&&!ODCINKI[d.date]?.[time]?'<div class="step-place"><b>Miejsce:</b> '+esc(x.map)+'<p class="steptools"><a href="'+gmapsQ(x.map)+'" target="_blank" rel="noopener">Otwórz to miejsce w Google Maps ↗</a></p></div>':'')+
       (x.taxi?'<div class="taxi"><p class="taxi-k">Pokaż kierowcy taksówki</p><p class="taxi-jp" lang="ja">'+x.taxi[0]+'<small>'+x.taxi[1]+'</small></p><p class="taxi-req" lang="ja">ここまでお願いします。</p><p class="taxi-pl">'+x.taxi[2]+'. Zdanie pod spodem znaczy: „Proszę nas tu zawieźć”.</p></div>':'')+
       (pre?'<details class="pre"><summary>Przed wyjazdem</summary><p class="d">'+pre+'</p></details>':''); };
   const tl=d.tl.map(([time,title,desc,kind,pre])=>'<li id="krok-'+time.replace(/[^0-9]/g,'')+'" class="'+(kind||'plan')+'"><div class="tm">'+time.replace('8.05 ','8.05<br>')+'</div><div class="bd">'+
-    (desc?'<details class="event"><summary><span class="h">'+title+'</span>'+(kind?'<span class="event-tag '+kind+'">'+ITEM_LABEL[kind]+'</span>':'')+'</summary><p class="d">'+desc+'</p>'+stepExtra(time,pre)+'</details>':'<p class="h">'+title+'</p>')+'</div></li>').join('');
+    (desc?'<details class="event"><summary><span class="h">'+title+'</span>'+(kind?'<span class="event-tag '+kind+'">'+ITEM_LABEL[kind]+'</span>':'')+'</summary>'+stepRoute(d,time,true)+'<p class="d">'+desc+'</p>'+stepExtra(time,pre)+'</details>':'<p class="h">'+title+'</p>')+'</div></li>').join('');
   const fullGeo=GEO[d.date]||[];
   const modes=d.date==='2027-05-06'?[{id:'local',label:'Na miejscu w Hakone',points:fullGeo.slice(1)},{id:'arrival',label:'Dojazd z Tokio',points:fullGeo}]:d.date==='2027-05-05'?POKEMON.maps:[];
   const geo=modes.length?modes[0].points:fullGeo;
   const mapModes=modes.length?'<div class="map-modes" role="group" aria-label="Widok mapy">'+modes.map((m,i)=>'<button type="button" data-map-mode="'+i+'" aria-pressed="'+(i===0)+'">'+m.label+'</button>').join('')+'</div><script type="application/json" id="geo-modes">'+JSON.stringify(modes)+'</script>':'';
   const gdir=geo.length?'https://www.google.com/maps/dir/'+geo.map(g=>g[0]+','+g[1]).join('/'):'#';
   const brief=d.brief;
-  const mapSec=geo.length?'<section id="mapa"><h2 class="stitle">Mapa dnia</h2><div class="card">'+mapModes+'<div class="maphold"><button class="mapbtn" id="mapActivate">Aktywuj mapę</button><div id="map" class="map"></div></div><details class="map-points"><summary>Punkty na mapie</summary><ol class="maplegend">'+geo.map((g,i)=>'<li><span class="mn">'+(i+1)+'</span> '+g[2]+'</li>').join('')+'</ol></details><a class="gmap" href="'+gdir+'" target="_blank" rel="noopener">Otwórz punkty w Google Maps ↗</a><p class="note">Linia łączy punkty orientacyjnie. Google Maps może domyślnie wybrać samochód; ustawcie właściwy środek transportu i datę.</p><script type="application/json" id="geo">'+JSON.stringify(geo)+'</script></div></section>':'';
+  const mapSec=geo.length?'<section id="mapa"><h2 class="stitle">Mapa dnia</h2><div class="card">'+mapModes+'<p id="mapSelection" aria-live="polite">Wszystkie punkty dnia</p><button type="button" class="reset" id="mapReset" hidden>Pokaż cały dzień</button><div class="maphold"><button class="mapbtn" id="mapActivate">Aktywuj mapę</button><div id="map" class="map"></div></div><details class="map-points"><summary>Punkty na mapie</summary><ol class="maplegend">'+geo.map((g,i)=>'<li><span class="mn">'+(i+1)+'</span> '+g[2]+'</li>').join('')+'</ol></details><a class="gmap" href="'+gdir+'" target="_blank" rel="noopener">Otwórz punkty w Google Maps ↗</a><p class="note">Linia łączy punkty orientacyjnie. Google Maps może domyślnie wybrać samochód; ustawcie właściwy środek transportu i datę.</p><script type="application/json" id="geo">'+JSON.stringify(geo)+'</script></div></section>':'';
   const weather=WXGEO[d.date]||geo[0];
   const inner = '<header class="hero kb day-hero"><div class="hbg"><div class="hbg-img" style="background:'+heroBg(d.city,DAYIMG[d.date])+'"></div></div><div class="hero-inner">'+
     '<p class="eyebrow">Dzień '+(i+1)+' z '+DAYS.length+' · '+d.dow+' · '+d.dd+'</p><h1>'+d.title+'</h1><p class="lead">'+d.lead+'</p></div></header>'+
@@ -647,7 +657,7 @@ function pokazPage(){
   const daySlides=DAYS.map((d,i)=>{
     const rows=d.tl.map(([time,title,,kind])=>`<li><span class="t">${time}</span><span class="n">${title}${tag(kind)}</span></li>`).join('');
     const picks=d.tl.map(([time,title,,kind],k)=>`<li><button type="button" class="pick${k?'':' on'}" data-i="${k}" aria-pressed="${k?'false':'true'}"><span class="t">${time}</span><span class="n">${title}${tag(kind)}</span></button></li>`).join('');
-    const steps=d.tl.map(([time,title,desc,kind,pre],k)=>`<article class="step${k?'':' on'}" data-i="${k}"><p class="stime">${time} · punkt ${k+1} z ${d.tl.length}${tag(kind)}</p><h2>${title}</h2><div class="sdesc">${desc||'<p class="cut">Bez dodatkowego opisu.</p>'}${pre?`<p class="spre"><b>Przed wyjazdem:</b> ${pre}</p>`:''}</div></article>`).join('');
+    const steps=d.tl.map(([time,title,desc,kind,pre],k)=>`<article class="step${k?'':' on'}" data-i="${k}"><p class="stime">${time} · punkt ${k+1} z ${d.tl.length}${tag(kind)}</p><h2>${title}</h2><div class="sdesc">${stepRoute(d,time)}${desc||'<p class="cut">Bez dodatkowego opisu.</p>'}${pre?`<p class="spre"><b>Przed wyjazdem:</b> ${pre}</p>`:''}</div></article>`).join('');
     const stay=d.stay?hotelName(d.stay):null;
     const think=[['Ramy dnia','Start: '+d.brief.start+'. Koniec: '+d.brief.end+'.'],['Chronimy',d.brief.must],['Można odpuścić',d.brief.cut],['Sprawdźcie',d.brief.check],['Gdy pada',DAYRAIN[d.date]],['Tłumy i zmęczenie',DAYCROWD[d.date]]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const ask=(PYTANIA[d.date]||[]).map(q=>`<li>${q}</li>`).join('');
@@ -748,7 +758,7 @@ function drukPage(){
   const days = DAYS.map((d,i)=>{
     const it = DAYINT[d.date], fx = DAYFLEX[d.date], hid = DAYHOTEL[d.date];
     const H = hid ? HOTELS.find(h=>h.id===hid) : null;
-    const rows = d.tl.map(([t,h,desc,kind,pre])=>`<tr><td class="t">${t}</td><td><b>${h}</b>${kind?` <small>[${ITEM_LABEL[kind]}]</small>`:''}${desc?`<span class="dsc">${desc}</span>`:''}${pre?`<span class="dsc">Przygotowanie: zobacz aneks „Przed wyjazdem”, ${d.dd}.</span>`:''}</td></tr>`).join('');
+    const rows = d.tl.map(([t,h,desc,kind,pre])=>`<tr><td class="t">${t}</td><td><b>${h}</b>${kind?` <small>[${ITEM_LABEL[kind]}]</small>`:''}${stepRoute(d,t)}${desc?`<span class="dsc">${desc}</span>`:''}${pre?`<span class="dsc">Przygotowanie: zobacz aneks „Przed wyjazdem”, ${d.dd}.</span>`:''}</td></tr>`).join('');
     const facts = d.facts.map(([v,k])=>`<span><b>${v}</b>${k}</span>`).join('');
     return `<section class="pg day">
       <div class="dhead">

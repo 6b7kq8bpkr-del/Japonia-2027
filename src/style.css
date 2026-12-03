@@ -782,3 +782,10 @@ section[id],.tline li[id]{scroll-margin-top:calc(var(--topbar-height) + var(--se
 @media print{.route-ribbon,.hero-actions,.stage-filter,.filter-status,.departure-count{display:none}.planner-layout,.day-workspace,.day-brief{display:block}.route-aside,.day-workspace>#mapa{position:static}.planner-layout .tt li[hidden]{display:list-item}}
 
 .delay-guide h2{font-family:var(--serif);font-weight:500;line-height:1.25}.delay-steps{padding-left:1.4rem}.delay-steps>li{margin:.85rem 0}.delay-guide .note{font-size:.8rem}
+
+/* Odcinek jest widoczny od razu po rozwinięciu kroku. */
+.step-route,.step-place{margin:.75rem 0;padding:.85rem 1rem;border-left:3px solid var(--ai);background:var(--wash);overflow-wrap:anywhere}
+.step-route p{margin:.3rem 0}.route-caption{font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.route-path{font-size:1rem;line-height:1.55}.steptools{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.steptools a,.step-focus{min-height:44px;display:inline-flex;align-items:center}.step-focus{font:inherit;color:var(--ai);border:1px solid var(--line);background:var(--panel);padding:.4rem .65rem;border-radius:.3rem;cursor:pointer;text-align:left}
+#mapSelection{font-weight:600;overflow-wrap:anywhere}#mapReset{margin-bottom:.75rem}#mapa{scroll-margin-top:9rem}

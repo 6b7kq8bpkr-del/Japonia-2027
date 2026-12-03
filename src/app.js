@@ -51,9 +51,21 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
     ensureLeaflet(function(){ render(selected); });
   }
   btn.addEventListener('click',activate);
+  var allPoints=selected, currentFocus=null;
+  function focusPoints(points,label){
+    currentFocus=points;
+    document.getElementById('mapSelection').textContent=label;
+    document.getElementById('mapReset').hidden=false;
+    if(map)render(points);else {selected=points;activate();}
+    document.getElementById('mapa').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('.step-focus').forEach(function(b){b.addEventListener('click',function(){focusPoints(JSON.parse(b.dataset.points),b.dataset.label);});});
+  var reset=document.getElementById('mapReset');
+  if(reset)reset.addEventListener('click',function(){currentFocus=null;selected=allPoints;document.getElementById('mapSelection').textContent='Wszystkie punkty dnia';reset.hidden=true;if(map)render(selected);});
+
   var modesEl=document.getElementById('geo-modes');
   if(modesEl){var modes=JSON.parse(modesEl.textContent);document.querySelectorAll('[data-map-mode]').forEach(function(button){button.addEventListener('click',function(){
-    selected=modes[+button.dataset.mapMode].points;
+    selected=modes[+button.dataset.mapMode].points;allPoints=selected;currentFocus=null;if(reset)reset.hidden=true;var caption=document.getElementById('mapSelection');if(caption)caption.textContent=modes[+button.dataset.mapMode].label;
     document.querySelectorAll('[data-map-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     var legend=document.querySelector('.maplegend');legend.textContent='';
     selected.forEach(function(point,i){var item=document.createElement('li'),num=document.createElement('span');num.className='mn';num.textContent=i+1;item.appendChild(num);item.appendChild(document.createTextNode(' '+point[2]));legend.appendChild(item);});
@@ -78,13 +90,16 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
   function render(stops){
     if(!map){map=L.map(mapDiv,{scrollWheelZoom:false});
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map);}else layer.clearLayers();
+    var legend=document.querySelector('.maplegend');
+    if(legend){legend.textContent='';stops.forEach(function(point,i){var item=document.createElement('li'),num=document.createElement('span');num.className='mn';num.textContent=i+1;item.appendChild(num);item.appendChild(document.createTextNode(' '+point[2]));legend.appendChild(item);});}
+    var gmap=document.querySelector('.gmap');if(gmap)gmap.href='https://www.google.com/maps/dir/'+stops.map(p=>p[0]+','+p[1]).join('/');
     var pts=[];
     stops.forEach(function(s,i){ var ll=[s[0],s[1]]; pts.push(ll);
       L.marker(ll,{icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:'<div class="mk">'+(i+1)+'</div>'})})
         .addTo(layer).bindPopup((i+1)+'. '+s[2]);
     });
     var routeEl=document.getElementById('geo-route');
-    var linePts=routeEl?JSON.parse(routeEl.textContent):pts;
+    var linePts=routeEl&&!currentFocus?JSON.parse(routeEl.textContent):pts;
     if(linePts.length>1) L.polyline(linePts,{color:'#c8402c',weight:3,dashArray:'6 6',opacity:.85}).addTo(layer);
     map.fitBounds(pts,{padding:[34,34],maxZoom:15});
     setTimeout(function(){map.invalidateSize();},80);
