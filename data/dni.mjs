@@ -270,3 +270,28 @@ export const DAYS = [
  links:[A('nex','Narita Express'),A('smartex','SmartEX')],
  more:[['Dlaczego wcześniejszy wyjazd?','Przed lotem są trzy niezależne odcinki transportu. Godzina dodatkowego zapasu jest tu bardziej wartościowa niż kolejny sklep. Zmiana połączenia lub taksówka może kosztować więcej; rezerwa budżetowa służy właśnie takim sytuacjom.']]},
 ];
+
+// Korekty tempa dla siedmiu osób, wspólne dla strony, wydruku i prezentacji.
+const april30 = DAYS.find(d=>d.date==='2027-04-30');
+const timeChanges = {'14:45':'15:30','15:30':'16:15','16:30':'17:15','17:30':'18:00'};
+april30.tl.forEach(s=>{s[0]=timeChanges[s[0]]||s[0];s[2]=s[2].replace('Yasaka o 17:30','Yasaka o 18:00');});
+STEPX['2027-04-30']=Object.fromEntries(Object.entries(STEPX['2027-04-30']).map(([k,v])=>[timeChanges[k]||k,v]));
+april30.tl.find(s=>s[1]==='Fushimi Inari')[2]='Start około 10:00 bez pobudki o świcie. Nie zatrzymujcie całej wizyty przy pierwszym tunelu torii: jeśli macie siłę, przejdźcie dalej i nieco wyżej, gdzie może być spokojniej. Limit 75-90 minut, bez obowiązku wejścia na szczyt. Dodatkowe schody są opcjonalne; przy zmęczeniu zostaje dolna pętla. Punkt zbiórki: brama Rōmon. Sjesta pozostaje bez zmian.';
+april30.tips.push('Późniejsze Kiyomizu nie gwarantuje pustek. Potwierdźcie godzinę zamknięcia na 2027; obecnie 18:00. Po zejściu sklepy nie są priorytetem. Bez Kiyomizu spotkanie przy Yasaka o 18:00.');
+const nara=DAYS.find(d=>d.date==='2027-05-01');
+nara.tl.find(s=>s[0]==='11:15')[2]+=' Wariant Nigatsu-dō: po Wielkim Buddzie przejdźcie w stronę pawilonu, zamiast wracać od razu na lunch. Około 12:05-12:45 spacer z podejściem i schodami; lunch około 13:30, bez pokazu mochi, powrót pociągiem około 15:30 i hotel około 16:30. To wariant zamiast podstawowego popołudnia, nie dodatkowy punkt. Rodziny mogą wybrać różne wersje.';
+nara.brief.cut='Pokaz mochi i kolejki. Nigatsu-dō opcjonalnie zamiast mochi, z późniejszym lunchem i powrotem; nie łączymy go z Kasuga Taisha.';
+nara.more.push(['Spokojniejszy wariant: Nigatsu-dō','Po Tōdai-ji spacer do Nigatsu-dō zamiast pokazu mochi. Są schody i dodatkowe chodzenie. Lunch około 13:30, pociąg około 15:30, hotel około 16:30. <a href="https://www.visitnara.jp/venues/A01059/" target="_blank" rel="noopener">Oficjalny opis i lokalizacja</a>.']);
+const may2=DAYS.find(d=>d.date==='2027-05-02');
+may2.lead='Złoty Pawilon i ceremonia herbaty KOTO. Po lunchu domyślnie Kinugasa albo odpoczynek; lokalny pasaż Sanjo Shotengai to alternatywa dla zatłoczonego Nishiki.';
+may2.tl.find(s=>s[0]==='13:45')[2]='Wybierzcie jedno: sklep Kinugasa (20-30 minut zakupów, warsztat tylko po potwierdzeniu), odpoczynek w hotelu albo spacer po Sanjo Shotengai. Ten lokalny pasaż jest alternatywą dla Nishiki, a nie dodatkowym przystankiem; nie oferuje identycznego doświadczenia targu z degustacjami. Nishiki pozostaje świadomym wyborem tylko przy akceptacji tłumu. Rodziny mogą się rozdzielić. Nie dokładamy kolejnych świątyń.';
+may2.chips[2]='Kinugasa, pasaż albo odpoczynek';
+DAYS.find(d=>d.date==='2027-05-04').tips.push('Zostajemy przy dwóch wybranych sklepach i Cat Street. Bez dokładania Takeshita Street. Jeśli zachód nie jest priorytetem, przy zakupie Shibuya Sky rozważcie wcześniejszy dostępny slot i dopasujcie resztę dnia. Nie zmieniajcie już kupionych biletów bez sprawdzenia warunków.');
+for(const d of DAYS.filter(d=>d.date>='2027-04-30'&&d.date<='2027-05-06')) d.tips.push('Bez rezerwacji czekamy na jedzenie najwyżej 15-20 minut, potem wybieramy inny lokal. Dopuszczamy stoliki 4+3. Przed rozdzieleniem ustalamy punkt i godzinę spotkania; każdy dorosły wie, za które dziecko odpowiada.');
+const crowdLink='<a class="btn" href="https://global.kyoto.travel/en/comfort/" target="_blank" rel="noopener">Sprawdź tłumy w Kioto ↗</a>';
+for(const date of ['2027-04-30','2027-05-02']) {
+ DAYCROWD[date]+=' '+crowdLink+' Oficjalne prognozy i kamery sprawdźcie przed wyjściem oraz po sjeście. To odnośnik do bieżących danych, nie gwarancja pustych atrakcji.';
+ DAYS.find(d=>d.date===date).tips.push(crowdLink+' Sprawdźcie aktualny obraz przed wyjściem.');
+}
+DAYCROWD['2027-04-30']+=' 30 kwietnia jest dniem roboczym, ale pomiędzy świętem a weekendem: nadal spodziewamy się turystów.';
+DAYCROWD['2027-05-06']+=' 6 maja jest dniem roboczym po świętach; nie oznacza to braku kolejek.';
