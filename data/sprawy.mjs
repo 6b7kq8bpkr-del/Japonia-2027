@@ -173,13 +173,13 @@ export const BOOKINGS = [
     "id": "dp-rail-paid-v1",
     "when": "✅ Kupione 13.11.2026",
     "what": "Druga rodzina: oba shinkanseny opłacone",
-    "note": "Joanna, Marcin i Tomasz: trzy taryfy dorosłe. Te same Nozomi 51 na 29.04 i Nozomi 6 na 3.05. Po 43 110 JPY, łącznie 86 220 JPY. Numery rezerwacji w prywatnym pliku. Miejsca do potwierdzenia 29.03 i 3.04."
+    "note": "Joanna, Marcin i Tomasz: trzy taryfy dorosłe. Te same Nozomi 51 na 29.04 i Nozomi 6 na 3.05. 29.04 Green Car: 57 720 JPY; 3.05 Ordinary: 43 110 JPY. Razem dwa Nozomi: 100 830 JPY. Zmiana Green Car potwierdzona 3.12.2026, dopłata 14 610 JPY. Numery rezerwacji w prywatnym pliku. Miejsca do potwierdzenia 29.03 i 3.04."
   },
   {
     "id": "shinkansen-done-v2",
     "when": "✅ Zarezerwowane 18.09.2026",
     "what": "Shinkanseny Shinagawa-Kioto 29.04 i Kioto-Tokio 3.05",
-    "note": "SmartEX: 29.04 Nozomi 51, Shinagawa {{n51.odj}} - Kioto {{n51.przyj}} (odcinek zmieniony 12.11.2026 z Tokio na Shinagawę, cena bez zmian); 3.05 Nozomi 6, Kioto {{n6.odj}} - Tokio {{n6.przyj}}. Każdy przejazd {{sk.cena}} (3 × {{sk.dorosly}} + dziecko {{sk.dziecko}}), razem {{sk.razem}}, około {{sk.razem.zl}} po kursie 2,40. Numery pociągów i miejsca są wstępne do maili z 29.03 i 3.04. Numery rezerwacji pozostają poza publiczną stroną."
+    "note": "SmartEX: 29.04 Nozomi 51, Shinagawa {{n51.odj}} - Kioto {{n51.przyj}} (odcinek zmieniony 12.11.2026 z Tokio na Shinagawę, cena bez zmian); 3.05 Nozomi 6, Kioto {{n6.odj}} - Tokio {{n6.przyj}}. 29.04 Green Car {{green.cena}} (zmiana 3.12.2026, dopłata 19 750 JPY); 3.05 Ordinary {{sk.cena}} (3 × {{sk.dorosly}} + dziecko {{sk.dziecko}}), razem {{sk.razem}}, około {{sk.razem.zl}} po kursie 2,40. Numery pociągów i miejsca są wstępne do maili z 29.03 i 3.04. Numery rezerwacji pozostają poza publiczną stroną."
   },
   {
     "id": "auh-done-v2",

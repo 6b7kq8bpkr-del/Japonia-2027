@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=require('./data/budget.cjs');
 (async()=>{
  const {DAYS,BOOKINGS,DEADLINES}=await import('./data/index.mjs');
- assert.equal(B.total(B.OUR_RAIL),112580);assert.equal(B.total(B.OTHER_RAIL),96510);
+ assert.equal(B.total(B.OUR_RAIL),132330);assert.equal(B.total(B.OTHER_RAIL),111120);
  assert.equal(B.total(B.OUR_HOTELS),500443);
  const pairs=[['29.04','n51.odj','n51.przyj'],['3.05','n6.odj','n6.przyj'],['7.05','kodama.odj','kodama.przyj']];
  for(const [date,start,end] of pairs){const row=railRows.find(r=>r[0]===date&&/Nozomi|Kodama/.test(r[2]));assert(row[2].includes(F[start])&&row[2].includes(F[end]));assert.equal(row[3],'done');}

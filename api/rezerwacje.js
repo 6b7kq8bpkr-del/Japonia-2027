@@ -20,7 +20,7 @@ function costSection(data){
  const families=ledger.families;
  const total=f=>f.legsJPY.reduce((a,b)=>a+b,0);
  const rows=[
-  ['29.04 Shinagawa-Kioto (opłacone)',f=>fmt(f.legsJPY[0])+' JPY'],
+  ['29.04 Shinagawa-Kioto · Green Car (opłacone)',f=>fmt(f.legsJPY[0])+' JPY'],
   ['3.05 Kioto-Tokio (opłacone)',f=>fmt(f.legsJPY[1])+' JPY'],
   ['7.05 Odawara-Shinagawa (opłacone)',f=>fmt(f.legsJPY[2])+' JPY'],
   ['Razem opłacone pociągi',f=>fmt(total(f))+' JPY ≈ '+fmt(total(f)*ledger.rate)+' zł'],
@@ -28,7 +28,7 @@ function costSection(data){
   ['Hotele w Japonii (płatność odroczona)',f=>fmt(f.hotelsJPY)+' JPY ≈ '+fmt(f.hotelsJPY*ledger.rate)+' zł'],
   ['Loty + kupione pociągi + zarezerwowane hotele',f=>'≈ '+fmt(f.flightsPLN+(f.hotelsJPY+total(f))*ledger.rate)+' zł']
  ];
- return `<section id="rozliczenia"><h2>Rozliczenia obu rodzin</h2><p class="note">Stan ${esc(ledger.asOf)}. Wyłącznie w zakładce prywatnej.</p><div class="rail-wrap"><table class="rail-table"><caption>Kwoty potwierdzonych zakupów i rezerwacji</caption><thead><tr><th>Pozycja</th>${families.map(f=>`<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,value])=>`<tr><th scope="row">${esc(label)}</th>${families.map(f=>`<td>${esc(value(f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${esc(ledger.note)}</p><p class="note">Ostatni wiersz nie jest sumą już pobranych płatności ani pełnym budżetem podróży. Hotele obejmują podatek onsenowy; bez podatków miejskich Kioto/Tokio. Pozostają jedzenie, atrakcje, NEX, Romancecar, komunikacja i transfery. Premii Booking nie odejmujemy. Wasz budżet transportu 5 000 zł już obejmował Kodamę; zakup zmienia część opłaconą, nie zwiększa budżetu. W kosztorysie Bednarków dodano osobną pozycję Kodama 10 290 JPY (246,96 zł planistycznie), poza dotychczasowym szacunkiem pozostałych przejazdów.</p></section>`;
+ return `<section id="rozliczenia"><h2>Rozliczenia obu rodzin</h2><p class="note">Stan ${esc(ledger.asOf)}. Wyłącznie w zakładce prywatnej.</p><div class="rail-wrap"><table class="rail-table"><caption>Kwoty potwierdzonych zakupów i rezerwacji</caption><thead><tr><th>Pozycja</th>${families.map(f=>`<th>${esc(f.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,value])=>`<tr><th scope="row">${esc(label)}</th>${families.map(f=>`<td>${esc(value(f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${esc(ledger.note)}</p><p class="note">Ostatni wiersz nie jest sumą już pobranych płatności ani pełnym budżetem podróży. Hotele obejmują podatek onsenowy; bez podatków miejskich Kioto/Tokio. Pozostają jedzenie, atrakcje, NEX, Romancecar, komunikacja i transfery. Premii Booking nie odejmujemy. Wasz budżet transportu po zmianie na Green Car wynosi 5 474 zł: poprzednie 5 000 zł + 474 zł planistycznej dopłaty. Kodama była już uwzględniona. W kosztorysie Bednarków dodano osobną pozycję Kodama 10 290 JPY (246,96 zł planistycznie), poza dotychczasowym szacunkiem pozostałych przejazdów.</p></section>`;
 }
 
 function dashboard(data){
