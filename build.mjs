@@ -1,4 +1,5 @@
-import {appsGuide} from './data/aplikacje.mjs';
+import {appsGuide, groupIC} from './data/aplikacje.mjs';
+import {delayGuide} from './data/awaryjnie.mjs';
 import {POKEMON} from './data/warianty.mjs';
 import budget from './data/budget.cjs';
 import rail from './lib/rail.cjs';
@@ -232,10 +233,11 @@ function dayPage(d,i){
   const weather=WXGEO[d.date]||geo[0];
   const inner = '<header class="hero kb day-hero"><div class="hbg"><div class="hbg-img" style="background:'+heroBg(d.city,DAYIMG[d.date])+'"></div></div><div class="hero-inner">'+
     '<p class="eyebrow">Dzień '+(i+1)+' z '+DAYS.length+' · '+d.dow+' · '+d.dd+'</p><h1>'+d.title+'</h1><p class="lead">'+d.lead+'</p></div></header>'+
-    '<nav class="section-nav" aria-label="Skróty tego dnia"><a href="#skrot">W minutę</a><a href="#plan">Godziny</a><a href="#mapa">Mapa</a><a href="#warunki">Plan B</a><a href="#nocleg">Nocleg</a><a href="../rezerwacje.html">Bilety 🔒</a></nav>'+
+    '<nav class="section-nav" aria-label="Skróty tego dnia"><a href="#skrot">W minutę</a><a href="#plan">Godziny</a><a href="#mapa">Mapa</a><a href="'+(d.date==='2027-04-29'?'#opoznienie':'#warunki')+'">Plan B</a><a href="#nocleg">Nocleg</a><a href="../rezerwacje.html">Bilety 🔒</a></nav>'+
     '<section id="skrot" class="day-brief"><h2 class="stitle">Ten dzień w minutę</h2><div class="brief-stats"><div><span>Start</span><b>'+brief.start+'</b></div><div><span>Koniec</span><b>'+brief.end+'</b></div><div><span>Tempo podstawowe</span><b class="pace '+d.level+'">'+LEVEL_LABEL[d.level]+'</b></div></div>'+
     '<p class="brief-focus">'+brief.focus+'</p><dl class="brief-rules"><div><dt>Chronimy</dt><dd>'+brief.must+'</dd></div><div><dt>Można odpuścić</dt><dd>'+brief.cut+'</dd></div><div class="guard"><dt>Sprawdź</dt><dd>'+brief.check+'</dd></div></dl></section>'+
     '<div class="day-workspace"><section id="plan"><div class="section-heading"><h2 class="stitle">Godzina po godzinie</h2><button class="reset" type="button" id="timelineToggle" aria-expanded="false">Rozwiń szczegóły</button></div><p class="note timing-note">'+TIMING_NOTE+'</p><div class="card"><ul class="tline" data-date="'+d.date+'">'+tl+'</ul></div></section>'+mapSec+'</div>'+
+    (d.date==='2027-04-29'?'<section id="opoznienie" class="card delay-guide">'+delayGuide()+'</section>':'')+
     '<section id="warunki"><h2 class="stitle">Gdy warunki się zmienią</h2><div class="dayflag rain"><b>Plan B:</b> '+(DAYRAIN[d.date]||brief.cut)+'</div>'+
     (DAYCROWD[d.date]?'<div class="dayflag"><b>Tłum i tempo:</b> '+DAYCROWD[d.date]+'</div>':'')+
     (weather?'<div class="dayflag wxday" data-date="'+d.date+'" data-la="'+weather[0]+'" data-lo="'+weather[1]+'" style="display:none"></div>':'')+
@@ -729,8 +731,10 @@ function drukSkrotPage(){
   }).join('');
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Plan na drogę · Japonia 2027</title><style>
   *{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#1c2530;font:15px/1.4 system-ui,sans-serif}a{color:#1b3a6b}.toolbar{padding:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;max-width:60rem;margin:auto}.toolbar button{background:#1b3a6b;color:white;border:0;border-radius:.25rem;padding:.7rem 1rem;font:inherit;cursor:pointer}.hint{max-width:52rem;margin:0 auto 1rem;padding:0 1rem;font-size:.9rem}.travel-day{background:white;max-width:52rem;margin:1rem auto;padding:2rem;border:1px solid #d8d5ce}.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:#52627a;margin:0}h1{font:600 1.8rem/1.15 Georgia,serif;margin:.5rem 0}.date{font-weight:600;color:#1b3a6b;margin:0 0 1rem}.rhythm{border-top:2px solid #1b3a6b;padding-top:.6rem}p{margin:.5rem 0}table{border-collapse:collapse;width:100%;margin:.8rem 0}th{text-align:left;font-size:.8rem;text-transform:uppercase;color:#52627a}td,th{padding:.35rem 0;border-bottom:1px solid #e0e3e8;vertical-align:top}td:first-child{width:4.8rem;font-weight:650;color:#1b3a6b;font-variant-numeric:tabular-nums}small{font-size:.7rem;border:1px solid #a4adba;border-radius:.2rem;padding:.05rem .25rem;margin-left:.3rem;white-space:nowrap}.essentials{border-left:3px solid #b98a34;padding-left:.7rem}.sleep{margin-top:.7rem;padding-top:.5rem;border-top:1px solid #ccd1d9}h2{font-size:1rem;margin:0}footer{border-top:1px solid #ccd1d9;margin-top:.7rem;padding-top:.5rem;font-size:.75rem;color:#52627a;overflow-wrap:anywhere}@media(max-width:600px){.travel-day{padding:1rem;margin:.7rem}.toolbar{gap:.7rem}h1{font-size:1.5rem} }
+  .travel-emergency{background:white;max-width:52rem;margin:1rem auto;padding:2rem;border:1px solid #d8d5ce}.travel-emergency h2{font:600 1.5rem Georgia,serif}.travel-emergency h3{font-size:1rem}.travel-emergency li{margin:.5rem 0}.travel-emergency .note{font-size:.75rem}
+  @media print{.travel-emergency{max-width:none;border:0;margin:0;padding:0;break-before:page}.travel-emergency h2{font-size:17pt}.travel-emergency h3{font-size:11pt}.travel-emergency li{margin:5pt 0;break-inside:avoid}.travel-emergency ol{padding-left:16pt}.travel-emergency .note{font-size:7.5pt} }
   @media print{@page{size:A4;margin:12mm 13mm}body{background:white;font-size:10pt;line-height:1.3}.toolbar,.hint{display:none}.travel-day{max-width:none;border:0;margin:0;padding:0;break-after:page}.travel-day:last-child{break-after:auto}h1{font-size:19pt}.eyebrow{font-size:8pt}.date{margin-bottom:8pt}p{margin:5pt 0}td,th{padding:4pt 0}small{font-size:7pt}h2{font-size:10pt}footer{font-size:7.5pt}tr,.sleep,.essentials{break-inside:avoid}a{text-decoration:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact} }
-  </style></head><body><nav class="toolbar"><b>Plan na drogę · 11 dni</b><a href="index.html">Agenda</a><a href="druk.html">Pełny przewodnik</a><button onclick="window.print()">Drukuj / zapisz PDF</button></nav><p class="hint">Jeden dzień na jednej kartce A4. W oknie drukowania wyłącz nagłówki i stopki przeglądarki, pozostaw skalę 100%. Pełne opisy oraz linki do biletów są na stronie każdego dnia. Ten skrót nie zastępuje potwierdzeń rezerwacji; zapisz je osobno w telefonie. Łącza działają w zapisanym PDF, mapy wymagają internetu.</p>${days}</body></html>`;
+  </style></head><body><nav class="toolbar"><b>Plan na drogę · 11 dni</b><a href="index.html">Agenda</a><a href="druk.html">Pełny przewodnik</a><button onclick="window.print()">Drukuj / zapisz PDF</button></nav><p class="hint">Jeden dzień na jednej kartce A4, a na końcu karta awaryjna i przydział kart transportowych. W oknie drukowania wyłącz nagłówki i stopki przeglądarki, pozostaw skalę 100%. Pełne opisy oraz linki do biletów są na stronie każdego dnia. Ten skrót nie zastępuje potwierdzeń rezerwacji; zapisz je osobno w telefonie. Łącza działają w zapisanym PDF, mapy wymagają internetu.</p>${days}<article class="travel-emergency delay-guide" id="opoznienie">${delayGuide()}</article><article class="travel-emergency" id="karty-ic">${groupIC()}<p>Suica: Portfel → + → Karta transportu publicznego → Suica → doładowanie. Sprawdźcie tryb ekspresowy. Nie zastępuje biletu NEX, shinkansena ani dopłaty Romancecar.</p></article></body></html>`;
 }
 
 function drukPage(){
@@ -789,6 +793,7 @@ function drukPage(){
 
   <section class="pg" id="dwie-rodziny"><h2>Podróżujemy razem</h2><p>${GROUP_RULE}</p><p>${TIMING_NOTE}</p><p>Loty, trzy shinkanseny i hotele w Japonii są zarezerwowane dla obu rodzin. Miejsca w pociągach będą potwierdzone bliżej podróży. Pozostałe przejazdy i atrakcje wymagają rezerwacji.</p><p>Potwierdzenia, terminy płatności i rozliczenia: prywatna zakładka na stronie, dostępna po podaniu hasła.</p></section>
   ${days}
+  <section class="pg delay-guide" id="opoznienie">${delayGuide()}</section>
   <section class="pg apps-print">${appsGuide()}</section>
   <section class="pg preparation"><h2>Przed wyjazdem: rezerwacje i przygotowanie</h2><p class="note">Koordynator wspólnych rezerwacji pilnuje atrakcji i przejazdów dla siedmiu osób; każda rodzina swoich dokumentów, płatności i bagażu. Ustalcie konkretne osoby w grupie. Poniżej pełne wskazówki do kroków z agendy.</p>${preparation}</section>
   <section class="pg deadlines-print"><h2>Terminy i przypomnienia</h2><p>Stan ${TRIP.reviewed}. Godziny w opisach wskazują strefę czasową. Osobne płatności i anulowania obu rodzin; kwoty i numery pozostają w zakładce prywatnej.</p><p><a href="https://japonia-2027.vercel.app/terminy.ics">Pobierz kalendarz</a>. Anulowanie hoteli i przegląd shinkansenów mają alarm tydzień wcześniej. Sam wydruk nie wysyła przypomnień.</p><table class="agenda"><thead><tr><th>Termin</th><th>Co zrobić</th></tr></thead><tbody>${DEADLINES.map(d=>`<tr><td>${d.label}</td><td><b>${d.title}</b><span class="dsc">${d.text}</span></td></tr>`).join('')}</tbody></table></section>
@@ -941,6 +946,7 @@ h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:22px 0 8px}
   .day .blk{break-inside:avoid;page-break-inside:avoid}
   .preparation h3{break-after:avoid}.preparation .note{break-inside:avoid}.preparation .note{font-size:9pt}
   .day .lead{font-size:10pt}.day .agenda td{padding:4px 0}.day .note{margin:5px 0}.day .blk ul{margin-top:3px}.day .blk li{margin:2px 0}
+  .delay-guide{break-before:page;break-after:page}.delay-steps>li{break-inside:avoid}
   .pfoot{position:static;margin-top:3mm;break-before:avoid;page-break-before:avoid}
   .pg{padding-bottom:0}
   a{color:inherit;text-decoration:none}
@@ -1203,7 +1209,7 @@ function niezbednikPage(){
     ${seg('🚃 Poruszanie się po miastach',[
       'Karty <b>IC</b> — Suica/PASMO (Tokio) albo ICOCA (Kansai) — działają w wielu uczestniczących sieciach transportu i sklepach, ale nie na każdej trasie. Nie zastępują automatycznie biletu i miejscówki na shinkansen ani dopłaty na pociąg ekspresowy.',
       'Dla <b>Martyny fizyczna karta dziecięca</b> po okazaniu paszportu. Marcel i Tomasz korzystają w naszym planie z taryfy dorosłej już od przylotu; urodziny Marcela 5.05 nie zmieniają kupionych biletów. Karta transportowa w telefonie i prawo do taryfy dziecięcej to dwie różne sprawy.',
-      'Dorośli: <b>Suica w Apple Wallet</b> na zgodnym urządzeniu; konfigurację i próbne doładowanie zróbcie przed wyjazdem. Dla dzieci zaplanujcie fizyczne IC, bez zakładania, że ich konta Apple obsłużą płatności. Każdy jedzie z własną kartą lub biletem. <a href="https://support.apple.com/en-us/108772" target="_blank" rel="noopener">Wymagania Apple</a> · <a href="https://apfaq.mobilesuica.com/faq/show/3141?category_id=92&amp;site_domain=default" target="_blank" rel="noopener">Mobilna Suica nie obsługuje taryfy dziecięcej</a>.',
+      'Nasza grupa: <b>4 Suiki w iPhone’ach dorosłych oraz 3 fizyczne ICOCA</b>: dorosłe dla Marcela i Tomka, dziecięca dla Martyny. Sześć osób ma iPhone’y, ale wiek Marcela na początku podróży i taryfa Martyny przemawiają za kartami fizycznymi. <a href="#aplikacje">Przydział kart i instrukcja konfiguracji</a>. Każdy jedzie z własną kartą lub biletem. <a href="https://support.apple.com/en-us/108772" target="_blank" rel="noopener">Wymagania Apple</a> · <a href="https://apfaq.mobilesuica.com/faq/show/3141?category_id=92&amp;site_domain=default" target="_blank" rel="noopener">Mobilna Suica nie obsługuje taryfy dziecięcej</a>.',
       '<b>Tokyo Subway Ticket 72 h:</b> obecnie 2000 JPY dorosły / 1000 JPY dziecko (sprawdzenie 3.12.2026), tylko Tokyo Metro i Toei Subway, bez JR, NEX i Odakyu. Przy naszym spokojniejszym planie pozostają IC; pass wybierzcie dopiero po porównaniu faktycznych przejazdów. Nie kupujemy go automatycznie dlatego, że nocujemy w Tokio trzy noce. <a href="https://www.tokyometro.jp/lang_en/ticket/value/travel/index.html" target="_blank" rel="noopener">Zakres i aktualny cennik</a>.'])}
     ${seg('🚄 Przejazdy między miastami',[
       '<b>JR Pass się przy naszej trasie nie opłaca</b> (~50 000 ¥/os.) — bilety punktowe wychodzą około dwa razy taniej.',
@@ -1231,6 +1237,7 @@ function niezbednikPage(){
       '<i lang="ja">Kore o kudasai</i> (これをください) — „poproszę to" (wskazując palcem — działa zawsze).'])}
   </section>
 
+  <section id="opoznienie" class="card delay-guide">${delayGuide()}</section>
   <section id="aplikacje">${appsGuide()}</section>
   <section id="nadgryzieni">
     <h2 class="stitle">Z podcastu do naszego planu</h2>

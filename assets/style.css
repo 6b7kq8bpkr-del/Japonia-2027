@@ -780,3 +780,5 @@ section[id],.tline li[id]{scroll-margin-top:calc(var(--topbar-height) + var(--se
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js main>section{transform:none;transition:none}}
 @media print{.route-ribbon,.hero-actions,.stage-filter,.filter-status,.departure-count{display:none}.planner-layout,.day-workspace,.day-brief{display:block}.route-aside,.day-workspace>#mapa{position:static}.planner-layout .tt li[hidden]{display:list-item}}
+
+.delay-guide h2{font-family:var(--serif);font-weight:500;line-height:1.25}.delay-steps{padding-left:1.4rem}.delay-steps>li{margin:.85rem 0}.delay-guide .note{font-size:.8rem}
