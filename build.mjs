@@ -10,6 +10,7 @@ import {TRIP} from './data/statusy.mjs';
 import {calendar} from './lib/calendar.mjs';
 import {ZDJECIA} from './data/zdjecia.mjs';
 import {PYTANIA, PYTANIA_OGOLNE} from './data/pytania.mjs';
+import {PRACTICAL_UPDATES, PODCAST} from './data/praktyka.mjs';
 import {CENY, DP_DECYZJE, DP_KUPIONE} from './data/druga-para.mjs';
 import {DAYS, GEO, DAYRAIN, DAYCROWD, STEPX, BOOKINGS, DEADLINES, HOTELS, fill} from './data/index.mjs';
 /* Każda strona HTML przechodzi przez fill(): tokeny {{klucz}} z szablonów zamieniają się na fakty z data/fakty.mjs. */
@@ -804,7 +805,7 @@ function drukPage(){
     <h3>Praktyka</h3>
     <ul class="plist">
       <li><b>Gotówka:</b> bankomaty 7-Eleven i Japan Post przyjmują karty zagraniczne. Napiwków się nie daje.</li>
-      <li><b>Internet:</b> minimum po jednym telefonie z niezależnym internetem w każdej podgrupie oraz bilety offline u dorosłych. Pakiet na Japonię nie musi działać w ZEA.</li>
+      <li><b>Internet:</b> domyślnie niezależny internet u każdego dorosłego oraz bilety i adresy offline. Pakiet na Japonię nie musi działać w ZEA. Sama eSIM z danymi nie zapewnia rozmów alarmowych; jeśli telefon nie łączy, poproście obsługę lub osobę obok o wezwanie pomocy.</li>
       <li><b>Prąd:</b> 100 V, gniazdka typu A (dwa płaskie bolce) — potrzebny adapter.</li>
       <li><b>Alarmowe:</b> 110 policja · 119 pogotowie i straż. Woda z kranu jest zdatna do picia.</li>
       <li><b>Zwyczaje:</b> buty zdejmujemy w ryokanie i świątyniach; w pociągach cisza; koszy na śmieci prawie nie ma.</li>
@@ -812,6 +813,9 @@ function drukPage(){
       <li><b>Bagaż:</b> tylko podręczny — 7 kg i 56×36×23 cm na osobę, <b>razem z wagą plecaka</b>. Jedna para butów na nogach, bez laptopa i ręcznika. Z praniem: 4 koszulki i 5 kompletów bielizny. Bez prania: 5-6 koszulek w plecaku plus jedna na sobie, bielizna na każdy dzień. Sprawdźcie wagę własnego zestawu; każda rodzina wybiera wariant osobno. Bez bagażu rejestrowanego w obie strony — zakupy muszą zmieścić się w limicie; ewentualną dopłatę i termin zakupu sprawdźcie w Manage Booking po ważeniu 5.05. Nie zakładamy stałej ceny.</li>
       <li><b>Tax-free w 2027:</b> nowy system zwrotu po potwierdzeniu wywozu. Płaćcie zgodnie z zasadami sklepu, zachowajcie dokumenty i dostęp do towarów przed nadaniem bagażu. Nie zakładajcie automatycznego zwrotu gotówki na lotnisku.</li>
     </ul>
+    <h3>Wskazówki do naszego planu</h3>
+    <p class="note">Inspiracja: Nadgryzieni 512 (styczeń 2025), dopasowana do naszej trasy. Weryfikacja zasad: 3.12.2026. Pełne źródła i rozdziały: <a href="https://japonia-2027.vercel.app/niezbednik.html#nadgryzieni">Niezbędnik online</a>.</p>
+    ${PRACTICAL_UPDATES.map(g=>`<h4>${g.title}</h4><ul class="plist">${g.items.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}
     <div class="pfoot">Japonia 27 kwietnia – 8 maja 2027 · Aneks praktyczny</div>
   </section>
 </div>`;
@@ -1165,7 +1169,7 @@ function niezbednikPage(){
         <a href="tel:110"><b>110</b><span>policja</span></a>
         <a href="tel:119"><b>119</b><span>pogotowie · straż</span></a>
       </div>
-      <p class="note" style="margin:0.625rem 0 0">Oba numery działają z każdego telefonu, także bez karty SIM i bez zasięgu sieci własnego operatora.</p>
+      <p class="note" style="margin:0.625rem 0 0">Sama turystyczna eSIM z internetem nie zapewnia rozmów alarmowych. Jeśli telefon nie łączy, od razu poproście recepcję, obsługę stacji lub osobę obok o wezwanie pomocy. <a href="https://helpdesk.mobal.com/support/solutions/articles/205000042654-calling-emergency-services" target="_blank" rel="noopener">Wyjaśnienie operatora Mobal</a>.</p>
 
       <div class="sosblock">
         <h4>Ambasada RP w Tokio</h4>
@@ -1192,22 +1196,22 @@ function niezbednikPage(){
       '<b>Napiwków się nie daje</b> — próba zostawienia reszty bywa odbierana jako niezręczność.'])}
     ${seg('🚃 Poruszanie się po miastach',[
       'Karty <b>IC</b> — Suica/PASMO (Tokio) albo ICOCA (Kansai) — działają w wielu uczestniczących sieciach transportu i sklepach, ale nie na każdej trasie. Nie zastępują automatycznie biletu i miejscówki na shinkansen ani dopłaty na pociąg ekspresowy.',
-      'Dla <b>10-latki karta dziecięca</b> z dokumentem wieku; 13-latek korzysta na kolei z taryfy dorosłej. Sprawdźcie obsługę kart dziecięcych w wybranym systemie.',
-      'Na iPhonie: <b>Suica w Apple Wallet</b>, doładowanie kartą — można założyć jeszcze przed wyjazdem.'])}
+      'Dla <b>Martyny fizyczna karta dziecięca</b> po okazaniu paszportu. Marcel i Tomasz korzystają w naszym planie z taryfy dorosłej już od przylotu; urodziny Marcela 5.05 nie zmieniają kupionych biletów. Karta transportowa w telefonie i prawo do taryfy dziecięcej to dwie różne sprawy.',
+      'Dorośli: <b>Suica w Apple Wallet</b> na zgodnym urządzeniu; konfigurację i próbne doładowanie zróbcie przed wyjazdem. Dla dzieci zaplanujcie fizyczne IC, bez zakładania, że ich konta Apple obsłużą płatności. Każdy jedzie z własną kartą lub biletem. <a href="https://support.apple.com/en-us/108772" target="_blank" rel="noopener">Wymagania Apple</a> · <a href="https://apfaq.mobilesuica.com/faq/show/3141?category_id=92&amp;site_domain=default" target="_blank" rel="noopener">Mobilna Suica nie obsługuje taryfy dziecięcej</a>.',
+      '<b>Tokyo Subway Ticket 72 h:</b> obecnie 2000 JPY dorosły / 1000 JPY dziecko (sprawdzenie 3.12.2026), tylko Tokyo Metro i Toei Subway, bez JR, NEX i Odakyu. Przy naszym spokojniejszym planie pozostają IC; pass wybierzcie dopiero po porównaniu faktycznych przejazdów. Nie kupujemy go automatycznie dlatego, że nocujemy w Tokio trzy noce. <a href="https://www.tokyometro.jp/lang_en/ticket/value/travel/index.html" target="_blank" rel="noopener">Zakres i aktualny cennik</a>.'])}
     ${seg('🚄 Przejazdy między miastami',[
       '<b>JR Pass się przy naszej trasie nie opłaca</b> (~50 000 ¥/os.) — bilety punktowe wychodzą około dwa razy taniej.',
       'Do Hakone: <b>Hakone Free Pass</b> (Odakyu) — obejmuje kolejkę linową, statek po jeziorze, autobusy i pociąg górski.',
-      'Bagaż: <b>tylko podręczny 7 kg/os.</b>, jedzie z nami — kurier między bazami niepotrzebny. W Hakone można go oddać przy dworcu Yumoto i odebrać w ryokanie (~800–1 100 ¥/szt.).',
+      'Bagaż: <b>tylko podręczny 7 kg/os.</b>, jedzie z nami. Kurier i skrytki są opcją przy zmianie bagażu, nie punktem obecnego planu. W shinkansenie o wymogu miejsca na duży bagaż decyduje suma trzech wymiarów ponad 160 cm, nie wysokość walizki 60 cm. Samo zarezerwowanie miejsca z przestrzenią na taki bagaż nie ma dodatkowej opłaty względem zwykłej miejscówki w tej samej klasie. <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/" target="_blank" rel="noopener">Zasady JR Central</a>.',
       'Szczegółowe ceny naszych odcinków są w <a href="koszty.html">Kosztach</a>.'])}
     ${seg('📶 Internet i prąd',[
-      'Przy wspólnym zwiedzaniu pocket WiFi może wystarczyć. Gdy rodzina rozdziela się na warsztaty, <b>każdy dorosły potrzebuje niezależnego internetu</b> i zapisanych adresów.',
+      '<b>Domyślnie internet w telefonie każdego dorosłego</b>, bo dzielimy się na dwie rodziny i mniejsze podgrupy. Jeden wspólny pocket WiFi uzależnia wszystkich od jego zasięgu i baterii. Zapiszcie bilety, adresy i miejsce zbiórki offline.',
       'Alternatywa: <b>eSIM w zgodnym telefonie</b>, przygotowana przed wylotem. Sprawdźcie aktywację, roaming danych i osobne pokrycie ZEA oraz Japonii; nazwa pakietu „Japan” nie oznacza internetu w Abu Zabi.',
       '<b>Prąd: 100 V, gniazdka typu A</b> (dwa płaskie bolce) — polskie wtyczki nie pasują, potrzebny adapter. Ładowarki 100–240 V działają bez przetwornicy.'])}
     ${seg('🙇 Zwyczaje, które warto znać',[
-      '<b>Buty zdejmujemy</b> w ryokanie, świątyniach i części restauracji — stąd buty łatwe do zdejmowania.',
-      'W pociągach obowiązuje <b>cisza</b>, telefon na milczek, rozmowy szeptem.',
-      '<b>Koszy na śmieci prawie nie ma</b> — noście małą torebkę na odpadki i wyrzucajcie w hotelu albo w konbini.',
-      'Nie je się i nie pije w ruchu — zwykle staje się obok automatu albo sklepu.',
+      '<b>Buty zdejmujemy tam, gdzie wskazuje gospodarz lub oznaczenia</b>, szczególnie w tradycyjnych wnętrzach. Nie oznacza to zdejmowania butów na całym terenie świątyni.',
+      '<b>W transporcie rozmawiamy cicho</b>, telefon wyciszony, bez rozmów telefonicznych w wagonie. Najpierw pozwalamy wysiąść, potem wchodzimy zgodnie z kolejką; plecak zdejmujemy w tłoku.',
+      '<b>Posiłek na siedząco:</b> ekiben pasuje do dalekobieżnego shinkansena; w zatłoczonym metrze nie planujemy jedzenia. Na targu korzystajcie z miejsca wskazanego przez sprzedawcę.',
       '<b>Kąpiele:</b> na dziś wybieramy wyłącznie prywatne, bez publicznych łaźni z dziećmi. Hanaori Deluxe ma prywatną wannę na świeżym powietrzu, ale bez wody termalnej. Bez dostępnego kashikiri zostaje wanna przy pokoju. Wspólny rodzinny onsen kashikiri wymaga osobnej rezerwacji (propozycja 6.05 około 16:30: dwie łaźnie naraz, po jednej na rodzinę, 40 minut, {{hanaori.bath}} za łaźnię). Nie jest jeszcze zamówiony.'])}
     ${seg('🛍️ Tax-free i aplikacje',[
       '<b>Od 1.11.2026 obowiązuje nowy system zwrotu</b>, więc dotyczy waszego wyjazdu. W sklepie tax-free okazujecie paszport i płacicie kwotę brutto; zwrot następuje po potwierdzeniu wywozu przez urząd celny, zgodnie z procedurą sklepu/operatora.',
@@ -1219,6 +1223,15 @@ function niezbednikPage(){
       '<i lang="ja">Onegaishimasu</i> (お願いします) — „poproszę".',
       '<i lang="ja">Eigo de ii desu ka?</i> (英語でいいですか) — „czy może być po angielsku?"',
       '<i lang="ja">Kore o kudasai</i> (これをください) — „poproszę to" (wskazując palcem — działa zawsze).'])}
+  </section>
+
+  <section id="nadgryzieni">
+    <h2 class="stitle">Z podcastu do naszego planu</h2>
+    <p class="lead-p">Nadgryzieni 512: Japonia. Na podstawie automatycznej transkrypcji odcinka ze stycznia 2025, z weryfikacją zasad operatorów 3.12.2026. Wskazówki dopasowane do siedmiu osób, naszych biletów i późniejszych poranków.</p>
+    ${PRACTICAL_UPDATES.map(g=>seg(g.title,g.items)).join('')}
+    <details><summary>Co zachowujemy, a czego nie dokładamy?</summary><p>Nara 1.05, wieczorny Gion 30.04 i odpoczynek w Hakone zostają. W Kiyomizu dodajemy opcjonalny widok od Okuno-in w ramach tej samej godziny. Goshuin jest drobną pamiątką przy już odwiedzanej świątyni, nie kolejnym zadaniem dla całej grupy. Nie dokładamy Kanazawy, Kōyasan, specjalnego pociągu Aoniyoshi ani dodatkowych atrakcji Tokio. Pobudki o 6:00 z relacji autorów nie pasują do naszego tempa; akceptujemy więcej ludzi i krótsze spacery.</p><p>Ceny i doświadczenia z 2024/2025 nie są ofertą na 2027. W szczególności nie zakładamy, że GO jest tańsze od postoju, że pass metra zawsze się opłaci ani że 3,5 w Tabelog oznacza gwiazdkę Michelin. Prywatne kąpiele pozostają naszym wyborem.</p></details>
+    <p class="note"><a href="${PODCAST.url}" target="_blank" rel="noopener">Odcinek w Apple Podcasts</a> · <a href="${PODCAST.source}" target="_blank" rel="noopener">Opis i spis treści wydawcy</a>. Fragmenty poniżej otwierają wideo; znaczniki według spisu wydawcy mogą być lekko przesunięte.</p>
+    <div class="linklist">${PODCAST.chapters.map(([time,label,seconds])=>`<a href="https://www.youtube.com/watch?v=IeVu_My91zU&amp;t=${seconds}s" target="_blank" rel="noopener">${time} · ${label}</a>`).join('')}</div>
   </section>
 
   <section id="przed-wyjazdem-czytanie">
