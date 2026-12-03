@@ -69,6 +69,7 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  routes['2027-05-07']['{{nex0705.odj}}'][5][1]=[0,0];routes['2027-05-07']['{{nex0705.odj}}'][5][3]='Czas jazdy do stacji Terminalu 1. Dojście do hali odlotów jest w kolejnym kroku, bez ponownego doliczania jazdy.';
  move('2027-05-07','14:00','14:15');text('2027-05-07','14:15','Dotarcie do hali odlotów; formalności przed lotem',null);
  // Spokojne posiłki i zwiedzanie: nie finansujemy transportu czasem odpoczynku.
+ at('2027-04-28','17:30')[2]=at('2027-04-28','17:30')[2].replace('około 18:15','około 18:05-18:30');
  move('2027-04-28','08:30','08:00');day('2027-04-28').brief.start='08:00 śniadanie';
  at('2027-04-28','12:00')[2]='Spokojny lunch i powrót do hotelu. W planie podstawowym nie dokładamy Luwru ani pałacu: meczet wystarcza przed nocnym lotem. Ewentualna zamiana programu wymaga osobnego przeliczenia dojazdów i zachowania odpoczynku.';
  day('2027-04-28').chips=['Meczet bez pośpiechu','Lunch i odpoczynek','Lot {{lot.auh.odlot}}'];
