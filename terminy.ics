@@ -524,10 +524,14 @@ DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
 SUMMARY:Japonia 2027: Pogoda i transport w Hakone
 DESCRIPTION:Ostrzeżenia oraz kursowanie dróg i kolei. Termin bezpłatnego
-  anulowania minął 2.05 o 23:59 JST. Teraz zmiana noclegu może kosztowa
- ć pełną cenę\; dostosowujcie przede wszystkim trasę dojazdu i atrakcj
- e. (5 maja\; potem rano 6 i 7 maja)
-URL:https://japonia-2027.vercel.app/days/2027-05-06.html#warunki
+  anulowania minął 2.05 o 23:59 JST. Zatrzymana kolejka lub rejs: zmienia
+ my atrakcje i dojazd\, hotel zostaje przy bezpiecznych drogach. Przy powa
+ żnym zagrożeniu sprawdźcie z Hanaori także wyjazd na lot 7.05\; rozwa
+ żcie noc 6/7.05 poza górami. Po terminie zmiana może kosztować pełną
+  cenę\, odstąpienie od opłaty wymaga potwierdzenia hotelu/Booking. Taks
+ ówka nie zabezpiecza przed zamknięciem drogi. (5 maja\; potem rano 6 i 7
+  maja)
+URL:https://japonia-2027.vercel.app/days/2027-05-06.html#hakone-awaryjnie
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Pogoda i transport w Hakone

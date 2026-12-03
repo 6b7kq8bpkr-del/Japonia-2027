@@ -33,8 +33,8 @@ export const DAYRAIN = {
   '2027-05-03':'Krótka Asakusa z parasolem. Jeśli sumo jest zarezerwowane, zachowajcie dojazd na sesję i ograniczcie spacer.',
   '2027-05-04':'Sklepy i kawiarnia pozostają. Status dachu Shibuya Sky sprawdźcie u operatora; sama rezerwacja nie gwarantuje wejścia na otwarty taras. Nie kupujcie w ciemno drugiego punktu widokowego.',
   '2027-05-05':'Pokémony są pod dachem. Reszta dnia może zostać w hotelu; Akihabara nie staje się obowiązkowa tylko dlatego, że pada.',
-  '2027-05-06':'Sprawdźcie kolejkę, statki i autobusy oddzielnie. Wiatr może zatrzymać także rejsy. Przy działających drogach jedźcie do hotelu autobusem według wskazówek recepcji; przy poważnych ostrzeżeniach rozważcie zmianę noclegu już 5.05.',
-  '2027-05-07':'Sprawdźcie drogi i kolej wieczorem 6.05 oraz rano. Przy spodziewanych zakłóceniach uzgodnijcie wcześniejszy wyjazd; sklepy na dworcu są pierwszą rzeczą do pominięcia.',
+  '2027-05-06':'Sprawdźcie kolejkę, statki i autobusy oddzielnie. Wiatr może zatrzymać także rejsy. Przy działających drogach jedźcie do hotelu autobusem według wskazówek recepcji; przy poważnych ostrzeżeniach potwierdźcie bezpieczny dojazd i wyjazd 7.05 z recepcją. Po terminie 2.05 o 23:59 JST rezygnacja może kosztować pełną cenę; nie anulujcie w założeniu darmowego zwrotu.',
+  '2027-05-07':'Sprawdźcie drogi już 5.05, przed wjazdem 6.05, po południu 6.05 i rano 7.05. Przy poważnym ryzyku utraty dojazdu do lotniska rozważcie bezpieczny nocleg poza górami 6/7.05 z możliwą utratą opłaty Hanaori. Taksówka nie omija zamkniętej drogi. Chronimy lot, pomijamy zakupy i lunch.',
 };
 export const DAYCROWD = {
   '2027-04-29':'Dzień Shōwa i początek Golden Week. Miejscówki na shinkansen są kluczowe; zostawcie zapas na formalności na lotnisku.',
@@ -244,7 +244,7 @@ export const DAYS = [
   ['20:00','Spokojny wieczór w pokoju','Odpoczynek lub prywatna wanna przy pokoju. Publicznych łaźni z dziećmi nie planujemy; rano już bez kąpieli.','opcja'],
  ],
  facts:[['Umiarkowanie, kilka przesiadek','Chodzenie'],['Romancecar + kolejki','Transport']],
- tips:['Przy wietrze rejs nie jest pewnym planem B: statki również mogą stanąć.','Gdy nie działa kolejka linowa, jedźcie z Hakone-Yumoto autobusem w stronę Tōgendai tylko po potwierdzeniu kursowania. Alternatywę przez Gōrę uzgodnijcie z recepcją; nie dodawajcie muzeum kosztem dojazdu i meldunku.','Status transportu: <a href="https://www.hakonenavi.jp/international/en/status_information" target="_blank" rel="noopener">Hakone Navi</a>. Przy poważnym ostrzeżeniu pogodowym 5.05 trzeba rozważyć zmianę noclegu, uwzględniając warunki anulowania.'],
+ tips:['Przy wietrze rejs nie jest pewnym planem B: statki również mogą stanąć.','Gdy nie działa kolejka linowa, jedźcie z Hakone-Yumoto autobusem w stronę Tōgendai tylko po potwierdzeniu kursowania. Alternatywę przez Gōrę uzgodnijcie z recepcją; nie dodawajcie muzeum kosztem dojazdu i meldunku.','Status transportu: <a href="https://www.hakonenavi.jp/international/en/status_information" target="_blank" rel="noopener">Hakone Navi</a>. Brak kolejki nie oznacza anulowania Hanaori. Bezpłatną rezygnację rozważamy do 2.05 o 23:59 JST; 5-6.05 przy poważnych ostrzeżeniach uzgadniamy bezpieczeństwo dojazdu i wyjazdu na lot 7.05, a ewentualne zwolnienie z opłaty potwierdzamy z hotelem i Booking.'],
  links:[A('hakone-pass','Hakone Free Pass i Romancecar'),A('owakudani','Ōwakudani'),A('ashi','Jezioro Ashi')],
  more:[['Co przy niedziałającej kolejce?','Celem pozostaje hotel, nie zamknięcie pętli turystycznej. Sprawdźcie autobusy i drogi z Hakone-Yumoto do Tōgendai. Przy poważnych zakłóceniach skontaktujcie się z recepcją przed wjazdem w góry.']]},
 

@@ -356,8 +356,8 @@ export const DEADLINES = [
     "date": "2027-05-05",
     "label": "5 maja; potem rano 6 i 7 maja",
     "title": "Pogoda i transport w Hakone",
-    "text": "Ostrzeżenia oraz kursowanie dróg i kolei. Termin bezpłatnego anulowania minął 2.05 o 23:59 JST. Teraz zmiana noclegu może kosztować pełną cenę; dostosowujcie przede wszystkim trasę dojazdu i atrakcje.",
-    "href": "days/2027-05-06.html#warunki",
+    "text": "Ostrzeżenia oraz kursowanie dróg i kolei. Termin bezpłatnego anulowania minął 2.05 o 23:59 JST. Zatrzymana kolejka lub rejs: zmieniamy atrakcje i dojazd, hotel zostaje przy bezpiecznych drogach. Przy poważnym zagrożeniu sprawdźcie z Hanaori także wyjazd na lot 7.05; rozważcie noc 6/7.05 poza górami. Po terminie zmiana może kosztować pełną cenę, odstąpienie od opłaty wymaga potwierdzenia hotelu/Booking. Taksówka nie zabezpiecza przed zamknięciem drogi.",
+    "href": "days/2027-05-06.html#hakone-awaryjnie",
     "id": "hakone-weather",
     "uid": "2027-05-05-12@japonia-2027"
   },

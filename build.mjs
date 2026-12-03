@@ -1,5 +1,5 @@
 import {appsGuide, groupIC} from './data/aplikacje.mjs';
-import {delayGuide} from './data/awaryjnie.mjs';
+import {delayGuide, hakoneGuide} from './data/awaryjnie.mjs';
 import {POKEMON} from './data/warianty.mjs';
 import budget from './data/budget.cjs';
 import rail from './lib/rail.cjs';
@@ -233,10 +233,11 @@ function dayPage(d,i){
   const weather=WXGEO[d.date]||geo[0];
   const inner = '<header class="hero kb day-hero"><div class="hbg"><div class="hbg-img" style="background:'+heroBg(d.city,DAYIMG[d.date])+'"></div></div><div class="hero-inner">'+
     '<p class="eyebrow">Dzień '+(i+1)+' z '+DAYS.length+' · '+d.dow+' · '+d.dd+'</p><h1>'+d.title+'</h1><p class="lead">'+d.lead+'</p></div></header>'+
-    '<nav class="section-nav" aria-label="Skróty tego dnia"><a href="#skrot">W minutę</a><a href="#plan">Godziny</a><a href="#mapa">Mapa</a><a href="'+(d.date==='2027-04-29'?'#opoznienie':'#warunki')+'">Plan B</a><a href="#nocleg">Nocleg</a><a href="../rezerwacje.html">Bilety 🔒</a></nav>'+
+    '<nav class="section-nav" aria-label="Skróty tego dnia"><a href="#skrot">W minutę</a><a href="#plan">Godziny</a><a href="#mapa">Mapa</a><a href="'+(d.date==='2027-04-29'?'#opoznienie':['2027-05-06','2027-05-07'].includes(d.date)?'#hakone-awaryjnie':'#warunki')+'">Plan B</a><a href="#nocleg">Nocleg</a><a href="../rezerwacje.html">Bilety 🔒</a></nav>'+
     '<section id="skrot" class="day-brief"><h2 class="stitle">Ten dzień w minutę</h2><div class="brief-stats"><div><span>Start</span><b>'+brief.start+'</b></div><div><span>Koniec</span><b>'+brief.end+'</b></div><div><span>Tempo podstawowe</span><b class="pace '+d.level+'">'+LEVEL_LABEL[d.level]+'</b></div></div>'+
     '<p class="brief-focus">'+brief.focus+'</p><dl class="brief-rules"><div><dt>Chronimy</dt><dd>'+brief.must+'</dd></div><div><dt>Można odpuścić</dt><dd>'+brief.cut+'</dd></div><div class="guard"><dt>Sprawdź</dt><dd>'+brief.check+'</dd></div></dl></section>'+
     '<div class="day-workspace"><section id="plan"><div class="section-heading"><h2 class="stitle">Godzina po godzinie</h2><button class="reset" type="button" id="timelineToggle" aria-expanded="false">Rozwiń szczegóły</button></div><p class="note timing-note">'+TIMING_NOTE+'</p><div class="card"><ul class="tline" data-date="'+d.date+'">'+tl+'</ul></div></section>'+mapSec+'</div>'+
+    (['2027-05-06','2027-05-07'].includes(d.date)?'<section id="hakone-awaryjnie" class="card delay-guide">'+hakoneGuide()+'</section>':'')+
     (d.date==='2027-04-29'?'<section id="opoznienie" class="card delay-guide">'+delayGuide()+'</section>':'')+
     '<section id="warunki"><h2 class="stitle">Gdy warunki się zmienią</h2><div class="dayflag rain"><b>Plan B:</b> '+(DAYRAIN[d.date]||brief.cut)+'</div>'+
     (DAYCROWD[d.date]?'<div class="dayflag"><b>Tłum i tempo:</b> '+DAYCROWD[d.date]+'</div>':'')+
@@ -734,7 +735,7 @@ function drukSkrotPage(){
   .travel-emergency{background:white;max-width:52rem;margin:1rem auto;padding:2rem;border:1px solid #d8d5ce}.travel-emergency h2{font:600 1.5rem Georgia,serif}.travel-emergency h3{font-size:1rem}.travel-emergency li{margin:.5rem 0}.travel-emergency .note{font-size:.75rem}
   @media print{.travel-emergency{max-width:none;border:0;margin:0;padding:0;break-before:page}.travel-emergency h2{font-size:17pt}.travel-emergency h3{font-size:11pt}.travel-emergency li{margin:5pt 0;break-inside:avoid}.travel-emergency ol{padding-left:16pt}.travel-emergency .note{font-size:7.5pt} }
   @media print{@page{size:A4;margin:12mm 13mm}body{background:white;font-size:10pt;line-height:1.3}.toolbar,.hint{display:none}.travel-day{max-width:none;border:0;margin:0;padding:0;break-after:page}.travel-day:last-child{break-after:auto}h1{font-size:19pt}.eyebrow{font-size:8pt}.date{margin-bottom:8pt}p{margin:5pt 0}td,th{padding:4pt 0}small{font-size:7pt}h2{font-size:10pt}footer{font-size:7.5pt}tr,.sleep,.essentials{break-inside:avoid}a{text-decoration:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact} }
-  </style></head><body><nav class="toolbar"><b>Plan na drogę · 11 dni</b><a href="index.html">Agenda</a><a href="druk.html">Pełny przewodnik</a><button onclick="window.print()">Drukuj / zapisz PDF</button></nav><p class="hint">Jeden dzień na jednej kartce A4, a na końcu karta awaryjna i przydział kart transportowych. W oknie drukowania wyłącz nagłówki i stopki przeglądarki, pozostaw skalę 100%. Pełne opisy oraz linki do biletów są na stronie każdego dnia. Ten skrót nie zastępuje potwierdzeń rezerwacji; zapisz je osobno w telefonie. Łącza działają w zapisanym PDF, mapy wymagają internetu.</p>${days}<article class="travel-emergency delay-guide" id="opoznienie">${delayGuide()}</article><article class="travel-emergency" id="karty-ic">${groupIC()}<p>Suica: Portfel → + → Karta transportu publicznego → Suica → doładowanie. Sprawdźcie tryb ekspresowy. Nie zastępuje biletu NEX, shinkansena ani dopłaty Romancecar.</p></article></body></html>`;
+  </style></head><body><nav class="toolbar"><b>Plan na drogę · 11 dni</b><a href="index.html">Agenda</a><a href="druk.html">Pełny przewodnik</a><button onclick="window.print()">Drukuj / zapisz PDF</button></nav><p class="hint">Jeden dzień na jednej kartce A4, a na końcu karta awaryjna i przydział kart transportowych. W oknie drukowania wyłącz nagłówki i stopki przeglądarki, pozostaw skalę 100%. Pełne opisy oraz linki do biletów są na stronie każdego dnia. Ten skrót nie zastępuje potwierdzeń rezerwacji; zapisz je osobno w telefonie. Łącza działają w zapisanym PDF, mapy wymagają internetu.</p>${days}<article class="travel-emergency delay-guide" id="opoznienie">${delayGuide()}</article><article class="travel-emergency delay-guide" id="hakone-awaryjnie">${hakoneGuide()}</article><article class="travel-emergency" id="karty-ic">${groupIC()}<p>Suica: Portfel → + → Karta transportu publicznego → Suica → doładowanie. Sprawdźcie tryb ekspresowy. Nie zastępuje biletu NEX, shinkansena ani dopłaty Romancecar.</p></article></body></html>`;
 }
 
 function drukPage(){
@@ -794,6 +795,7 @@ function drukPage(){
   <section class="pg" id="dwie-rodziny"><h2>Podróżujemy razem</h2><p>${GROUP_RULE}</p><p>${TIMING_NOTE}</p><p>Loty, trzy shinkanseny i hotele w Japonii są zarezerwowane dla obu rodzin. Miejsca w pociągach będą potwierdzone bliżej podróży. Pozostałe przejazdy i atrakcje wymagają rezerwacji.</p><p>Potwierdzenia, terminy płatności i rozliczenia: prywatna zakładka na stronie, dostępna po podaniu hasła.</p></section>
   ${days}
   <section class="pg delay-guide" id="opoznienie">${delayGuide()}</section>
+  <section class="pg delay-guide" id="hakone-awaryjnie">${hakoneGuide()}</section>
   <section class="pg apps-print">${appsGuide()}</section>
   <section class="pg preparation"><h2>Przed wyjazdem: rezerwacje i przygotowanie</h2><p class="note">Koordynator wspólnych rezerwacji pilnuje atrakcji i przejazdów dla siedmiu osób; każda rodzina swoich dokumentów, płatności i bagażu. Ustalcie konkretne osoby w grupie. Poniżej pełne wskazówki do kroków z agendy.</p>${preparation}</section>
   <section class="pg deadlines-print"><h2>Terminy i przypomnienia</h2><p>Stan ${TRIP.reviewed}. Godziny w opisach wskazują strefę czasową. Osobne płatności i anulowania obu rodzin; kwoty i numery pozostają w zakładce prywatnej.</p><p><a href="https://japonia-2027.vercel.app/terminy.ics">Pobierz kalendarz</a>. Anulowanie hoteli i przegląd shinkansenów mają alarm tydzień wcześniej. Sam wydruk nie wysyła przypomnień.</p><table class="agenda"><thead><tr><th>Termin</th><th>Co zrobić</th></tr></thead><tbody>${DEADLINES.map(d=>`<tr><td>${d.label}</td><td><b>${d.title}</b><span class="dsc">${d.text}</span></td></tr>`).join('')}</tbody></table></section>
@@ -1238,6 +1240,7 @@ function niezbednikPage(){
   </section>
 
   <section id="opoznienie" class="card delay-guide">${delayGuide()}</section>
+  <section id="hakone-awaryjnie" class="card delay-guide">${hakoneGuide()}</section>
   <section id="aplikacje">${appsGuide()}</section>
   <section id="nadgryzieni">
     <h2 class="stitle">Z podcastu do naszego planu</h2>
