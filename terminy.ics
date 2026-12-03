@@ -56,6 +56,32 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:nex-outbound-sale@japonia-2027
+DTSTAMP:20261126T150000Z
+LAST-MODIFIED:20261126T150000Z
+SEQUENCE:4
+DTSTART:20270329T010000Z
+DURATION:PT15M
+SUMMARY:Japonia 2027: Zarezerwować Narita Express dla obu rodzin
+DESCRIPTION:Otwarcie sprzedaży na 29.04: Narita → Shinagawa\, siedem os
+ ób (6 taryf dorosłych i 1 dziecięca). Sprawdzić rozkład 2027 i zareze
+ rwować NEX TOKYO Round Trip Ticket oraz miejsca na dojazd. Potwierdzić z
+ asady zakupu dla współpodróżnych\, odbioru i zmiany miejsc. Powrót 7.
+ 05 rezerwujemy od 7.04 w ramach tego samego biletu. Przypomnienie nie ozna
+ cza zakupu. (29 marca\, 03:00 PL / 10:00 JST)
+URL:https://japonia-2027.vercel.app/rezerwacje.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zarezerwować Narita Express dla obu rodzin
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zarezerwować Narita Express dla obu rodzin
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-29-1@japonia-2027
 DTSTAMP:20261126T150000Z
 LAST-MODIFIED:20261126T150000Z

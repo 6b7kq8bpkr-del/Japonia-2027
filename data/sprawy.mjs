@@ -79,9 +79,9 @@ export const BOOKINGS = [
     "id": "rail-v6",
     "from": "2027-03-29",
     "due": "2027-04-07",
-    "when": "29.03 i 3.04 maile; 6.04 i 7.04 zakupy",
+    "when": "29.03 NEX i mail; 3.04 mail; 6.04 i 7.04 zakupy",
     "what": "Domknąć kolej: potwierdzenia miejsc, NEX i Romancecar",
-    "note": "Dwa długie przejazdy są już zarezerwowane w SmartEX (patrz: potwierdzone elementy). Zostało: (1) 29.03 i 3.04 po 8:00 JST (1:00 w Polsce) sprawdzić maile z ostatecznym numerem pociągu i siedmioma miejscami w dwóch rezerwacjach (4+3); (2) Kodama jest kupiona dla obu rodzin; 7.04 po 08:00 JST (01:00 w Polsce) sprawdźcie ostateczny pociąg i miejsca; (3) NEX TOKYO Round Trip Ticket w JR East: oba kierunki do i z Shinagawy w ciągu 14 dni, obecnie 5 200 JPY/dorosły i 2 600 JPY/dziecko. Sześć taryf dorosłych i jedna dziecięca: razem 33 800 JPY. Po zakupie tego biletu rezerwujcie miejsca na powrót, bez kupowania drugiego biletu; (4) Romancecar „Metro Hakone” z Omotesandō na 6.05 (obecnie {{metrohakone.odj}}): sprzedaż miejsc w Odakyu od 6.04; sprawdźcie, czy kurs jest w rozkładzie 2027, jak kupić bilet na odcinek metra i w jakim wariancie wziąć Hakone Free Pass, najlepiej cyfrowy, kupiony przed przyjazdem: bez tego nie zdążycie na kolej górską o 12:05. Jeśli to niemożliwe, od razu rezerwujcie Romancecar z Shinjuku o 10:00; (5) ustalić w SmartEX sposób wejścia na peron dla wszystkich siedmiu osób: kod QR albo odbiór biletów w automacie. Rezerwacja na 29.04 jest już zmieniona na odcinek Shinagawa-Kioto."
+    "note": "Dwa długie przejazdy są już zarezerwowane w SmartEX (patrz: potwierdzone elementy). Zostało: (1) 29.03 i 3.04 po 8:00 JST (1:00 w Polsce) sprawdzić maile z ostatecznym numerem pociągu i siedmioma miejscami w dwóch rezerwacjach (4+3); (2) Kodama jest kupiona dla obu rodzin; 7.04 po 08:00 JST (01:00 w Polsce) sprawdźcie ostateczny pociąg i miejsca; (3) od 29.03 o 03:00 w Polsce zarezerwować NEX na 29.04 dla obu rodzin. NEX TOKYO Round Trip Ticket w JR East: oba kierunki do i z Shinagawy w ciągu 14 dni, obecnie 5 200 JPY/dorosły i 2 600 JPY/dziecko. Sześć taryf dorosłych i jedna dziecięca: razem 33 800 JPY. Po zakupie tego biletu rezerwujcie miejsca na powrót, bez kupowania drugiego biletu; (4) Romancecar „Metro Hakone” z Omotesandō na 6.05 (obecnie {{metrohakone.odj}}): sprzedaż miejsc w Odakyu od 6.04; sprawdźcie, czy kurs jest w rozkładzie 2027, jak kupić bilet na odcinek metra i w jakim wariancie wziąć Hakone Free Pass, najlepiej cyfrowy, kupiony przed przyjazdem: bez tego nie zdążycie na kolej górską o 12:05. Jeśli to niemożliwe, od razu rezerwujcie Romancecar z Shinjuku o 10:00; (5) ustalić w SmartEX sposób wejścia na peron dla wszystkich siedmiu osób: kod QR albo odbiór biletów w automacie. Rezerwacja na 29.04 jest już zmieniona na odcinek Shinagawa-Kioto."
   },
   {
     "id": "insurance",
@@ -189,6 +189,19 @@ export const BOOKINGS = [
   }
 ];
 export const DEADLINES = [
+{
+  "date": "2027-03-29",
+  "label": "29 marca, 03:00 PL / 10:00 JST",
+  "title": "Zarezerwować Narita Express dla obu rodzin",
+  "text": "Otwarcie sprzedaży na 29.04: Narita → Shinagawa, siedem osób (6 taryf dorosłych i 1 dziecięca). Sprawdzić rozkład 2027 i zarezerwować NEX TOKYO Round Trip Ticket oraz miejsca na dojazd. Potwierdzić zasady zakupu dla współpodróżnych, odbioru i zmiany miejsc. Powrót 7.05 rezerwujemy od 7.04 w ramach tego samego biletu. Przypomnienie nie oznacza zakupu.",
+  "href": "rezerwacje.html",
+  "id": "nex-outbound-sale",
+  "utc": "2027-03-29T01:00:00Z",
+  "alarms": [
+    "-P1D",
+    "-PT15M"
+  ]
+},
   {id:'hanaori-transfer-reconfirm',date:'2027-05-06',utc:'2027-05-06T07:00:00Z',label:'6.05 do 16:00 JST (9:00 w Polsce)',title:'Potwierdzić zamówiony transfer Hanaori-Odawara',text:'W recepcji potwierdźcie odbiór 7.05 o 09:00, siedem miejsc pasażerskich, bagaże i cenę. To ponowne potwierdzenie transferu zamówionego do 20.04.',href:'days/2027-05-06.html#nocleg',alarms:['-PT2H']},
   {
     "date": "2027-03-01",
