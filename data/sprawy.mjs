@@ -6,7 +6,7 @@ export const BOOKINGS = [
     "done": true,
     "due": "2026-11-26",
     "when": "✅ Wysłano 26.11.2026",
-    "what": "Zapytanie do KOTO wysłane - czekamy na odpowiedź",
+    "what": "KOTO odpowiedziało - rezerwacja nadal do zrobienia",
     "note": "Mail dotyczy prywatnej ceremonii po angielsku 2.05.2027 o 11:45 lub 13:00 dla 4 dorosłych i 3 dzieci (10, 12 i 12 lat), bez kimona. Pytamy o plan NO4, dostępność, łączną cenę, płatność i anulowanie. To zapytanie, nie potwierdzona rezerwacja. <a href=\"decyzje.html#koto-mail\">Status zapytania</a>."
   },
   {
@@ -64,9 +64,9 @@ export const BOOKINGS = [
     "id": "tea-koto-v4",
     "from": "2026-11-13",
     "due": "2027-03-31",
-    "when": "Czekamy na odpowiedź KOTO; potem rezerwacja",
+    "when": "Odpowiedź otrzymana; sprawdzić dostępność teraz",
     "what": "Zarezerwować KOTO 2.05 na {{koto.start}} dla 7 osób",
-    "note": "Jedna ceremonia dla siedmiu osób, około 45 min, bez dodatkowej kaligrafii i bez całodniowego kimona. Zapytanie o plan prywatny NO4 dla 4 dorosłych i 3 dzieci wysłano 26.11.2026. Czekamy na odpowiedź w sprawie dostępności, łącznej ceny i warunków. Nie wysyłajcie ponownie tego samego zapytania. Sesja wspólna ma w szczycie około 13 miejsc. Na 2.05 Marcel ma jeszcze 12 lat: obecny cennik KOTO 2 × 3300 + 2 × 2500 = {{koto.cena}}; potwierdźcie cenę i dostępność na 2027. Wspólne sesje zaczynają się o {{koto.sesje}}; sesji o 10:30 nie ma. Celujemy w pierwszą."
+    "note": "Jedna ceremonia dla siedmiu osób, około 45 min, bez dodatkowej kaligrafii i bez całodniowego kimona. Zapytanie o plan prywatny NO4 dla 4 dorosłych i 3 dzieci wysłano 26.11.2026. KOTO odpowiedziało 26.11 (27.11 czasu Japonii), przesłało link do rezerwacji i zasady anulowania. Odpowiedź nie jest rezerwacją; sprawdźcie dostępność, właściwy plan i cenę całej siódemki. Nie wysyłajcie ponownie tego samego zapytania. Sesja wspólna ma w szczycie około 13 miejsc. Na 2.05 Marcel ma jeszcze 12 lat: obecny cennik KOTO 2 × 3300 + 2 × 2500 = {{koto.cena}}; potwierdźcie cenę i dostępność na 2027. Wspólne sesje zaczynają się o {{koto.sesje}}; sesji o 10:30 nie ma. Celujemy w pierwszą."
   },
   {
     "id": "sumo-v3",
@@ -225,7 +225,7 @@ export const DEADLINES = [
   {
     "date": "2027-03-31",
     "label": "do 31 marca",
-    "title": "Herbata KOTO i pokaz sumo zarezerwowane",
+    "title": "Kontrola: KOTO, sumo i kolacje powinny być już zarezerwowane",
     "text": "Termin planistyczny: do końca marca kupcie sesję KOTO na 2.05 i bilety na sumo 3.05, zanim Golden Week się wyprzeda.",
     "href": "decyzje.html#do-zalatwienia",
     "id": "attractions-booking",
@@ -259,7 +259,7 @@ export const DEADLINES = [
   {
     "date": "2027-04-07",
     "label": "7 kwietnia, 3:00 PL",
-    "title": "NEX: sprawdzić miejsca na powrót; Kodama: potwierdzenie",
+    "title": "NEX: zarezerwować miejsca na powrót",
     "text": "NEX na 7.05: standardowe okno JR East od 10:00 JST (03:00 w Polsce). Sprawdźcie rezerwację miejsc w ramach NEX TOKYO Round Trip Ticket; gdy bilet obejmuje oba kierunki, nie kupujcie powrotu ponownie. Kodama jest kupiona dla obu rodzin; 7.04 po 08:00 JST (01:00 w Polsce) sprawdźcie jej finalny pociąg i miejsca. Nie kupujcie ponownie.",
     "href": "decyzje.html#do-zalatwienia",
     "id": "nex-return-sale",
@@ -366,8 +366,8 @@ export const DEADLINES = [
     "taskIds": ["koto-mail-v1"],
     "date": "2026-11-26",
     "label": "Wysłano 26.11.2026",
-    "title": "KOTO: zapytanie wysłane, czekamy na odpowiedź",
-    "text": "Zapytanie o 2.05.2027 o 11:45 lub 13:00 dla siedmiu osób wysłane. Czekamy na dostępność, cenę i warunki; rezerwacja nie jest potwierdzona.",
+    "title": "KOTO: odpowiedź otrzymana, zakup do wykonania",
+    "text": "KOTO przesłało link rezerwacyjny i zasady anulowania. Sprawdźcie właściwy plan oraz dostępność 2.05 o 11:45 dla siedmiu osób; zakup nie jest potwierdzony.",
     "alarms": [],
     "href": "decyzje.html#do-zalatwienia"
   },
@@ -481,3 +481,14 @@ export const DEADLINES = [
     ]
   }
 ].sort((a,b)=>a.date.localeCompare(b.date));
+
+// Aktualne brakujące rezerwacje wspólne z panelem prywatnym.
+import {MISSING_BOOKINGS} from './brakujace-rezerwacje.mjs';
+for (const item of MISSING_BOOKINGS) {
+  const task = BOOKINGS.find(t=>t.id===item.taskId);
+  if(task) Object.assign(task,{when:item.label,note:item.text,due:item.date});
+  else BOOKINGS.push({id:item.taskId,when:item.label,what:item.title,note:item.text,due:item.date});
+  const event=DEADLINES.find(t=>t.id===item.id);
+  if(event) Object.assign(event,item); else DEADLINES.push({...item});
+}
+DEADLINES.sort((a,b)=>a.date.localeCompare(b.date));
