@@ -217,11 +217,15 @@ function dayMeta(d){
 function stepRoute(d,time,interactive=false){
   const r=ODCINKI[d.date]?.[time];
   if(!r)return '';
-  const [from,to,mode,purpose,indices]=r;
+  const [from,to,mode,purpose,indices,timing]=r;
+  const [ride,walk,wait,note]=timing;
+  const mins=range=>range[0]===range[1]?range[0]+' min':range.join('-')+' min';
+  const total=[0,1].map(i=>ride[i]+walk[i]+wait[i]);
+  const duration='<div class="route-duration"><p><b>Orientacyjnie razem: '+mins(total)+'</b></p><p>Jazda: '+mins(ride)+' · Dojścia: '+mins(walk)+' · Oczekiwanie / przesiadki: '+mins(wait)+'</p><p class="note">'+esc(note)+'</p><p class="note">Szacunek planistyczny dla grupy, bez zwiedzania. Rozkłady, korki i kolejki mogą zmienić czas.</p></div>';
   const travelmode=/Pieszo/.test(mode)?'walking':/taksów|samochod|van/i.test(mode)?'driving':'transit';
   const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode='+travelmode;
   const points=indices.map(i=>GEO[d.date][i]);
-  return '<div class="step-route"><p class="route-caption">Odcinek podróży</p><p class="route-path"><b>'+esc(from)+'</b> → <b>'+esc(to)+'</b></p><p><b>Jak:</b> '+esc(mode)+'</p><p><b>Cel:</b> '+esc(purpose)+'</p><div class="steptools"><a href="'+esc(url)+'" target="_blank" rel="noopener">Trasa w Google Maps ↗</a><a href="'+gmapsQ(to)+'" target="_blank" rel="noopener">Miejsce docelowe ↗</a>'+(interactive&&points.length?'<button type="button" class="step-focus" data-points="'+esc(JSON.stringify(points))+'" data-label="'+esc(from+' → '+to)+'">Zobacz odcinek na mapie dnia</button>':'')+'</div><p class="note">Google Maps wyznacza aktualne połączenia. Ustaw datę podróży; obowiązują pociąg i godzina z biletu.</p></div>';
+  return '<div class="step-route"><p class="route-caption">Odcinek podróży</p><p class="route-path"><b>'+esc(from)+'</b> → <b>'+esc(to)+'</b></p><p><b>Jak:</b> '+esc(mode)+'</p><p><b>Cel:</b> '+esc(purpose)+'</p>'+duration+'<div class="steptools"><a href="'+esc(url)+'" target="_blank" rel="noopener">Trasa w Google Maps ↗</a><a href="'+gmapsQ(to)+'" target="_blank" rel="noopener">Miejsce docelowe ↗</a>'+(interactive&&points.length?'<button type="button" class="step-focus" data-points="'+esc(JSON.stringify(points))+'" data-label="'+esc(from+' → '+to)+'">Zobacz odcinek na mapie dnia</button>':'')+'</div><p class="note">Google Maps wyznacza aktualne połączenia. Ustaw datę podróży; obowiązują pociąg i godzina z biletu.</p></div>';
 }
 function dayPage(d,i){
   const prefix='../', prev=DAYS[i-1], next=DAYS[i+1], H=HOTELS.find(h=>h.id===d.stay);
