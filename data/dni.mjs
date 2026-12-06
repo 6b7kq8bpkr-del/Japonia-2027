@@ -295,3 +295,12 @@ for(const date of ['2027-04-30','2027-05-02']) {
 }
 DAYCROWD['2027-04-30']+=' 30 kwietnia jest dniem roboczym, ale pomiędzy świętem a weekendem: nadal spodziewamy się turystów.';
 DAYCROWD['2027-05-06']+=' 6 maja jest dniem roboczym po świętach; nie oznacza to braku kolejek.';
+// Wskazówki z mapy „Poznaj Japonię” (poznajjaponie.pl/mapa); pełna lista w Niezbędniku, sekcja #poznaj-japonie.
+{const t=(d,s)=>DAYS.find(x=>x.date===d).tips.push(s+' (mapa „Poznaj Japonię”; więcej w Niezbędniku)');
+t('2027-04-30','Ninenzaka i widok na pagodę Yasaka są puste dopiero po zmroku: po kolacji można przejść tamtędy jeszcze raz. W dzień od tłumu ucieka się cichą uliczką Ishibe Kōji, gdzie nie robi się zdjęć.');
+t('2027-05-01','Przy kolejkach w lokalach: sushi w liściu persymony z Kakinoha Sushi Tanaka na wynos przy pasażu. Bezpłatny ogród Yoshikien leży między Tōdai-ji a stacją.');
+t('2027-05-02','Lody z płatkiem złota przy sklepie Kinkaku-ji (około 700 ¥) to drobna atrakcja dla dzieci.');
+t('2027-05-03','Zamiast zamkniętego wnętrza Sensō-ji: bezpłatny taras na 8. piętrze centrum informacji naprzeciw Kaminarimon, z widokiem na Nakamise i Skytree. Na przekąskę melonpan z Asakusa Kagetsudō.');
+t('2027-05-04','Gdy Shibuya Sky przepadnie: taras MAGNET by SHIBUYA109 nad skrzyżowaniem, bez rezerwacji, około 1600 ¥ z napojem. Nie kupujcie obu.');
+t('2027-05-05','Bezpłatny taras Midori no Niwa w Takanawa Gateway City (28. piętro) to opcja na wolne popołudnie.');
+t('2027-05-07','Pokémon Store w Terminalu 1 Narity jest na 4. piętrze, w skrzydle południowym, przed kontrolą bezpieczeństwa.');}

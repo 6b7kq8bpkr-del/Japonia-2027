@@ -13,6 +13,7 @@ import {calendar} from './lib/calendar.mjs';
 import {ZDJECIA} from './data/zdjecia.mjs';
 import {PYTANIA, PYTANIA_OGOLNE} from './data/pytania.mjs';
 import {PRACTICAL_UPDATES, PODCAST} from './data/praktyka.mjs';
+import {MAPA_POZNAJ} from './data/mapa-poznaj.mjs';
 import {CENY, DP_DECYZJE, DP_KUPIONE} from './data/druga-para.mjs';
 import {DAYS, GEO, DAYRAIN, DAYCROWD, STEPX, ODCINKI, BOOKINGS, DEADLINES, HOTELS, fill} from './data/index.mjs';
 /* Każda strona HTML przechodzi przez fill(): tokeny {{klucz}} z szablonów zamieniają się na fakty z data/fakty.mjs. */
@@ -1268,6 +1269,13 @@ function niezbednikPage(){
     <details><summary>Co zachowujemy, a czego nie dokładamy?</summary><p>Nara 1.05, wieczorny Gion 30.04 i odpoczynek w Hakone zostają. W Kiyomizu dodajemy opcjonalny widok od Okuno-in w ramach tej samej godziny. Goshuin jest drobną pamiątką przy już odwiedzanej świątyni, nie kolejnym zadaniem dla całej grupy. Nie dokładamy Kanazawy, Kōyasan, specjalnego pociągu Aoniyoshi ani dodatkowych atrakcji Tokio. Pobudki o 6:00 z relacji autorów nie pasują do naszego tempa; akceptujemy więcej ludzi i krótsze spacery.</p><p>Ceny i doświadczenia z 2024/2025 nie są ofertą na 2027. W szczególności nie zakładamy, że GO jest tańsze od postoju, że pass metra zawsze się opłaci ani że 3,5 w Tabelog oznacza gwiazdkę Michelin. Prywatne kąpiele pozostają naszym wyborem.</p></details>
     <p class="note"><a href="${PODCAST.url}" target="_blank" rel="noopener">Odcinek w Apple Podcasts</a> · <a href="${PODCAST.source}" target="_blank" rel="noopener">Opis i spis treści wydawcy</a>. Fragmenty poniżej otwierają wideo; znaczniki według spisu wydawcy mogą być lekko przesunięte.</p>
     <div class="linklist">${PODCAST.chapters.map(([time,label,seconds])=>`<a href="https://www.youtube.com/watch?v=IeVu_My91zU&amp;t=${seconds}s" target="_blank" rel="noopener">${time} · ${label}</a>`).join('')}</div>
+  </section>
+
+  <section id="poznaj-japonie">
+    <h2 class="stitle">Z mapy „Poznaj Japonię” przy naszej trasie</h2>
+    <p class="lead-p">Autorzy książki „Poznaj Japonię” (Wojciech i Katarzyna Grabowscy) prowadzą mapę z ponad 800 miejscami. Wybraliśmy te, które leżą najwyżej 1,5 km od naszej trasy i pasują do godzin w planie. Żadne nie jest obowiązkowe; ceny i godziny według autorów, sprawdźcie je przed wyjazdem.</p>
+    ${MAPA_POZNAJ.days.map(([t,items])=>seg(t,items)).join('')}
+    <p class="note">${MAPA_POZNAJ.skip} Pełna mapa z opisami: <a href="${MAPA_POZNAJ.url}" target="_blank" rel="noopener">poznajjaponie.pl/mapa</a> (Google My Maps).</p>
   </section>
 
   <section id="przed-wyjazdem-czytanie">
