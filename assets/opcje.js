@@ -1,7 +1,7 @@
 /* Katalog opcji: wybór zapisuje się tylko na tym urządzeniu (localStorage). */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.opt[data-id]')); if(!cards.length) return;
-  var KEY='jp2027.opcje.v1', state={};
+  var KEY='jp2027.opcje.v2', state={};
   try{ state=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
   var LABEL={tak:'Bierzemy',moze:'Do rozważenia',nie:'Odpada'};
   function val(c){ return state[c.dataset.id]||c.dataset.def||'moze'; }
