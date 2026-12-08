@@ -14,6 +14,7 @@ import {ZDJECIA} from './data/zdjecia.mjs';
 import {PYTANIA, PYTANIA_OGOLNE} from './data/pytania.mjs';
 import {PRACTICAL_UPDATES, PODCAST} from './data/praktyka.mjs';
 import {MAPA_POZNAJ} from './data/mapa-poznaj.mjs';
+import {OPCJE, OPCJE_DNI, OPCJE_STAN} from './data/opcje.mjs';
 import {CENY, DP_DECYZJE, DP_KUPIONE} from './data/druga-para.mjs';
 import {DAYS, GEO, DAYRAIN, DAYCROWD, STEPX, ODCINKI, BOOKINGS, DEADLINES, HOTELS, fill} from './data/index.mjs';
 /* Każda strona HTML przechodzi przez fill(): tokeny {{klucz}} z szablonów zamieniają się na fakty z data/fakty.mjs. */
@@ -50,6 +51,7 @@ fs.copyFileSync(DIR + '/src/style.css', DIR + '/assets/style.css');
 fs.copyFileSync(DIR + '/src/app.js', DIR + '/assets/app.js');
 fs.copyFileSync(DIR + '/src/pokaz.css', DIR + '/assets/pokaz.css');
 fs.copyFileSync(DIR + '/src/pokaz.js', DIR + '/assets/pokaz.js');
+fs.copyFileSync(DIR + '/src/opcje.js', DIR + '/assets/opcje.js');
 
 /* ============================ DATA ============================ */
 const IMG = {
@@ -132,7 +134,7 @@ const ITEM_LABEL = {lot:'Lot z biletu',zarezerwowane:'Zarezerwowane',rezerwacja:
 const TIMING_NOTE = 'Wszystkie godziny są miejscowe. Loty według e-biletów; pozostałe godziny to plan do dopasowania do rozkładów i rezerwacji. „Do potwierdzenia” nie oznacza kupionego biletu. „Zarezerwowane” oznacza przyjętą rezerwację; numer pociągu i miejsca mogą być jeszcze wstępne.';
 
 /* ============================ TEMPLATES ============================ */
-const TABS = [['index.html','Agenda'],['atrakcje.html','Atrakcje'],['hotele.html','Hotele'],['niezbednik.html','Niezbędnik'],['pogoda.html','Przed wyjazdem'],['koszty.html','Koszty'],['decyzje.html','Przygotowania'],['druga-para.html','Druga rodzina'],['rezerwacje.html','Rezerwacje 🔒']];
+const TABS = [['index.html','Agenda'],['atrakcje.html','Atrakcje'],['opcje.html','Do wyboru'],['hotele.html','Hotele'],['niezbednik.html','Niezbędnik'],['pogoda.html','Przed wyjazdem'],['koszty.html','Koszty'],['decyzje.html','Przygotowania'],['druga-para.html','Druga rodzina'],['rezerwacje.html','Rezerwacje 🔒']];
 function nav(active,prefix){
   const link = (h,l) => `<a href="${prefix}${h}"${h===active?' class="on" aria-current="page"':''}>${l}</a>`;
   const more = [...TABS.filter(([h])=>!['index.html','rezerwacje.html','niezbednik.html'].includes(h)),['loty.html','Loty'],['druk.html','Druk / PDF'],['pokaz.html','Prezentacja']];
@@ -1362,6 +1364,55 @@ function atrakcjePage(){
   return shell({title:'Atrakcje: godziny, ceny, rezerwacje · Japonia 2027',desc:'Katalog atrakcji wyjazdu do Japonii z godzinami, cenami i linkami do rezerwacji.',prefix:'',active:'atrakcje.html',inner,pillsIdx:null});
 }
 
+
+/* ---- katalog opcji do rozstrzygnięcia ---- */
+function opcjePage(){
+  const KIND={ceremonia:'Ceremonie i kimono',warsztat:'Warsztaty',pokaz:'Pokazy i widoki',dzieci:'Dla dzieci'};
+  const BOOK={teraz:'Rezerwacja możliwa teraz',zapytanie:'Wymaga zapytania',okno:'Sprzedaż otworzy się później'};
+  const esc=s=>String(s).replace(/"/g,'&quot;');
+  const num=v=>typeof v==='number'?v:(v===''?'':Number(fill(v).replace(/\D/g,'')));
+  const card=o=>{const cost=num(o.cost), pln=cost===''?'':Math.round(cost*budget.RATE/10)*10;
+    return `<article class="opt" id="o-${o.id}" data-id="${o.id}" data-name="${esc(fill(o.name))}" data-day="${o.day}" data-kind="${o.kind}" data-slot="${o.slot}" data-book="${o.book}" data-cost="${cost}" data-def="${o.def}" data-when="${esc(fill(o.when))}">
+      <p class="opt-meta"><span>${KIND[o.kind]}</span><span>${fill(o.time)}</span>${o.tag?`<span class="opt-tag plan">${o.tag}</span>`:''}</p>
+      <h3>${fill(o.name)}</h3>
+      <p>${fill(o.desc)}</p>
+      <dl><dt>Gdzie</dt><dd>${fill(o.where)}</dd>
+        <dt>Cena</dt><dd>${fill(o.price)}${cost===''?'':` <b>Nasza czwórka: ${cost.toLocaleString('pl-PL')} JPY, około ${pln.toLocaleString('pl-PL')} zł.</b>`}</dd>
+        <dt>Rezerwacja</dt><dd><span class="opt-tag">${BOOK[o.book]}</span> ${fill(o.when)}.</dd>
+        <dt>Wpływ na plan</dt><dd>${fill(o.impact)}</dd></dl>
+      <p class="opt-links"><a href="${o.link}"${/^https/.test(o.link)?' target="_blank" rel="noopener"':''}>${/^https/.test(o.link)?'Strona operatora ↗':'Karta w katalogu atrakcji'}</a></p>
+      <div class="opt-choice" role="radiogroup" aria-label="Decyzja: ${esc(fill(o.name))}">
+        <label><input type="radio" name="opt-${o.id}" value="tak">Bierzemy</label>
+        <label><input type="radio" name="opt-${o.id}" value="moze">Do rozważenia</label>
+        <label><input type="radio" name="opt-${o.id}" value="nie">Odpada</label>
+      </div>
+    </article>`;};
+  const days=OPCJE_DNI.map(d=>`<section class="optday" id="dzien-${d.day.replace('.','')}"><h2 class="stitle">${d.day} · ${d.title}</h2><p class="lead-p">${d.note}</p><div class="optgrid">${OPCJE.filter(o=>o.day===d.day).map(card).join('')}</div></section>`).join('');
+  const inner=`<header class="hero kb"><div class="hbg"><div class="hbg-img" style="background:${heroBg('kioto',IMG.tea||IMG.fushimi)}"></div></div><div class="hero-inner"><p class="eyebrow">Decyzja do 31 grudnia 2026</p><h1>Do wyboru: ceremonie, warsztaty, pokazy</h1><p class="lead">Opcje wymagające rezerwacji albo zapytania: ${OPCJE.length}. Zaznaczcie, co bierzemy; strona policzy koszt i wskaże kolizje.</p></div></header>
+  <section id="wybor">
+    <p class="lead-p" style="margin-top:1.5rem">Przy każdej pozycji wybierzcie jedną z trzech decyzji. Wybór zapisuje się tylko na tym urządzeniu; przyciskiem „Kopiuj wybór” wyślecie go drugiej rodzinie. Koszt liczymy dla naszej czwórki, po kursie planistycznym 2,40 zł za 100 JPY. Ceny i zasady według stron operatorów, stan ${OPCJE_STAN}; ceny na Golden Week mogą być wyższe.</p>
+    <div class="optsum" id="optsum" data-rate="${budget.RATE}"><div class="optsum-row">
+      <p><b id="opt-n">0</b>bierzemy</p><p><b id="opt-m">0</b>do rozważenia</p><p><b id="opt-jpy">0 JPY</b><span id="opt-pln"></span></p>
+      <div class="optsum-actions"><button class="optbtn primary" id="opt-copy" type="button">Kopiuj wybór</button><button class="optbtn" id="opt-reset" type="button">Przywróć domyślne</button></div></div></div>
+    <div class="optlists">
+      <div class="card optconf" id="opt-conf" hidden><h3>Kolizje</h3><ul></ul></div>
+      <div class="card" id="opt-now" hidden><h3>Rezerwować teraz</h3><ul></ul></div>
+      <div class="card" id="opt-ask" hidden><h3>Wysłać zapytanie teraz</h3><ul></ul></div>
+      <div class="card" id="opt-later" hidden><h3>Czekają na otwarcie sprzedaży</h3><ul></ul></div>
+      <div class="card" id="opt-empty"><h3>Nic nie wybrano</h3><p class="note" style="margin:0">Zaznaczcie „Bierzemy” przy wybranych pozycjach, a pojawi się tu lista rezerwacji.</p></div>
+    </div>
+    <div class="optfilter" id="opt-filter" role="group" aria-label="Filtr">
+      <button class="optbtn" type="button" data-f="all" aria-pressed="true">Wszystkie</button>
+      <button class="optbtn" type="button" data-f="tak" aria-pressed="false">Bierzemy</button>
+      <button class="optbtn" type="button" data-f="moze" aria-pressed="false">Do rozważenia</button>
+      ${Object.entries(KIND).map(([k,l])=>`<button class="optbtn" type="button" data-f="${k}" aria-pressed="false">${l}</button>`).join('')}
+    </div>
+  </section>
+  ${days}
+  <script src="assets/opcje.js"></script>`;
+  return shell({title:'Do wyboru: ceremonie, warsztaty, pokazy · Japonia 2027',desc:'Katalog opcjonalnych atrakcji i ceremonii z cenami, terminami rezerwacji i licznikiem kosztu.',prefix:'',active:'opcje.html',inner,pillsIdx:null});
+}
+
 /* ============================ WRITE ============================ */
 DAYS.forEach((d,i)=>page(`days/${d.date}.html`, dayPage(d,i)));
 const ATR = atrakcjePage(); // read old before overwriting index (index doesn't touch atrakcje)
@@ -1376,6 +1427,7 @@ page('pogoda.html', pogodaPage());
 page('niezbednik.html', niezbednikPage());
 page('pokaz.html', pokazPage());
 page('druga-para.html', drugaParaPage());
+page('opcje.html', opcjePage());
 /* ===== Rezerwacje poza stroną: private/rezerwacje.md -> samodzielny plik private/rezerwacje-offline.html.
    Plik nie trafia do repo ani na Vercel; zapisuje się go w telefonach dorosłych (AirDrop, Pliki). ===== */
 {
@@ -1402,7 +1454,7 @@ fs.writeFileSync(DIR + '/terminy.ics', calendar(DEADLINES));
    HTML i kod pobieramy z sieci, po 5 sekundach korzystamy z kopii; obrazy z cache.
    Mapy (Leaflet/OSM) i pogoda wymagają sieci — bez niej po prostu się nie pokażą. */
 const PRECACHE = [
-  './','index.html','decyzje.html','atrakcje.html','hotele.html','loty.html','koszty.html','pogoda.html','niezbednik.html','druk.html','druk-skrot.html','pokaz.html','druga-para.html','assets/pokaz.css','assets/pokaz.js',
+  './','index.html','decyzje.html','atrakcje.html','hotele.html','loty.html','koszty.html','pogoda.html','niezbednik.html','druk.html','druk-skrot.html','pokaz.html','druga-para.html','opcje.html','assets/opcje.js','assets/pokaz.css','assets/pokaz.js',
   'assets/style.css','assets/app.js','assets/icon.svg',
   ...DAYS.map(d=>`days/${d.date}.html`),
   ...[...new Set(Object.values(DAYIMG))].flatMap(p=>[...new Set([p,small(p)])]).map(p=>p.replace(/^\//,'')),
