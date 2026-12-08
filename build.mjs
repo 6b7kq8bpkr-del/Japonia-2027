@@ -1371,15 +1371,21 @@ function opcjePage(){
   const BOOK={teraz:'Rezerwacja możliwa teraz',zapytanie:'Wymaga zapytania',okno:'Sprzedaż otworzy się później'};
   const esc=s=>String(s).replace(/"/g,'&quot;');
   const num=v=>typeof v==='number'?v:(v===''?'':Number(fill(v).replace(/\D/g,'')));
+  const OCL=['Tylko w Japonii','Frajda dla dzieci','Dopasowanie do planu','Wartość za cenę'], OCW=[3,3,2,2];
+  const score=o=>Math.round(o.oc.reduce((a,v,i)=>a+v*OCW[i],0)/5*10)/10;
+  const gauge=o=>{const sc=score(o), L=Math.PI*40, ang=Math.PI*(1-sc/10), nx=(50+31*Math.cos(ang)).toFixed(1), ny=(50-31*Math.sin(ang)).toFixed(1), txt=sc.toFixed(1).replace('.',',');
+    return `<div class="opt-gauge"><svg viewBox="0 0 100 58" role="img" aria-label="Atrakcyjność ${txt} na 10"><path class="g-track" d="M10 50A40 40 0 0 1 90 50"/><path class="g-fill" d="M10 50A40 40 0 0 1 90 50" stroke-dasharray="${(sc/10*L).toFixed(1)} ${L.toFixed(1)}"/><line class="g-needle" x1="50" y1="50" x2="${nx}" y2="${ny}"/><circle class="g-hub" cx="50" cy="50" r="3.5"/></svg><p><b>${txt}</b><span>atrakcyjność</span></p></div>`;};
+  const crit=o=>`<details class="opt-crit"><summary>Skąd ta ocena</summary><ul>${o.oc.map((v,i)=>`<li><span>${OCL[i]}</span><span class="dots" aria-label="${v} na 5">${'●'.repeat(v)}<i>${'●'.repeat(5-v)}</i></span></li>`).join('')}</ul></details>`;
   const card=o=>{const cost=num(o.cost), pln=cost===''?'':Math.round(cost*budget.RATE/10)*10;
     return `<article class="opt" id="o-${o.id}" data-id="${o.id}" data-name="${esc(fill(o.name))}" data-day="${o.day}" data-kind="${o.kind}" data-slot="${o.slot}" data-book="${o.book}" data-cost="${cost}" data-def="${o.def}" data-when="${esc(fill(o.when))}">
-      <p class="opt-meta"><span>${KIND[o.kind]}</span><span>${fill(o.time)}</span>${o.tag?`<span class="opt-tag plan">${o.tag}</span>`:''}</p>
-      <h3>${fill(o.name)}</h3>
+      <div class="opt-top"><div><p class="opt-meta"><span>${KIND[o.kind]}</span><span>${fill(o.time)}</span>${o.tag?`<span class="opt-tag plan">${o.tag}</span>`:''}</p>
+      <h3>${fill(o.name)}</h3></div>${gauge(o)}</div>
       <p>${fill(o.desc)}</p>
       <dl><dt>Gdzie</dt><dd>${fill(o.where)}</dd>
         <dt>Cena</dt><dd>${fill(o.price)}${cost===''?'':` <b>Nasza czwórka: ${cost.toLocaleString('pl-PL')} JPY, około ${pln.toLocaleString('pl-PL')} zł.</b>`}</dd>
-        <dt>Rezerwacja</dt><dd><span class="opt-tag">${BOOK[o.book]}</span> ${fill(o.when)}.</dd>
+        <dt>Rezerwacja</dt><dd><span class="opt-tag">${BOOK[o.book]}</span> ${fill(o.when).replace(/\.$/,'')}.</dd>
         <dt>Wpływ na plan</dt><dd>${fill(o.impact)}</dd></dl>
+      ${crit(o)}
       <p class="opt-links"><a href="${o.link}"${/^https/.test(o.link)?' target="_blank" rel="noopener"':''}>${/^https/.test(o.link)?'Strona operatora ↗':'Karta w katalogu atrakcji'}</a></p>
       <div class="opt-choice" role="radiogroup" aria-label="Decyzja: ${esc(fill(o.name))}">
         <label><input type="radio" name="opt-${o.id}" value="tak">Bierzemy</label>
@@ -1387,10 +1393,10 @@ function opcjePage(){
         <label><input type="radio" name="opt-${o.id}" value="nie">Odpada</label>
       </div>
     </article>`;};
-  const days=OPCJE_DNI.map(d=>`<section class="optday" id="dzien-${d.day.replace('.','')}"><h2 class="stitle">${d.day} · ${d.title}</h2><p class="lead-p">${d.note}</p><div class="optgrid">${OPCJE.filter(o=>o.day===d.day).map(card).join('')}</div></section>`).join('');
+  const days=OPCJE_DNI.map(d=>`<section class="optday" id="dzien-${d.day.replace('.','')}"><h2 class="stitle">${d.day} · ${d.title}</h2><p class="lead-p">${d.note}</p><div class="optgrid">${OPCJE.filter(o=>o.day===d.day).sort((a,b)=>score(b)-score(a)).map(card).join('')}</div></section>`).join('');
   const inner=`<header class="hero kb"><div class="hbg"><div class="hbg-img" style="background:${heroBg('kioto',IMG.tea||IMG.fushimi)}"></div></div><div class="hero-inner"><p class="eyebrow">Decyzja do 31 grudnia 2026</p><h1>Do wyboru: ceremonie, warsztaty, pokazy</h1><p class="lead">Opcje wymagające rezerwacji albo zapytania: ${OPCJE.length}. Zaznaczcie, co bierzemy; strona policzy koszt i wskaże kolizje.</p></div></header>
   <section id="wybor">
-    <p class="lead-p" style="margin-top:1.5rem">Przy każdej pozycji wybierzcie jedną z trzech decyzji. Wybór zapisuje się tylko na tym urządzeniu; przyciskiem „Kopiuj wybór” wyślecie go drugiej rodzinie. Koszt liczymy dla naszej czwórki, po kursie planistycznym 2,40 zł za 100 JPY. Ceny i zasady według stron operatorów, stan ${OPCJE_STAN}; ceny na Golden Week mogą być wyższe.</p>
+    <p class="lead-p" style="margin-top:1.5rem">Przy każdej pozycji wybierzcie jedną z trzech decyzji. Wybór zapisuje się tylko na tym urządzeniu; przyciskiem „Kopiuj wybór” wyślecie go drugiej rodzinie. Koszt liczymy dla naszej czwórki, po kursie planistycznym 2,40 zł za 100 JPY. Zegar przy każdej karcie pokazuje naszą ocenę atrakcyjności w skali 0-10: to średnia z czterech kryteriów (czy da się to przeżyć tylko w Japonii, frajda dla dzieci, dopasowanie do planu, wartość za cenę), a nie ocena z zewnątrz. W każdym dniu karty są ułożone od najwyższej oceny. Ceny i zasady według stron operatorów, stan ${OPCJE_STAN}; ceny na Golden Week mogą być wyższe.</p>
     <div class="optsum" id="optsum" data-rate="${budget.RATE}"><div class="optsum-row">
       <p><b id="opt-n">0</b>bierzemy</p><p><b id="opt-m">0</b>do rozważenia</p><p><b id="opt-jpy">0 JPY</b><span id="opt-pln"></span></p>
       <div class="optsum-actions"><button class="optbtn primary" id="opt-copy" type="button">Kopiuj wybór</button><button class="optbtn" id="opt-reset" type="button">Przywróć domyślne</button></div></div></div>
