@@ -69,6 +69,8 @@
         <tfoot><tr class="tot"><td class="cat">Suma całkowita</td><td></td><td class="num big" id="total">—</td></tr></tfoot>
       </table>
     </div>
+    <div class="money-states" aria-live="polite"><p><b>Koszty poniesione - zapłacone</b><span id="paidTotal">16 819 zł</span><small>Loty i aktualne bilety SmartEX. PLN za pociągi według kursu planistycznego.</small></p><p><b>Do zapłaty - pozostały budżet</b><span id="remainingTotal">26 109 zł</span><small>Noclegi oraz szacowane pozostałe przejazdy, jedzenie, atrakcje i rezerwa.</small></p></div>
+    <p class="note" id="paymentSplitNote">Zmiana kalkulatora nie zmienia historii płatności. Kwoty zwrotów za zastąpione bilety nie są dodatkowym kosztem podróży; ich wpływ na konto wymaga sprawdzenia.</p>
     <div class="stats">
       <div class="stat"><div class="k">Na osobę</div><div class="v" id="perPerson">—</div></div>
       <div class="stat"><div class="k">Na dzień (4 os.)</div><div class="v" id="perDay">—</div></div>
@@ -84,12 +86,16 @@
     </div>
   </section>
   <p><a href="rezerwacje.html">Prywatne potwierdzenia i rozliczenia obu rodzin →</a></p>
-  <footer>Przewodnik rodzinny · Japonia 27 kwietnia – 8 maja 2027 · strona nieindeksowana · wydanie a2f0d84<br>
-  Godziny pociągów, ceny biletów, warunki pogodowe i dostępność atrakcji potwierdźcie przed wyjazdem.<br><p class="offline-state" data-build="a2f0d84" role="status">Sprawdzam zapis planu offline…</p>
+  <footer>Przewodnik rodzinny · Japonia 27 kwietnia – 8 maja 2027 · strona nieindeksowana · wydanie 5e6ba21<br>
+  Godziny pociągów, ceny biletów, warunki pogodowe i dostępność atrakcji potwierdźcie przed wyjazdem.<br><p class="offline-state" data-build="5e6ba21" role="status">Sprawdzam zapis planu offline…</p>
   <a href="decyzje.html#zdjecia">Zdjęcia: Wikimedia Commons, autorzy i licencje</a> · mapy: © OpenStreetMap · <a href="index.html">Strona główna</a> · <a href="druk.html">Drukuj / zapisz jako PDF</a></footer>
   <script>
   (function(){
     var D={"flights":13643.36,"nights":8,"nightRate":1501.33,"transport":5474,"days":11,"foodRate":500,"attractions":3300,"extras":3000};
+    var paymentSplit=function paymentSplit(flights, railJPY, rate, plannedTotal) {
+ const paid = flights + railJPY.reduce((sum,n)=>sum+n,0)*rate;
+ return {paid, remaining:Math.max(0,plannedTotal-paid), belowPaid:plannedTotal<paid};
+};
     var ids=Object.keys(D),KEY="jp2027.calc";
     var fmt=function(n){return Math.round(n).toLocaleString("pl-PL")+" zł";};
     function num(id){var v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)?Math.max(0,v):0;}
@@ -123,6 +129,10 @@
       var amounts={flights:num("flights"),hotels:hotel,transport:num("transport"),food:food,attractions:num("attractions"),extras:num("extras")};
       document.querySelectorAll("[data-our-budget]").forEach(function(cell){cell.textContent=fmt(amounts[cell.dataset.ourBudget]);});
       document.getElementById("total").textContent=fmt(total);
+      var split=paymentSplit(13643.36,[70040,50290,12000],0.024,total);
+      document.getElementById("paidTotal").textContent=fmt(split.paid);
+      document.getElementById("remainingTotal").textContent=fmt(split.remaining);
+      document.getElementById("paymentSplitNote").textContent=split.belowPaid?"Ustawiony budżet jest niższy niż zapisane koszty zapłacone. Sprawdź wartości; kalkulator nie zmienia historii płatności.":"Zapłacone obejmuje loty i aktualne bilety SmartEX. Do zapłaty to reszta planu, w tym szacunki i rezerwa. Zwroty za zastąpione bilety wymagają sprawdzenia na koncie; nie doliczamy ich ponownie do kosztu podróży.";
       document.getElementById("perPerson").textContent=fmt(total/4);
       document.getElementById("perDay").textContent=fmt(total/(num("days")||1));
       document.getElementById("perNight").textContent=fmt(hotel/(num("nights")||1));

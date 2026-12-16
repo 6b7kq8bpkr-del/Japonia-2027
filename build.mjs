@@ -3,7 +3,7 @@ import {delayGuide, hakoneGuide} from './data/awaryjnie.mjs';
 import {POKEMON} from './data/warianty.mjs';
 import budget from './data/budget.cjs';
 import rail from './lib/rail.cjs';
-const {CALC,TICKET,RATE,OUR_RAIL,OUR_HOTELS,total} = budget;
+const {CALC,TICKET,RATE,OUR_RAIL,OUR_HOTELS,total,paymentSplit} = budget;
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
@@ -441,6 +441,8 @@ function kosztyPage(){
         <tfoot><tr class="tot"><td class="cat">Suma całkowita</td><td></td><td class="num big" id="total">—</td></tr></tfoot>
       </table>
     </div>
+    <div class="money-states" aria-live="polite"><p><b>Koszty poniesione - zapłacone</b><span id="paidTotal">${plz(TICKET.total+total(OUR_RAIL)*RATE)}</span><small>Loty i aktualne bilety SmartEX. PLN za pociągi według kursu planistycznego.</small></p><p><b>Do zapłaty - pozostały budżet</b><span id="remainingTotal">${plz(CALC.nights*CALC.nightRate+CALC.transport-total(OUR_RAIL)*RATE+CALC.days*CALC.foodRate+CALC.attractions+CALC.extras)}</span><small>Noclegi oraz szacowane pozostałe przejazdy, jedzenie, atrakcje i rezerwa.</small></p></div>
+    <p class="note" id="paymentSplitNote">Zmiana kalkulatora nie zmienia historii płatności. Kwoty zwrotów za zastąpione bilety nie są dodatkowym kosztem podróży; ich wpływ na konto wymaga sprawdzenia.</p>
     <div class="stats">
       <div class="stat"><div class="k">Na osobę</div><div class="v" id="perPerson">—</div></div>
       <div class="stat"><div class="k">Na dzień (4 os.)</div><div class="v" id="perDay">—</div></div>
@@ -460,6 +462,7 @@ function kosztyPage(){
   <script>
   (function(){
     var D=${JSON.stringify({flights:TICKET.total,...CALC})};
+    var paymentSplit=${paymentSplit.toString()};
     var ids=Object.keys(D),KEY="jp2027.calc";
     var fmt=function(n){return Math.round(n).toLocaleString("pl-PL")+" zł";};
     function num(id){var v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)?Math.max(0,v):0;}
@@ -493,6 +496,10 @@ function kosztyPage(){
       var amounts={flights:num("flights"),hotels:hotel,transport:num("transport"),food:food,attractions:num("attractions"),extras:num("extras")};
       document.querySelectorAll("[data-our-budget]").forEach(function(cell){cell.textContent=fmt(amounts[cell.dataset.ourBudget]);});
       document.getElementById("total").textContent=fmt(total);
+      var split=paymentSplit(${TICKET.total},${JSON.stringify(OUR_RAIL)},${RATE},total);
+      document.getElementById("paidTotal").textContent=fmt(split.paid);
+      document.getElementById("remainingTotal").textContent=fmt(split.remaining);
+      document.getElementById("paymentSplitNote").textContent=split.belowPaid?"Ustawiony budżet jest niższy niż zapisane koszty zapłacone. Sprawdź wartości; kalkulator nie zmienia historii płatności.":"Zapłacone obejmuje loty i aktualne bilety SmartEX. Do zapłaty to reszta planu, w tym szacunki i rezerwa. Zwroty za zastąpione bilety wymagają sprawdzenia na koncie; nie doliczamy ich ponownie do kosztu podróży.";
       document.getElementById("perPerson").textContent=fmt(total/4);
       document.getElementById("perDay").textContent=fmt(total/(num("days")||1));
       document.getElementById("perNight").textContent=fmt(hotel/(num("nights")||1));
