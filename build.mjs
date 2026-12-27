@@ -1,6 +1,6 @@
 import {appsGuide, groupIC} from './data/aplikacje.mjs';
 import {delayGuide, hakoneGuide} from './data/awaryjnie.mjs';
-import {POKEMON} from './data/warianty.mjs';
+import {mapModes as modesForDay} from './data/warianty.mjs';
 import budget from './data/budget.cjs';
 import rail from './lib/rail.cjs';
 const {CALC,TICKET,RATE,OUR_RAIL,OUR_HOTELS,total,paymentSplit} = budget;
@@ -112,9 +112,9 @@ const cardImg = (c,ph,alt,eager) => `<img class="dcimg" src="${ph}" alt="" width
 const JPSTOPS = [
   [35.772,140.393,'Narita - przylot 29.04 i odlot 7.05'],
   [34.9858,135.7588,'Kioto - 4 noce, 29.04-3.05'],
-  [34.6851,135.8048,'Nara - wycieczka z Kioto 1.05, bez zmiany hotelu'],
+  [34.6842,135.8275,'Nara - wycieczka z Kioto 1.05, bez zmiany hotelu'],
   [35.681,139.767,'Tokio - 3 noce, 3-6.05'],
-  [35.2337,139.0155,'Hakone - 1 noc, 6-7.05; potem przez Odawarę i Shinagawę na Naritę'],
+  [35.237761,138.997506,'Hakone - 1 noc, 6-7.05; potem przez Odawarę i Shinagawę na Naritę'],
   [35.6285,139.7388,'Shinagawa - przesiadki NEX/shinkansen 29.04 i 7.05'],
   [35.2564,139.1553,'Odawara - transfer z Hanaori i shinkansen 7.05'],
 ];
@@ -123,10 +123,11 @@ const JPROUTE = [0,5,1,2,1,3,4,6,5,0].map(i=>JPSTOPS[i].slice(0,2));
 /* ============================ HOTELS ============================ */
 
 const hotelStatus = id => `<p class="note booking-status">${esc(TRIP.hotels[id]?.text || '')} Stan zestawienia: ${TRIP.reviewed}; nie jest odświeżany automatycznie.</p>`;
+const mapURL=points=>'https://www.google.com/maps/dir/'+points.map(p=>p[3]?encodeURIComponent(p[3]):p[0]+','+p[1]).join('/');
 const gmapsQ = name => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name);
 // day date -> hotel id (check-in days)
 const DAYHOTEL = Object.fromEntries(DAYS.filter(d=>d.stay).map(d=>[d.date,d.stay]));
-const WXGEO = {'2027-04-29':[34.9858,135.7588],'2027-05-01':[34.6851,135.8048],'2027-05-03':[35.7148,139.7967],'2027-05-06':[35.2455,139.0195]}; // prognoza tam, gdzie spędzamy dzień/noc
+const WXGEO = {'2027-04-29':[34.9858,135.7588],'2027-05-01':[34.6842,135.8275],'2027-05-03':[35.7148,139.7967],'2027-05-06':[35.2455,139.0195]}; // prognoza tam, gdzie spędzamy dzień/noc
 const DAYINT = Object.fromEntries(DAYS.map(d=>[d.date,[d.level,d.brief.focus]]));
 const DAYFLEX = Object.fromEntries(DAYS.map(d=>[d.date,[d.brief.must,d.brief.cut]]));
 const LEVEL_LABEL = {g:'Lekki', y:'Średni', r:'Intensywny'};
@@ -246,10 +247,10 @@ function dayPage(d,i){
   const tl=d.tl.map(([time,title,desc,kind,pre])=>'<li id="krok-'+time.replace(/[^0-9]/g,'')+'" class="'+(kind||'plan')+'"><div class="tm">'+time.replace('8.05 ','8.05<br>')+'</div><div class="bd">'+
     (desc?'<details class="event"><summary><span class="h">'+title+'</span>'+(kind?'<span class="event-tag '+kind+'">'+ITEM_LABEL[kind]+'</span>':'')+'</summary>'+stepRoute(d,time,true)+'<p class="d">'+desc+'</p>'+stepExtra(time,pre)+'</details>':'<p class="h">'+title+'</p>')+'</div></li>').join('');
   const fullGeo=GEO[d.date]||[];
-  const modes=d.date==='2027-05-06'?[{id:'local',label:'Na miejscu w Hakone',points:fullGeo.slice(1)},{id:'arrival',label:'Dojazd z Tokio',points:fullGeo}]:d.date==='2027-05-05'?POKEMON.maps:[];
+  const modes=modesForDay(d.date,fullGeo);
   const geo=modes.length?modes[0].points:fullGeo;
   const mapModes=modes.length?'<div class="map-modes" role="group" aria-label="Widok mapy">'+modes.map((m,i)=>'<button type="button" data-map-mode="'+i+'" aria-pressed="'+(i===0)+'">'+m.label+'</button>').join('')+'</div><script type="application/json" id="geo-modes">'+JSON.stringify(modes)+'</script>':'';
-  const gdir=geo.length?'https://www.google.com/maps/dir/'+geo.map(g=>g[0]+','+g[1]).join('/'):'#';
+  const gdir=geo.length?mapURL(geo):'#';
   const brief=d.brief;
   const mapSec=geo.length?'<section id="mapa"><h2 class="stitle">Mapa dnia</h2><div class="card">'+mapModes+'<p id="mapSelection" aria-live="polite">Wszystkie punkty dnia</p><button type="button" class="reset" id="mapReset" hidden>Pokaż cały dzień</button><div class="maphold"><button class="mapbtn" id="mapActivate">Aktywuj mapę</button><div id="map" class="map"></div></div><details class="map-points"><summary>Punkty na mapie</summary><ol class="maplegend">'+geo.map((g,i)=>'<li><span class="mn">'+(i+1)+'</span> '+g[2]+'</li>').join('')+'</ol></details><a class="gmap" href="'+gdir+'" target="_blank" rel="noopener">Otwórz punkty w Google Maps ↗</a><p class="note">Linia łączy punkty orientacyjnie. Google Maps może domyślnie wybrać samochód; ustawcie właściwy środek transportu i datę.</p><script type="application/json" id="geo">'+JSON.stringify(geo)+'</script></div></section>':'';
   const weather=WXGEO[d.date]||geo[0];
@@ -540,8 +541,8 @@ function hotelePage(){
     </div>`).join('');
   const HOTELGEO=[
     [34.9858,135.7588,'Kyoto Station - okolica pierwszej bazy (4 noce)'],
-    [35.6723,139.7367,'Akasaka - okolica bazy w Tokio (3 noce)'],
-    [35.2337,139.0155,'Hakone Ashinoko Hanaori · Tōgendai, jezioro Ashi (1 noc)'],
+    [35.66979,139.733125,'Akasaka - okolica bazy w Tokio (3 noce)'],
+    [35.237761,138.997506,'Hakone Ashinoko Hanaori · Tōgendai, jezioro Ashi (1 noc)'],
   ];
   const inner=`
   <header class="hero kb">
@@ -737,7 +738,9 @@ ${daySlides}
 function drukSkrotPage(){
   const days=DAYS.map((d,i)=>{
     const H=HOTELS.find(h=>h.id===d.stay);
-    const route='https://www.google.com/maps/dir/'+(GEO[d.date]||[]).map(p=>p[0]+','+p[1]).join('/');
+    const points=GEO[d.date]||[];
+    const variants=modesForDay(d.date,points);
+    const routeLinks=(variants.length?variants:[{label:'Punkty trasy w Google Maps',points}]).map(m=>'<a href="'+mapURL(m.points)+'">'+esc(m.label)+'</a>').join(' · ');
     const transport=d.facts.find(f=>f[1]==='Transport')?.[0]||'Według godzin poniżej';
     return `<article class="travel-day" id="d${i+1}"><header><p class="eyebrow">Japonia 2027 · 7 osób · dzień ${i+1} z ${DAYS.length}</p><h1>${d.title}</h1><p class="date">${d.dow} · ${d.dd} 2027</p></header>
     <p class="rhythm"><b>Start:</b> ${d.brief.start} · <b>Koniec:</b> ${d.brief.end} · <b>Tempo:</b> ${LEVEL_LABEL[d.level]}</p>
@@ -745,7 +748,7 @@ function drukSkrotPage(){
     <table><thead><tr><th>Godzina</th><th>Plan i status</th></tr></thead><tbody>${d.tl.map(([t,title,,kind])=>`<tr><td>${t}</td><td>${title}${kind?` <small>${ITEM_LABEL[kind]}</small>`:''}</td></tr>`).join('')}</tbody></table>
     <div class="essentials"><p><b>Chronimy:</b> ${d.brief.must}</p><p><b>Można odpuścić:</b> ${d.brief.cut}</p><p><b>Sprawdź:</b> ${d.brief.check}</p><p><b>Plan B:</b> ${DAYRAIN[d.date]||'Spokojniejszy wariant dnia zgodnie z warunkami i samopoczuciem.'}</p></div>
     <section class="sleep"><h2>${H?'Nocleg: '+H.name:'Noc w podróży'}</h2>${H?`<p>${H.jp?'<span lang="ja">'+H.jp+'</span> · ':''}${H.near}</p><p>${esc(TRIP.hotels[H.id]?.text||'Sprawdź potwierdzenie.')}</p><a href="${gmapsQ(H.mapsq||H.name)}">Hotel w Google Maps</a>`:`<p>${d.date==='2027-05-07'?'Lot przez Abu Zabi. Lądowanie w Warszawie 8 maja o {{lot.waw.przylot}}.':'Nocny lot do Japonii; przylot na Naritę 29 kwietnia o {{lot.nrt.przylot}}.'}</p>`}</section>
-    <footer><a href="https://japonia-2027.vercel.app/days/${d.date}.html">Pełny dzień: japonia-2027.vercel.app/days/${d.date}.html</a><br><a href="${route}">Punkty trasy w Google Maps</a> · <a href="https://japonia-2027.vercel.app/rezerwacje.html">Prywatne potwierdzenia</a><p>Godziny miejscowe. Rozkłady i atrakcje wymagają potwierdzenia. Zarezerwowane nie oznacza opłacone; miejsca mogą być wstępne. Wydanie ${BUILD_ID}.</p></footer></article>`;
+    <footer><a href="https://japonia-2027.vercel.app/days/${d.date}.html">Pełny dzień: japonia-2027.vercel.app/days/${d.date}.html</a><br>${routeLinks} · <a href="https://japonia-2027.vercel.app/rezerwacje.html">Prywatne potwierdzenia</a><p>Godziny miejscowe. Rozkłady i atrakcje wymagają potwierdzenia. Zarezerwowane nie oznacza opłacone; miejsca mogą być wstępne. Wydanie ${BUILD_ID}.</p></footer></article>`;
   }).join('');
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Plan na drogę · Japonia 2027</title><style>
   *{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#1c2530;font:15px/1.4 system-ui,sans-serif}a{color:#1b3a6b}.toolbar{padding:1rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;max-width:60rem;margin:auto}.toolbar button{background:#1b3a6b;color:white;border:0;border-radius:.25rem;padding:.7rem 1rem;font:inherit;cursor:pointer}.hint{max-width:52rem;margin:0 auto 1rem;padding:0 1rem;font-size:.9rem}.travel-day{background:white;max-width:52rem;margin:1rem auto;padding:2rem;border:1px solid #d8d5ce}.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:#52627a;margin:0}h1{font:600 1.8rem/1.15 Georgia,serif;margin:.5rem 0}.date{font-weight:600;color:#1b3a6b;margin:0 0 1rem}.rhythm{border-top:2px solid #1b3a6b;padding-top:.6rem}p{margin:.5rem 0}table{border-collapse:collapse;width:100%;margin:.8rem 0}th{text-align:left;font-size:.8rem;text-transform:uppercase;color:#52627a}td,th{padding:.35rem 0;border-bottom:1px solid #e0e3e8;vertical-align:top}td:first-child{width:4.8rem;font-weight:650;color:#1b3a6b;font-variant-numeric:tabular-nums}small{font-size:.7rem;border:1px solid #a4adba;border-radius:.2rem;padding:.05rem .25rem;margin-left:.3rem;white-space:nowrap}.essentials{border-left:3px solid #b98a34;padding-left:.7rem}.sleep{margin-top:.7rem;padding-top:.5rem;border-top:1px solid #ccd1d9}h2{font-size:1rem;margin:0}footer{border-top:1px solid #ccd1d9;margin-top:.7rem;padding-top:.5rem;font-size:.75rem;color:#52627a;overflow-wrap:anywhere}@media(max-width:600px){.travel-day{padding:1rem;margin:.7rem}.toolbar{gap:.7rem}h1{font-size:1.5rem} }

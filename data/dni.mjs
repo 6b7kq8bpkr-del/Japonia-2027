@@ -49,17 +49,17 @@ export const DAYCROWD = {
 };
 
 export const GEO = {
-  '2027-04-27':[[52.1657,20.9671,'Lotnisko Chopina (wylot {{lot.waw.odlot}})'],[24.4330,54.6511,'Lotnisko Abu Zabi ({{lot.auh.przylot}})'],[24.4539,54.3773,'Al Wahda - okolica hotelu; dokładny adres w karcie noclegu']],
-  '2027-04-28':[[24.4128,54.4750,'Wielki Meczet Szejka Zajida'],[24.5333,54.3981,'Luwr Abu Zabi - opcja zamiast pałacu'],[24.4539,54.3773,'Al Wahda - odpoczynek w hotelu'],[24.4330,54.6511,'Lotnisko (wylot {{lot.auh.odlot}})']],
+  '2027-04-27':[[52.1657,20.9671,'Lotnisko Chopina (wylot {{lot.waw.odlot}})'],[24.4330,54.6511,'Lotnisko Abu Zabi ({{lot.auh.przylot}})'],[24.47121,54.37382,'Grand Millennium Al Wahda']],
+  '2027-04-28':[[24.4128,54.4750,'Wielki Meczet Szejka Zajida'],[24.5333,54.3981,'Luwr Abu Zabi - opcja zamiast pałacu'],[24.47121,54.37382,'Grand Millennium Al Wahda'],[24.4330,54.6511,'Lotnisko (wylot {{lot.auh.odlot}})']],
   '2027-04-29':[[35.772,140.393,'Narita (przylot {{lot.nrt.przylot}})'],[35.6285,139.7388,'Shinagawa (NEX → shinkansen)'],[34.9858,135.7588,'Kyoto Station - hotel po stronie południowej']],
   '2027-04-30':[[34.9671,135.7727,'Fushimi Inari - krótka pętla'],[34.9858,135.7588,'Kyoto Station - ramen i odpoczynek w hotelu'],[34.9949,135.7850,'Kiyomizu-dera - opcjonalnie po sjeście'],[34.9983,135.7808,'Sannenzaka i Ninenzaka - zejście pieszo'],[35.0037,135.7785,'Yasaka i Gion - wieczorny spacer']],
   '2027-05-01':[[34.9858,135.7588,'Kyoto Station - wyjazd i powrót'],[34.6842,135.8275,'Kintetsu-Nara - stacja'],[34.6851,135.8430,'Park Nara i jelenie'],[34.6890,135.8398,'Tōdai-ji - Wielki Budda'],[34.6826,135.8292,'Pasaż Higashimuki - lunch i mochi']],
   '2027-05-02':[[35.0394,135.7292,'Kinkaku-ji - Złoty Pawilon'],[35.0394,135.7312,'KOTO - herbaciarnia tuż obok; adres w rezerwacji'],[35.032420,135.720016,'Kinugasa - sklep przy Ryōan-ji, opcja po herbacie'],[34.9858,135.7588,'Kyoto Station - hotel i pakowanie; pranie tylko dla chętnych']],
-  '2027-05-03':[[34.9858,135.7588,'Kyoto Station'],[35.681,139.767,'Tokyo Station'],[35.6723,139.7367,'Akasaka - okolica bazy; hotel z linku w karcie'],[35.7148,139.7967,'Asakusa / Sensō-ji'],[35.7124,139.7929,'Asakusa Sumo Club - pokaz o {{sumo.start}}, do rezerwacji']],
+  '2027-05-03':[[34.9858,135.7588,'Kyoto Station'],[35.681,139.767,'Tokyo Station'],[35.66979,139.733125,'MIMARU Tokyo Akasaka'],[35.7148,139.7967,'Asakusa / Sensō-ji'],[35.7124,139.7929,'Asakusa Sumo Club - pokaz o {{sumo.start}}, do rezerwacji']],
   '2027-05-04':[[35.6764,139.6993,'Meiji Jingū - dla chętnych'],[35.6702,139.7026,'Harajuku'],[35.6688,139.7068,'Cat Street - Supreme, Stüssy, BAPE, Palace'],[35.6619,139.6987,'Shibuya PARCO / Pokémon Center - wariant bez Café'],[35.6595,139.7005,'Shibuya Sky - po zdobyciu biletu']],
   '2027-05-05':[[35.6745,139.7395,'Hie-jinja - krótki spacer, opcja'],[35.6817,139.7740,'Pokémon Center TOKYO DX; Café tylko z rezerwacją'],[35.7022,139.7741,'Akihabara - opcja na 60-90 minut']],
-  '2027-05-06':[[35.6652,139.7123,'Omotesandō - Romancecar Metro Hakone'],[35.2332,139.1036,'Hakone-Yumoto - przesiadka'],[35.2503,139.0503,'Gōra'],[35.2445,139.0197,'Ōwakudani - jeśli kolejka działa'],[35.2337,139.0155,'Tōgendai - Hanaori w pobliżu, nocleg']],
-  '2027-05-07':[[35.2337,139.0155,'Tōgendai - wyjazd około 09:00'],[35.2564,139.1553,'Odawara - cel około 10:30'],[35.6285,139.7388,'Shinagawa - przesiadka na NEX'],[35.772,140.393,'Narita - cel przed 14:30, wylot {{lot.nrt.odlot}}']],
+  '2027-05-06':[[35.6652,139.7123,'Omotesandō - Romancecar Metro Hakone'],[35.2332,139.1036,'Hakone-Yumoto - przesiadka'],[35.2503,139.0503,'Gōra'],[35.2445,139.0197,'Ōwakudani - jeśli kolejka działa'],[35.237861,138.994583,'Tōgendai • stacja'],[35.237761,138.997506,'Hakone Ashinoko Hanaori']],
+  '2027-05-07':[[35.237761,138.997506,'Hakone Ashinoko Hanaori - wyjazd około 09:00'],[35.2564,139.1553,'Odawara - cel około 10:30'],[35.6285,139.7388,'Shinagawa - przesiadka na NEX'],[35.772,140.393,'Narita - cel przed 14:30, wylot {{lot.nrt.odlot}}']],
 };
 export const A = (id,label)=>({id,label}); // attraction link helper
 

@@ -69,7 +69,7 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
     document.querySelectorAll('[data-map-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     var legend=document.querySelector('.maplegend');legend.textContent='';
     selected.forEach(function(point,i){var item=document.createElement('li'),num=document.createElement('span');num.className='mn';num.textContent=i+1;item.appendChild(num);item.appendChild(document.createTextNode(' '+point[2]));legend.appendChild(item);});
-    document.querySelector('.gmap').href='https://www.google.com/maps/dir/'+selected.map(p=>p[0]+','+p[1]).join('/');
+    document.querySelector('.gmap').href='https://www.google.com/maps/dir/'+selected.map(p=>p[3]?encodeURIComponent(p[3]):p[0]+','+p[1]).join('/');
     if(map)render(selected);else activate();
   });});}
 
@@ -92,7 +92,7 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map);}else layer.clearLayers();
     var legend=document.querySelector('.maplegend');
     if(legend){legend.textContent='';stops.forEach(function(point,i){var item=document.createElement('li'),num=document.createElement('span');num.className='mn';num.textContent=i+1;item.appendChild(num);item.appendChild(document.createTextNode(' '+point[2]));legend.appendChild(item);});}
-    var gmap=document.querySelector('.gmap');if(gmap)gmap.href='https://www.google.com/maps/dir/'+stops.map(p=>p[0]+','+p[1]).join('/');
+    var gmap=document.querySelector('.gmap');if(gmap)gmap.href='https://www.google.com/maps/dir/'+stops.map(p=>p[3]?encodeURIComponent(p[3]):p[0]+','+p[1]).join('/');
     var pts=[];
     stops.forEach(function(s,i){ var ll=[s[0],s[1]]; pts.push(ll);
       L.marker(ll,{icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:'<div class="mk">'+(i+1)+'</div>'})})
@@ -169,11 +169,11 @@ if(cd){var days=Math.max(0,Math.ceil((new Date('2027-04-27T00:00:00+02:00')-cloc
   var host=document.getElementById('livewx');
   if(!host) return;
   var LOC=[
-    {n:'🕌 Abu Zabi',la:24.4539,lo:54.3773,tz:'Asia/Dubai'},
+    {n:'🕌 Abu Zabi',la:24.47121,lo:54.37382,tz:'Asia/Dubai'},
     {n:'⛩️ Kioto',la:35.0116,lo:135.7681,tz:'Asia/Tokyo'},
     {n:'Nara',la:34.6851,lo:135.8048,tz:'Asia/Tokyo'},
     {n:'🏙️ Tokio',la:35.6723,lo:139.7367,tz:'Asia/Tokyo'},
-    {n:'♨️ Hakone (jezioro Ashi)',la:35.2337,lo:139.0155,tz:'Asia/Tokyo'}
+    {n:'♨️ Hakone (jezioro Ashi)',la:35.237761,lo:138.997506,tz:'Asia/Tokyo'}
   ];
   function ico(c){return c===0?'☀️':c<=3?'⛅':(c===45||c===48)?'🌫️':(c>=51&&c<=57)?'🌦️':(c>=61&&c<=67)?'🌧️':(c>=71&&c<=77)?'🌨️':(c>=80&&c<=82)?'🌦️':(c>=85&&c<=86)?'🌨️':c>=95?'⛈️':'☁️';}
   function lbl(c){return c===0?'Bezchmurnie':c<=3?'Częściowe zachmurzenie':(c===45||c===48)?'Mgła':(c>=51&&c<=57)?'Mżawka':(c>=61&&c<=67)?'Deszcz':(c>=71&&c<=77)?'Śnieg':(c>=80&&c<=82)?'Przelotny deszcz':(c>=85&&c<=86)?'Przelotny śnieg':c>=95?'Burza':'Zachmurzenie';}
