@@ -12,7 +12,7 @@ function hakone(adults, children) {
  return {pass,tickets,saving:Math.round((pass-tickets)*RATE)};
 }
 const HAKONE = {ours:hakone(3,1),other:hakone(3,0)};
-const CALC = {nights:8,nightRate:1501.33,transport:5474-HAKONE.ours.saving,days:11,foodRate:500,attractions:3300,extras:3000};
+const CALC = {nights:8,nightRate:1501.33,transport:5474-HAKONE.ours.saving,days:11,foodRate:500,sushiExtra:350,attractions:3300,extras:3000};
 const TICKET = {family:13643.36,bag:0,total:13643.36,label:'27.04-7.05 ze stopoverem tam; powrót do WAW 8.05 - kupione 8.09.2026'};
 const {paymentSplit}=require('../lib/payment-split.cjs');
 module.exports = {HAKONE,paymentSplit,RATE,OUR_RAIL,OTHER_RAIL,OUR_HOTELS,total,CALC,TICKET};

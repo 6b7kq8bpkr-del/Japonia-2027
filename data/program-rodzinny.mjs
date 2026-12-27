@@ -1,4 +1,5 @@
 // Po korektach czasu podróży ujednolicamy program, mapy, wydruki i prezentację.
+import {ITAMAE} from './warianty.mjs';
 export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  const day=date=>DAYS.find(d=>d.date===date);
  const pins=(d,items)=>{for(const [time,map] of Object.entries(items))STEPX[d.date][time]={map}};
@@ -91,14 +92,17 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  STEPX[s.date]={};pins(s,{'09:50':'Harajuku Station','10:15':'Meiji Jingu','12:45':'Omotesando Station','13:00':'Omotesando Yakiniku KINTAN','16:15':'Shibuya Scramble Crossing','16:30':'Hachiko Statue Shibuya','17:00':'Shibuya Sky'});
  routes[s.date]={'14:30':['Omotesando Station Tokyo','Shibuya Center Gai Tokyo','Pieszo','Czas wolny w Shibui',[],[[0,0],[20,30],[0,0],'Przy większym tłoku skracamy czas wolny.']]};
  b.title='Urodziny Marcela • Pokémon Café, teamLab Borderless i opcjonalnie Shinjuku';
- b.lead+=' Jeśli skończymy kolację do 20:00, możemy pojechać do Shinjuku.';
+ b.lead+=' O 18:30 planujemy sushi w Itamae Akasaka. Jeśli skończymy kolację do 20:00, możemy pojechać do Shinjuku.';
  b.brief.end='około 20:00 lub 22:00 z Shinjuku';b.brief.cut+=' Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
- at(b,'18:30')[1]='Kolacja urodzinowa Marcela • ESSE DUE Akasaka';
- at(b,'18:30')[2]='Stolik dla siedmiu do potwierdzenia. Planujemy około 90 minut, do 20:00. Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
- b.tl.push(['20:00','Opcjonalnie • metro z Akasaki do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
+ at(b,'17:30')[2]='Po wyjściu z teamLab jedziemy do Itamae Sushi Akasaka przy stacji Akasaka-mitsuke. Cel na 18:15 • Taisuikan Bldg 1F, Akasaka 3-10-1.';
+ at(b,'18:30')[1]='Kolacja urodzinowa Marcela • Itamae Sushi Akasaka';
+ at(b,'18:30')[2]='Chcemy zamawiać nigiri z karty. Siedem miejsc obok siebie przy ladzie, z widokiem na pracę szefa, wymaga potwierdzenia. Budżet z napojami dla siódemki około 1 050 zł. Planujemy około 90 minut, do 20:00. Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
+ at(b,'18:30')[4]='Status 27.12.2026 • termin majowy jeszcze niedostępny w kalendarzu. Lokal podaje, że rezerwacje wymagają zestawu. Tabelog dla innej daty udostępniał same miejsca. Przed rezerwacją potwierdźcie zamawianie z karty i 7 sąsiednich miejsc przy ladzie. <a href="tel:+81366597288">+81 3 6659 7288</a> · <a href="https://itamae.co.jp/shop/akasaka/">Restauracja</a> · <a href="https://tabelog.com/en/tokyo/A1308/A130801/13269600/">Tabelog</a> · <a href="https://itamae.co.jp/menu/nigiri_teiban/">Nigiri ze zdjęciami</a>.';
+ b.tips.push('Pytanie do obsługi • 2027年5月5日（水・祝）18時30分に、大人4名と子ども3名で、職人さんが握る様子が見えるカウンター席を7名横並びで予約できますか？息子の13歳の誕生日です。コースではなく、当日お好みで注文したいです。予約はいつから可能でしょうか？');
+ b.tl.push(['20:00','Opcjonalnie • metro z Akasaka-mitsuke do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
  ['20:40','Shinjuku nocą • kot 3D, neony i Godzilla','Zaczynamy od ekranu Cross Shinjuku Vision. Następnie spacer do Godzilla Road i zdjęcie głowy Godzilli z ulicy. Zostajemy razem na głównych ulicach.'],
  ['21:20','Powrót do Akasaki','Powrót metrem do hotelu około 22:00. Bagaże na jutro przygotowaliśmy rano.']);
- pins(b,{'18:30':'ESSE DUE Akasaka, 6-11-13 Akasaka, Minato, Tokyo','20:00':'Shinjuku Station East Exit','20:40':'Cross Shinjuku Vision','21:20':'Shinjuku Station'});
+ pins(b,{'17:30':ITAMAE,'18:30':ITAMAE,'20:00':'Shinjuku Station East Exit','20:40':'Cross Shinjuku Vision','21:20':'Shinjuku Station'});
  b.facts[0][0]='Muzeum i wieczorny spacer';
  b.tips.push('<a href="https://www.google.com/maps/dir/?api=1&origin=Cross+Shinjuku+Vision&destination=Godzilla+Head+Shinjuku&travelmode=walking">Trasa piesza od ekranu z kotem do Godzilli</a>. Jeśli kolacja się przedłuży, pomińcie Shinjuku.');
  const h=day('2027-05-06');

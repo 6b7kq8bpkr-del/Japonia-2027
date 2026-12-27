@@ -37,7 +37,7 @@ const CLOSED = {
 const SOURCES = ['build.mjs', 'lib/trip-state.json', 'lib/calendar.mjs', 'lib/facts.cjs', 'lib/rail.cjs', ...['data','src'].flatMap(d => fs.existsSync(DIR+'/'+d) ? fs.readdirSync(DIR+'/'+d).sort().map(f => d+'/'+f) : [])];
 const BUILD_ID = SOURCES.reduce((h,f) => h.update(fs.readFileSync(DIR+'/'+f)), crypto.createHash('sha1')).digest('hex').slice(0,7);
 /* Budżet w tysiącach złotych liczony z tych samych wartości co kalkulator. */
-const BUDGET_K = Math.round((TICKET.total + CALC.nights*CALC.nightRate + CALC.transport + CALC.days*CALC.foodRate + CALC.attractions + CALC.extras)/1000);
+const BUDGET_K = Math.round((TICKET.total + CALC.nights*CALC.nightRate + CALC.transport + CALC.days*CALC.foodRate+CALC.sushiExtra + CALC.attractions + CALC.extras)/1000);
 // własny formatter — Node w tym środowisku ma okrojone ICU i ignoruje locale pl-PL
 const plz  = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' zł';
 const GROUP_RULE = 'Wspólne przejazdy, KOTO, sumo i kolacja urodzinowa. Zakupy, część spacerów i zwykłe lunche mogą odbywać się w układzie 4+3. Każda podgrupa ma dorosłego, internet, swoje bilety i ustalony punkt zbiórki.';
@@ -442,13 +442,14 @@ function kosztyPage(){
           <tr><td class="cat">🏨 Noclegi<span class="hint">Trzy rezerwacje: łącznie <b>500 443 JPY</b>; w potwierdzeniach z 8.09 zapłacono 0 JPY. Średnia poniżej daje około 12 tys. zł, zależnie od kursu i podatków. Abu Zabi z vouchera stopover.</span></td><td class="num"><input type="number" id="nights" aria-label="Liczba nocy w Japonii" class="sm" value="${CALC.nights}" min="0"><span class="x">×</span><input type="number" id="nightRate" aria-label="Średni koszt noclegu rodzinnego, zł" class="sm" value="${CALC.nightRate}" min="0" step="10"></td><td class="num" id="hotelAmt">—</td></tr>
           <tr><td class="cat">🚄 Transport w Japonii<span class="hint">3 taryfy dorosłe + 1 dziecięca, kurs planistyczny 2,40 zł / 100 JPY. Trzy shinkanseny opłacone: ${total(OUR_RAIL).toLocaleString('pl-PL')} JPY (planistycznie ${plz(total(OUR_RAIL)*RATE)}); w puli także Hakone, dzień w Narze, metro, taksówki w Kioto oraz transfery w Abu Zabi. ${CALC.transport} zł jest budżetem z zapasem (z dopłatą za Green Car 29.04), nie sumą opłaconych biletów.</span></td><td class="num">—</td><td class="num"><input type="number" id="transport" aria-label="Budżet transportu, zł" value="${CALC.transport}" min="0" step="1"></td></tr>
           <tr><td class="cat">🍜 Wyżywienie<span class="hint">dni × stawka na rodzinę (pierwszy dzień w samolocie liczymy symbolicznie)</span></td><td class="num"><input type="number" id="days" aria-label="Liczba dni wyżywienia" class="sm" value="${CALC.days}" min="0"><span class="x">×</span><input type="number" id="foodRate" aria-label="Wyżywienie rodziny na dzień, zł" class="sm" value="${CALC.foodRate}" min="0" step="10"></td><td class="num" id="foodAmt">—</td></tr>
+          <tr><td class="cat">🍣 Itamae Sushi • dopłata 5 maja<span class="hint">Na kolację z napojami planujemy 600 zł dla czwórki. Z podstawowej stawki 500 zł za dzień przypisujemy 250 zł na kolację. Dodajemy tylko różnicę. Przy zmianie stawki możesz dostosować dopłatę.</span></td><td class="num">+</td><td class="num"><input type="number" id="sushiExtra" aria-label="Dopłata za kolację w Itamae Sushi, zł" value="${CALC.sushiExtra}" min="0" step="1"></td></tr>
           <tr><td class="cat">🎟️ Atrakcje i warsztaty<span class="hint">Pula obejmuje KOTO (obecnie {{koto.cena}} za rodzinę, około 278 zł przy kursie planistycznym), rezerwę na niepotwierdzony warsztat Kinugasa, Tōdai-ji w Narze, świątynie, Café, taras i sumo w programie podstawowym. Cena warsztatu nie jest znana, nie wpisujemy 0 zł. Pula 3300 zł pozostaje szacunkiem, nie sumą ofert. Posiłku z pokazu nie liczcie drugi raz.</span></td><td class="num">—</td><td class="num"><input type="number" id="attractions" aria-label="Budżet atrakcji, zł" value="${CALC.attractions}" min="0" step="100"></td></tr>
           <tr><td class="cat">🎁 Pamiątki + rezerwa<span class="hint">bufor na nieprzewidziane; streetwear dla dzieci (4.05) liczcie osobno — koszulka ~150–300 zł, bluza ~500–1 000 zł</span></td><td class="num">—</td><td class="num"><input type="number" id="extras" aria-label="Rezerwa i dodatkowe wydatki, zł" value="${CALC.extras}" min="0" step="100"></td></tr>
         </tbody>
         <tfoot><tr class="tot"><td class="cat">Suma całkowita</td><td></td><td class="num big" id="total">—</td></tr></tfoot>
       </table>
     </div>
-    <div class="money-states" aria-live="polite"><p><b>Koszty poniesione - zapłacone</b><span id="paidTotal">${plz(TICKET.total+total(OUR_RAIL)*RATE)}</span><small>Loty i aktualne bilety SmartEX. PLN za pociągi według kursu planistycznego.</small></p><p><b>Do zapłaty - pozostały budżet</b><span id="remainingTotal">${plz(CALC.nights*CALC.nightRate+CALC.transport-total(OUR_RAIL)*RATE+CALC.days*CALC.foodRate+CALC.attractions+CALC.extras)}</span><small>Noclegi oraz szacowane pozostałe przejazdy, jedzenie, atrakcje i rezerwa.</small></p></div>
+    <div class="money-states" aria-live="polite"><p><b>Koszty poniesione - zapłacone</b><span id="paidTotal">${plz(TICKET.total+total(OUR_RAIL)*RATE)}</span><small>Loty i aktualne bilety SmartEX. PLN za pociągi według kursu planistycznego.</small></p><p><b>Do zapłaty - pozostały budżet</b><span id="remainingTotal">${plz(CALC.nights*CALC.nightRate+CALC.transport-total(OUR_RAIL)*RATE+CALC.days*CALC.foodRate+CALC.sushiExtra+CALC.attractions+CALC.extras)}</span><small>Noclegi oraz szacowane pozostałe przejazdy, jedzenie, atrakcje i rezerwa.</small></p></div>
     <p class="note" id="paymentSplitNote">Zmiana kalkulatora nie zmienia historii płatności. Kwoty zwrotów za zastąpione bilety nie są dodatkowym kosztem podróży; ich wpływ na konto wymaga sprawdzenia.</p>
     <div class="stats">
       <div class="stat"><div class="k">Na osobę</div><div class="v" id="perPerson">—</div></div>
@@ -481,9 +482,9 @@ function kosztyPage(){
       var s=JSON.parse(localStorage.getItem(KEY))||{};
       // Aktualizujemy wyłącznie pełny, niezmieniony zestaw poprzednich wartości domyślnych.
       var legacy={flights:13643,nights:8,nightRate:1504,transport:5000,days:11,foodRate:500,attractions:3300,extras:3000};
-      if(Number(s._fd)===legacy.flights && ids.every(function(id){return Number(s[id])===legacy[id];})) s={};
+      if(Number(s._fd)===legacy.flights && ids.every(function(id){return id==="sushiExtra"?s[id]==null:Number(s[id])===legacy[id];})) s={};
       // Zachowaj własne kwoty, także przy ponownym otwarciu strony.
-      if(Number(s._fd)===D.flights && ids.every(function(id){return Number(s[id])===(id==="transport"?5474:D[id]);})) s.transport=D.transport;
+      if(Number(s._fd)===D.flights && ids.every(function(id){return id==="sushiExtra"?s[id]==null:Number(s[id])===(id==="transport"?5474:D[id]);})) s.transport=D.transport;
       // Brak dawnego domyślnego kosztu nie jest zgodą na nadpisanie własnej kwoty.
       var untouched = s.flights==null || (s._fd!=null && Number(s.flights)===Number(s._fd));
       ids.forEach(function(id){
@@ -501,6 +502,7 @@ function kosztyPage(){
       var hotel=num("nights")*num("nightRate"),food=num("days")*num("foodRate");
       document.getElementById("hotelAmt").textContent=fmt(hotel);
       document.getElementById("foodAmt").textContent=fmt(food);
+      food+=num("sushiExtra");
       var total=num("flights")+hotel+num("transport")+food+num("attractions")+num("extras");
       var amounts={flights:num("flights"),hotels:hotel,transport:num("transport"),food:food,attractions:num("attractions"),extras:num("extras")};
       document.querySelectorAll("[data-our-budget]").forEach(function(cell){cell.textContent=fmt(amounts[cell.dataset.ourBudget]);});

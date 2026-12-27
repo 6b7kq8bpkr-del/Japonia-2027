@@ -9,7 +9,7 @@ export const OPCJE_DNI = [
   {day:'2.05',title:'Kioto • Złoty Pawilon, KOTO i ikebana',note:'Po lunchu Asia, Marcin i Martyna jadą na ikebanę. Pozostałe cztery osoby mają wolne do kolacji.'},
   {day:'3.05',title:'Tokio • Sensō-ji i sumo',note:'Wyjazd o 14:30, główny pawilon o 16:00. Nie dokładamy warsztatów przed sumo.'},
   {day:'4.05',title:'Tokio • Harajuku i Shibuya',note:'KINTAN wyłącznie bez kolizji. Priorytety to Hachikō, skrzyżowanie i wejście na Shibuya Sky.'},
-  {day:'5.05',title:'Tokio • urodziny Marcela',note:'Pokémon Café dla chłopaków, osobny lunch dla Sylwii, Asi i Martyny. O 15:00 wszyscy spotykamy się przy wejściu do teamLab Borderless.'},
+  {day:'5.05',title:'Tokio • urodziny Marcela',note:'Pokémon Café dla chłopaków, osobny lunch dla Sylwii, Asi i Martyny. O 15:00 wszyscy spotykamy się przy wejściu do teamLab Borderless. O 18:30 Itamae Sushi Akasaka • lada do potwierdzenia.'},
   {day:'6.05',title:'Hakone: ryokan nad jeziorem',note:'Po przyjeździe około 15:30 zostaje czas na kąpiel przed kolacją.'},
 ];
 export const OPCJE = [

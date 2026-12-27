@@ -223,7 +223,7 @@ export const DAYS = [
   ['15:00','Zbiórka całej siódemki przy wejściu do Borderless','Sprawdzamy bilety i zostawiamy czas na szafki i toalety.','bufor'],
   ['15:30','teamLab Borderless • cała siódemka','Dwie godziny na wspólne odkrywanie sal ze światłem i projekcjami w Azabudai Hills. Spotkanie przy wyjściu o 17:30.','rezerwacja','Kupcie siedem biletów na tę samą godzinę. Wybierzcie Borderless w Azabudai Hills.'],
   ['17:30','Wyjście z muzeum i przejazd na kolację','Godzina na zebranie grupy i spokojny dojazd do restauracji.','bufor'],
-  ['18:30','Kolacja urodzinowa Marcela w siódemkę','Stolik dla siedmiu według rezerwacji, najlepiej blisko hotelu. Miejsce wybiera solenizant. Potem dokończenie pakowania i spokojny wieczór.','rezerwacja','Stolik dla siedmiu osób zarezerwujcie z wyprzedzeniem: Dzień Dziecka to święto i restauracje są pełne.'],
+  ['18:30','Kolacja urodzinowa Marcela w siódemkę','Itamae Sushi Akasaka • siedem miejsc przy ladzie do potwierdzenia.','rezerwacja','Potwierdźcie możliwość zamawiania z karty dla siedmiu osób w Dzień Dziecka.'],
  ],
  facts:[['Około dwóch godzin w muzeum','Chodzenie'],['Metro i spacer','Transport']],
  tips:['W dniu wizyty Marcel kończy 13 lat. Przy wyborze biletów uwzględnijcie wiek w dniu wejścia.'],

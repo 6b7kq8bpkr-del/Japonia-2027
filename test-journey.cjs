@@ -7,6 +7,10 @@ const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=requ
  assert.deepEqual(B.HAKONE.ours,{pass:19500,tickets:10910,saving:206});
  assert.deepEqual(B.HAKONE.other,{pass:18000,tickets:9600,saving:202});
  assert.equal(B.CALC.transport,5268);
+ assert.equal(B.CALC.sushiExtra,350);
+ const {POKEMON,ITAMAE}=await import('./data/warianty.mjs');
+ for(const m of POKEMON.maps)assert.equal(m.points.filter(p=>p[3]===ITAMAE && p[2].includes('18:30')).length,1);
+ assert(BOOKINGS.some(x=>x.id==='itamae-7-v1' && x.due==='2027-03-01'));
  const {DP_KOSZTY}=await import('./data/druga-para.mjs');
  assert.equal(DP_KOSZTY.find(x=>x.co.startsWith('Pozostała kolej')).zl,1998);
  assert(BOOKINGS.some(x=>x.id==='hakone-segments-v2' && x.due==='2027-05-05'));

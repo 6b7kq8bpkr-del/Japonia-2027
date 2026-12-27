@@ -49,7 +49,19 @@ export const MISSING_BOOKINGS = [
     ]
   },
   {
+    "id": "itamae-check",
+    "taskId": "itamae-7-v1",
+    "taskIds": ["itamae-7-v1"],
+    "date": "2027-03-01",
+    "label": "Kontrola 1 marca • termin orientacyjny",
+    "title": "Itamae Sushi Akasaka • 7 miejsc przy ladzie",
+    "text": "5 maja 2027 o 18:30 w Tokio • urodziny Marcela. Sprawdzić Tabelog i potwierdzić z lokalem (+81 3 6659 7288) siedem sąsiednich miejsc przy ladzie bez obowiązkowego zestawu. Jeśli kalendarz jest zamknięty, uzgodnić datę otwarcia. Pytanie po japońsku w planie 5 maja.",
+    "href": "days/2027-05-05.html",
+    "alarms": ["-P1D"]
+  },
+  {
     "id": "dinners-selection",
+    "sequence": 6,
     "taskId": "restauracje-7-v1",
     "taskIds": [
       "restauracje-7-v1"
@@ -57,7 +69,7 @@ export const MISSING_BOOKINGS = [
     "date": "2027-02-28",
     "label": "Wybrać do 28.02; rezerwować po otwarciu",
     "title": "Kolacje: wybrać lokale dla 7 osób",
-    "text": "Gion 30.04 o 18:30 oraz urodziny Marcela w ESSE DUE Akasaka 5.05 o 18:30. Zarezerwować po otwarciu kalendarza restauracji; kontrola 31.03. Dopuszczamy stoliki 4+3.",
+    "text": "Gion 30.04 o 18:30 • dopuszczamy stoliki 4+3 tylko w Kioto. Urodziny w Itamae Sushi Akasaka mają osobne zadanie.",
     "href": "rezerwacje.html",
     "alarms": [
       "-P1D",

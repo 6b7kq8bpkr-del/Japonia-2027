@@ -1,7 +1,8 @@
 // Wspólne muzeum jest niezależne od wyniku rezerwacji stolika.
 const museum=[35.6620,139.7407,'teamLab Borderless • Azabudai Hills, Garden Plaza B, B1'];
 const base=[35.66979,139.733125,'MIMARU Tokyo Akasaka'];
-const dinner=[35.66985,139.7349,'18:30 • ESSE DUE Akasaka • 6-11-13 (pinezka orientacyjna) • stolik do potwierdzenia','ESSE DUE, 6-11-13 Akasaka, Minato, Tokyo'];
+export const ITAMAE='TOKYO SUSHI ITAMAE SUSHI Akasaka, 3-10-1 Akasaka, Minato, Tokyo';
+const dinner=[35.6764437,139.7366623,'18:30 • Itamae Sushi Akasaka • 3-10-1 • 7 miejsc przy ladzie do potwierdzenia',ITAMAE];
 const evening=[dinner,[35.6924,139.7008,'Shinjuku • opcja po kolacji do 20:00 • wschodnie wyjście'],[35.6950,139.7019,'Godzilla Road • opcjonalnie']];
 export const POKEMON = {
  state:'boys',

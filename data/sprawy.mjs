@@ -230,8 +230,8 @@ export const DEADLINES = [
   {
     "date": "2027-03-31",
     "label": "do 31 marca",
-    "title": "Kontrola: KOTO, sumo i kolacje powinny być już zarezerwowane",
-    "text": "Termin planistyczny: do końca marca kupcie sesję KOTO na 2.05 i bilety na sumo 3.05, zanim Golden Week się wyprzeda.",
+    "title": "Kontrola rezerwacji • KOTO, sumo i kolacje",
+    "text": "Termin planistyczny: do końca marca kupcie sesję KOTO na 2.05 i bilety na sumo 3.05, zanim Golden Week się wyprzeda. Sprawdźcie ponownie Itamae Sushi na 5 maja, jeśli brakuje potwierdzenia miejsc przy ladzie.",
     "href": "decyzje.html#do-zalatwienia",
     "id": "attractions-booking",
     "taskIds": ["tea-koto-v4", "sumo-v3"],

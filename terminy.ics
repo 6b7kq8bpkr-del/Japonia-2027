@@ -113,13 +113,13 @@ BEGIN:VEVENT
 UID:dinners-selection@japonia-2027
 DTSTAMP:20261203T150000Z
 LAST-MODIFIED:20261203T150000Z
-SEQUENCE:5
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Japonia 2027: Kolacje: wybrać lokale dla 7 osób
-DESCRIPTION:Gion 30.04 o 18:30 oraz urodziny Marcela w ESSE DUE Akasaka 5.0
- 5 o 18:30. Zarezerwować po otwarciu kalendarza restauracji\; kontrola 31.
- 03. Dopuszczamy stoliki 4+3. (Wybrać do 28.02\; rezerwować po otwarciu)
+DESCRIPTION:Gion 30.04 o 18:30 • dopuszczamy stoliki 4+3 tylko w Kioto. U
+ rodziny w Itamae Sushi Akasaka mają osobne zadanie. (Wybrać do 28.02\; r
+ ezerwować po otwarciu)
 URL:https://japonia-2027.vercel.app/rezerwacje.html
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -149,6 +149,26 @@ URL:https://japonia-2027.vercel.app/decyzje.html#do-zalatwienia
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Pokémon Café: zacząć śledzić komunikaty o sprzedaży
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:itamae-check@japonia-2027
+DTSTAMP:20261203T150000Z
+LAST-MODIFIED:20261203T150000Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Japonia 2027: Itamae Sushi Akasaka • 7 miejsc przy ladzie
+DESCRIPTION:5 maja 2027 o 18:30 w Tokio • urodziny Marcela. Sprawdzić Ta
+ belog i potwierdzić z lokalem (+81 3 6659 7288) siedem sąsiednich miejsc
+  przy ladzie bez obowiązkowego zestawu. Jeśli kalendarz jest zamknięty\
+ , uzgodnić datę otwarcia. Pytanie po japońsku w planie 5 maja. (Kontrol
+ a 1 marca • termin orientacyjny)
+URL:https://japonia-2027.vercel.app/days/2027-05-05.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Itamae Sushi Akasaka • 7 miejsc przy ladzie
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -222,14 +242,15 @@ LAST-MODIFIED:20261203T150000Z
 SEQUENCE:5
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
-SUMMARY:Japonia 2027: Kontrola: KOTO\, sumo i kolacje powinny być już zar
- ezerwowane
+SUMMARY:Japonia 2027: Kontrola rezerwacji • KOTO\, sumo i kolacje
 DESCRIPTION:Termin planistyczny: do końca marca kupcie sesję KOTO na 2.05
-  i bilety na sumo 3.05\, zanim Golden Week się wyprzeda. (do 31 marca)
+  i bilety na sumo 3.05\, zanim Golden Week się wyprzeda. Sprawdźcie pono
+ wnie Itamae Sushi na 5 maja\, jeśli brakuje potwierdzenia miejsc przy lad
+ zie. (do 31 marca)
 URL:https://japonia-2027.vercel.app/decyzje.html#do-zalatwienia
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Kontrola: KOTO\, sumo i kolacje powinny być już zarezerwowane
+DESCRIPTION:Kontrola rezerwacji • KOTO\, sumo i kolacje
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
