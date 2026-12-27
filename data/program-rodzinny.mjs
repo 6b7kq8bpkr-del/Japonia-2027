@@ -36,9 +36,9 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  n.title='Aoniyoshi do Nary, jelenie i Wielki Budda';
  n.lead='Do Nary jedziemy pociągiem turystycznym. Po spacerze wśród jeleni wchodzimy do pawilonu Wielkiego Buddy. Wracamy zwykłym ekspresem Kintetsu.';
  n.chips=['10:15 z hotelu','Aoniyoshi • cel 10:55','Tōdai-ji'];
- n.brief={start:'10:15 z hotelu',end:'około 16:35',focus:'Aoniyoshi i Wielki Budda w Tōdai-ji.',must:'Bilety na przejazd, spacer przez park i wejście do pawilonu.',cut:'Mochi i dodatkowe postoje przy jeleniach.',check:'10:55–11:31 według obecnego rozkładu sobotniego. Na 1 maja 2027 potwierdźcie kurs i siedem miejsc. W razie braku biletów zwykły ekspres około 10:30.'};
+ n.brief={start:'10:15 z hotelu',end:'około 16:35',focus:'Aoniyoshi i Wielki Budda w Tōdai-ji.',must:'Bilety na przejazd, spacer przez park i wejście do pawilonu.',cut:'Mochi i dodatkowe postoje przy jeleniach.',check:'10:55–11:31 według obecnego rozkładu sobotniego. Zakup 1 kwietnia o 03:30 PL (10:30 JST). Potwierdźcie rozkład na 1 maja 2027. W razie braku biletów zwykły ekspres około 10:30.'};
  n.tl=[['10:15','Na perony Kintetsu w Kioto','Wychodzimy z MIMARU. Przy bramkach sprawdzamy bilety obu rodzin.'],
- ['10:55','Aoniyoshi • Kioto → Kintetsu-Nara','Planowany przyjazd o 11:31. Do przejazdu potrzebne są opłata podstawowa i miejscówki z dopłatą.','rezerwacja','<a href="https://www.kintetsu.co.jp/foreign/english/aoniyoshi/">Rozkład i rezerwacje Kintetsu</a>. Dla siedmiu osób potwierdźcie układ miejsc i opłatę za ewentualne wolne miejsce w parze.'],
+ ['10:55','Aoniyoshi • Kioto → Kintetsu-Nara','Planowany przyjazd o 11:31. Do przejazdu potrzebne są opłata podstawowa i miejscówki z dopłatą.','rezerwacja','<a href="https://www.kintetsu.co.jp/foreign/english/aoniyoshi/">Rozkład i rezerwacje Kintetsu</a>. 1 kwietnia o 03:30 PL wybierzcie salon dla 3 osób i dwie pary miejsc Twin (3+2+2).'],
  ['11:45','Park Nara i jelenie','Idziemy przez park do bramy Nandaimon. Na zdjęcia zatrzymujemy się po drodze.'],
  ['12:30','Tōdai-ji i Wielki Budda','Wchodzimy do Daibutsuden. Na zwiedzanie przeznaczamy 50 minut. O 13:20 ruszamy w stronę Higashimuki.'],
  ['13:50','Lunch przy pasażu Higashimuki','Wybieramy lokal bez kolejki blisko stacji. W razie potrzeby zajmujemy dwa stoliki.'],
@@ -90,17 +90,17 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  const sg=GEO[s.date];GEO[s.date]=[sg[0],sg[1],sg[2],[35.6595,139.7005,'Shibuya Crossing'],[35.6591,139.7006,'Hachikō'],[35.6585,139.7022,'Shibuya Sky']];
  STEPX[s.date]={};pins(s,{'09:50':'Harajuku Station','10:15':'Meiji Jingu','12:45':'Omotesando Station','13:00':'Omotesando Yakiniku KINTAN','16:15':'Shibuya Scramble Crossing','16:30':'Hachiko Statue Shibuya','17:00':'Shibuya Sky'});
  routes[s.date]={'14:30':['Omotesando Station Tokyo','Shibuya Center Gai Tokyo','Pieszo','Czas wolny w Shibui',[],[[0,0],[20,30],[0,0],'Przy większym tłoku skracamy czas wolny.']]};
- b.title='Urodziny Marcela • Pokémon Café, teamLab Borderless i Shinjuku';
- b.lead+=' Wieczorem krótki spacer pod neonami Shinjuku.';
- b.brief.end='około 22:00';b.brief.focus+=' Po kolacji Shinjuku.';
+ b.title='Urodziny Marcela • Pokémon Café, teamLab Borderless i opcjonalnie Shinjuku';
+ b.lead+=' Jeśli skończymy kolację do 20:00, możemy pojechać do Shinjuku.';
+ b.brief.end='około 20:00 lub 22:00 z Shinjuku';b.brief.cut+=' Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
  at(b,'18:30')[1]='Kolacja urodzinowa Marcela • ESSE DUE Akasaka';
- at(b,'18:30')[2]='Stolik dla siedmiu do potwierdzenia. Planujemy około 90 minut, do 20:00.';
- b.tl.push(['20:00','Metro z Akasaki do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
+ at(b,'18:30')[2]='Stolik dla siedmiu do potwierdzenia. Planujemy około 90 minut, do 20:00. Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
+ b.tl.push(['20:00','Opcjonalnie • metro z Akasaki do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
  ['20:40','Shinjuku nocą • kot 3D, neony i Godzilla','Zaczynamy od ekranu Cross Shinjuku Vision. Następnie spacer do Godzilla Road i zdjęcie głowy Godzilli z ulicy. Zostajemy razem na głównych ulicach.'],
  ['21:20','Powrót do Akasaki','Powrót metrem do hotelu około 22:00. Bagaże na jutro przygotowaliśmy rano.']);
- pins(b,{'18:30':'ESSE DUE Akasaka','20:00':'Shinjuku Station East Exit','20:40':'Cross Shinjuku Vision','21:20':'Shinjuku Station'});
+ pins(b,{'18:30':'ESSE DUE Akasaka, 6-11-13 Akasaka, Minato, Tokyo','20:00':'Shinjuku Station East Exit','20:40':'Cross Shinjuku Vision','21:20':'Shinjuku Station'});
  b.facts[0][0]='Muzeum i wieczorny spacer';
- b.tips.push('<a href="https://www.google.com/maps/dir/?api=1&origin=Cross+Shinjuku+Vision&destination=Godzilla+Head+Shinjuku&travelmode=walking">Trasa piesza od ekranu z kotem do Godzilli</a>. Jeśli kolacja się przedłuży, skróćcie spacer.');
+ b.tips.push('<a href="https://www.google.com/maps/dir/?api=1&origin=Cross+Shinjuku+Vision&destination=Godzilla+Head+Shinjuku&travelmode=walking">Trasa piesza od ekranu z kotem do Godzilli</a>. Jeśli kolacja się przedłuży, pomińcie Shinjuku.');
  const h=day('2027-05-06');
  h.tl.splice(1,0,['09:00','Bento i przekąski na drogę','Kupujemy lunch przed wyjściem na stację.']);
  at(h,'13:45')[1]='Ōwakudani • widoki i czarne jajka';

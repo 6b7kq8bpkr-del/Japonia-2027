@@ -1,7 +1,8 @@
 // Zadania i zdarzenia. ID checklist zmieniamy przy zmianie znaczenia; ID kalendarza pozostają stałe.
 import {TRIP} from './statusy.mjs';
 export const BOOKINGS = [
-  {id:'aoniyoshi-nara-v1',when:'Kontrola w marcu',due:'2027-03-25',what:'Aoniyoshi dla siedmiu osób • 1 maja',note:'Sprawdzić kurs 10:55 z Kioto i otwarcie sprzedaży. Kupić miejsca dla siedmiu pasażerów. Przy braku dostępności jedziemy zwykłym ekspresem. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
+  {id:'aoniyoshi-buy-v1',when:'1.04 • 03:30 PL',due:'2027-04-01',what:'Kupić Aoniyoshi na 1 maja • Kioto → Nara',note:'O 03:30 w Polsce (10:30 w Japonii) wybierzcie kurs 10:55. Salon dla 3 osób i dwie pary miejsc Twin. Sprawdźcie potwierdzenia dla całej siódemki. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
+  {id:'aoniyoshi-nara-v1',when:'Kontrola w marcu',due:'2027-03-25',what:'Aoniyoshi dla siedmiu osób • 1 maja',note:'Sprawdzić kurs 10:55 z Kioto i termin sprzedaży. Zakup 1 kwietnia to oddzielne zadanie. Przy braku dostępności jedziemy zwykłym ekspresem. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
   {id:'kimono-yasaka-v1',when:'Przed wyjazdem',what:'Okamoto Yasaka Jinja na 30 kwietnia',note:'Ustalić stroje dla całej grupy, godzinę 15:00 i zwrot w tym samym salonie o 17:15.'},
   {
     "id": "koto-mail-v1",
@@ -191,6 +192,7 @@ export const BOOKINGS = [
   }
 ];
 export const DEADLINES = [
+  {id:'aoniyoshi-buy',date:'2027-04-01',utc:'2027-04-01T01:30:00Z',label:'03:30 PL • 10:30 JST',title:'Kupić Aoniyoshi do Nary na 1 maja',text:'Kioto 10:55. Salon dla 3 osób i dwie pary miejsc Twin. Jeśli zabraknie miejsc, wybierzcie zwykły ekspres.',href:'days/2027-05-01.html',taskIds:['aoniyoshi-buy-v1'],alarms:['-P1D','-PT10M']},
   {id:'aoniyoshi-check',date:'2027-03-25',label:'Termin kontrolny',title:'Aoniyoshi do Nary • sprawdzić sprzedaż',text:'Potwierdzić rozkład na 1 maja i zasady zakupu dla siedmiu osób. Planowany wyjazd o 10:55. Data przypomnienia nie oznacza startu sprzedaży.',href:'days/2027-05-01.html',taskIds:['aoniyoshi-nara-v1'],alarms:['-P1D']},
 {
   "date": "2027-03-29",

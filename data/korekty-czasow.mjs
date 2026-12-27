@@ -34,7 +34,7 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  move('2027-05-01','10:30','10:45');
  text('2027-05-01','10:45','Dotarcie do parku Nara i początek spaceru',null);
  at('2027-05-01','10:45')[2]='Dotarcie około 10:30-10:45; spacer z jeleniami do około 11:10, potem przejście do Tōdai-ji. '+at('2027-05-01','10:45')[2];
- at('2027-05-02','{{kinkakuji.start}}')[2]='Dotarcie do wejścia około 09:35-10:00; początek zwiedzania około 10:00, po zakupie biletów. Wizyta 40-45 minut, potem dojście do KOTO. '+at('2027-05-02','{{kinkakuji.start}}')[2].replace('Około godziny. ','');
+ at('2027-05-02','{{kinkakuji.start}}')[2]='Przy wejściu będziemy około 08:50–09:15. Wchodzimy od 09:00 po zakupie biletów. Na ogród mamy 40–45 minut. Pozostały czas do 10:45 zostawiamy na kolejkę, zdjęcia i odpoczynek. '+at('2027-05-02','{{kinkakuji.start}}')[2].replace('Około godziny. ','');
  text('2027-05-02','10:45','Wyjście z Kinkaku-ji i dojście do KOTO',null);
  // Oddzielamy dotarcie do recepcji od dojazdu z dworca.
  move('2027-05-03','13:15','13:20');

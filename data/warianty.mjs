@@ -1,8 +1,8 @@
 // Wspólne muzeum jest niezależne od wyniku rezerwacji stolika.
 const museum=[35.6620,139.7407,'teamLab Borderless • Azabudai Hills, Garden Plaza B, B1'];
 const base=[35.66979,139.733125,'MIMARU Tokyo Akasaka'];
-const dinner=[35.66985,139.7349,'18:30 • ESSE DUE Akasaka (okolica) • stolik do potwierdzenia','ESSE DUE, 6-11-13 Akasaka, Minato, Tokyo'];
-const evening=[dinner,[35.6924,139.7008,'Shinjuku • wschodnie wyjście'],[35.6950,139.7019,'Godzilla Road • widok z ulicy']];
+const dinner=[35.66985,139.7349,'18:30 • ESSE DUE Akasaka • 6-11-13 (pinezka orientacyjna) • stolik do potwierdzenia','ESSE DUE, 6-11-13 Akasaka, Minato, Tokyo'];
+const evening=[dinner,[35.6924,139.7008,'Shinjuku • opcja po kolacji do 20:00 • wschodnie wyjście'],[35.6950,139.7019,'Godzilla Road • opcjonalnie']];
 export const POKEMON = {
  state:'boys',
  note:'5 maja Pokémon Café dla czterech chłopaków i teamLab Borderless dla siedmiu osób. Bez stolika zostaje wspólne muzeum.',
