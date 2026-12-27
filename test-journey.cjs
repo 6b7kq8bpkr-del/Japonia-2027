@@ -11,7 +11,13 @@ const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=requ
  assert(DEADLINES.some(d=>d.id==='hanaori-transfer-reconfirm'&&d.utc==='2027-05-06T07:00:00Z'));
  for(const d of DAYS){for(const file of ['days/'+d.date+'.html','druk.html','druk-skrot.html','pokaz.html']){
   const html=fs.readFileSync(file,'utf8');assert(html.includes(d.brief.start),file+' start '+d.date);
-  if(d.date==='2027-05-05')assert(html.includes('Wariant Pokémon jeszcze nierozstrzygnięty'),file+' Pokemon');
+  if(d.date==='2027-05-02')assert(html.includes('Ikebana • Asia, Marcin i Martyna'),file+' ikebana');
+  if(d.date==='2027-05-04')assert(html.includes('Shibuya Sky • cała siódemka'),file+' Sky');
+  if(d.date==='2027-05-05'){
+    assert(html.includes('Pokémon Café • Urban, Marcin, Marcel i Tomasz'),file+' Café');
+    assert(html.includes('teamLab Borderless • cała siódemka'),file+' Borderless');
+    assert(!html.includes('Wariant Pokémon jeszcze nierozstrzygnięty'),file+' obsolete');
+  }
  }}
  // Execute the real service worker against isolated in-memory caches, never production.
  const root='https://local.test/';const key=r=>new URL(typeof r==='string'?r:r.url,root).href;

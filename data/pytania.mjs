@@ -9,7 +9,7 @@ export const PYTANIA = {
   '2027-05-02':['Złoty Pawilon o 9:30: ile czasu realnie zajmuje?','Znacie dobrą ceremonię herbaty albo warsztat, który podobał się dzieciom?','Targ Nishiki w niedzielę: iść czy odpuścić?'],
   '2027-05-03':['Pokaz sumo z kolacją dla siedmiu osób kosztuje około 2 600 zł: warto?','Co zjeść wieczorem w Asakusie?','Jak wygodnie dojechać z Tokyo Station do Akasaki z plecakami?'],
   '2027-05-04':['Shibuya Sky o zachodzie: czy warto walczyć o bilety, czy jest dobry zamiennik?','Supreme, Stüssy, BAPE i Palace w dwie godziny w Golden Week: realne, czy kolejki to zjedzą?','Meiji Jingū: obowiązkowe czy do pominięcia?'],
-  '2027-05-05':['Pomysł na 13. urodziny w Tokio: teamLab Planets czy coś innego?','Pokémon Café: warto polować na stolik?','Dobra restauracja na kolację urodzinową w okolicy Akasaki?'],
+  '2027-05-05':['Ile czasu zostawić na dojazd z Nihombashi do Borderless?','Gdzie zjeść lunch w Azabudai Hills?','Gdzie w okolicy Akasaki zorganizować kolację urodzinową?'],
   '2027-05-06':['Hakone z jednym noclegiem: jechać przez Ōwakudani czy prosto do ryokanu?','Czego nie wiedzieliście o ryokanie i kąpielach, a chcielibyście wiedzieć wcześniej?','Prywatny onsen dla rodziny: warto dopłacić?'],
   '2027-05-07':['Poranny przejazd z jeziora Ashi do Odawary: autobus czy taksówka?','Ile zapasu zostawilibyście na lotnisku Narita przed lotem o 18:00?'],
 };

@@ -263,21 +263,20 @@ LAST-MODIFIED:20261203T150000Z
 SEQUENCE:5
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:Japonia 2027: Urodziny: Pokémon Café albo teamLab
-DESCRIPTION:Sprawdzić wynik rezerwacji Café na 5.05. Dla siedmiu osób pl
- an 4+3. Termin sprzedaży maja nie jest jeszcze ogłoszony\; śledzić NEW
- S od 1.03. Po niepowodzeniu od razu wybrać i kupić wariant zastępczy\,
-  np. teamLab. 5.04 jest punktem kontroli\, nie datą otwarcia sprzedaży C
- afé. (Kontrola 5.04\, wcześniej po wyniku Café)
-URL:https://japonia-2027.vercel.app/rezerwacje.html
+SUMMARY:Japonia 2027: teamLab Borderless dla 7 osób • 5 maja
+DESCRIPTION:Sprawdzać sprzedaż na https://www.teamlab.art/e/tokyo/ i kupi
+ ć siedem biletów do Azabudai Hills na 15:30. Zakup niezależny od stolik
+ a w Pokémon Café dla czterech osób. 5 kwietnia to termin kontroli. (Od
+  marca\, kontrola 5.04)
+URL:https://japonia-2027.vercel.app/atrakcje.html#borderless
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Urodziny: Pokémon Café albo teamLab
+DESCRIPTION:teamLab Borderless dla 7 osób • 5 maja
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Urodziny: Pokémon Café albo teamLab
+DESCRIPTION:teamLab Borderless dla 7 osób • 5 maja
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

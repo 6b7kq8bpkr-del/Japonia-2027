@@ -89,8 +89,7 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  day('2027-05-01').chips=['Start 09:15','Spokojny park i Wielki Budda','Hotel około 16:35'];
  day('2027-05-01').lead='Wycieczka z Kioto: park z jeleniami, Wielki Budda i spokojny lunch przy pasażu. Wracamy po południu do tego samego hotelu; bez dokładania kolejnych świątyń.';
  day('2027-05-01').more=[['Jeśli chcecie Nigatsu-dō lub Kasuga Taisha','Wybierzcie jedno zamiast części programu albo uzgodnijcie późniejszy powrót. Nie skracamy lunchu ani nie traktujemy dodatkowej świątyni jako obowiązku.']];
- at('2027-05-02','12:45')[2]='Lunch na siedząco około 12:45-14:00, w okolicy KOTO. Jeśli wybieracie lokal dalej, doliczcie dojazd i przesuńcie opcjonalne popołudnie. Nie skracamy posiłku dla zakupów.';
- move('2027-05-02','13:45','14:00');
+ at('2027-05-02','12:45')[2]='Lunch na siedząco około 12:45-14:00, w okolicy KOTO. O 14:00 wyjazd na ikebanę.';
  at('2027-05-03','17:10')[2]='Tylko krótki przystanek przy Kaminarimon i dojście na pokaz, u organizatora o 17:40. Nie próbujemy zwiedzić całego Nakamise i dziedzińca w pół godziny. Przy późniejszym dotarciu idźcie prosto do klubu. Wnętrza Sensō-ji są poza tym programem. Sumo z kolacją pozostaje głównym punktem wieczoru.';
  at('2027-05-03','20:15')[2]='Po pokazie wracamy do hotelu, bez dodatkowego spaceru po świątyni. W hotelu około 21:15-21:30.';
  // Shibuya: PARCO po drodze, kasa Sky dopiero przed wejściem, bez powrotów przez dzielnicę.
@@ -104,11 +103,8 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  at('2027-05-04','17:00')[2]='Po odpoczynku 15:45-16:45 przejdźcie do Scramble Square; cel: 14. piętro około 17:00. Kupcie bilet Martyny i zostawcie czas na toaletę oraz wejście na slot. Bez Hachikō i dodatkowych zakupów. Jeśli kolejka do kasy nie pozwala zdążyć, poproście obsługę o rozwiązanie przed godziną wejścia; nie zakładamy automatycznej zmiany biletu.';
  day('2027-05-04').brief.must='Lunch 13:00-14:15 i odpoczynek 15:45-16:45. Shibuya Sky zgodnie z kupionym slotem.';
  day('2027-05-04').brief.cut='Meiji, dodatkowe sklepy i Hachikō. Pokémon Center tylko w wariancie bez Café, bez kolejki zabierającej odpoczynek.';
- day('2027-05-04').lead='Dwa wybrane sklepy w Harajuku, spokojny lunch, Pokémon Center w wariancie bez Café i panorama Tokio. Godzina odpoczynku jest stałą częścią dnia.';
+ day('2027-05-04').lead='Dwa wybrane sklepy w Harajuku, spokojny lunch, Pokémon Center w wariancie bez Café i Shibuya Sky dla całej siódemki. Godzina odpoczynku jest stałą częścią dnia.';
  day('2027-05-04').chips=['Start 10:15','Tylko dwa sklepy','Lunch 75 min i godzina odpoczynku'];
- // Wariant urodzinowy z teamLab ma późniejszy lunch i powrót.
- at('2027-05-05','12:30')[2]+=' W wariancie teamLab na lunch około 14:00-15:00 zostaje pełna godzina, potem dojazd do hotelu.';
- at('2027-05-05','15:00')[2]='Wariant Café: odpoczynek od około 15:00. Wariant teamLab: po lunchu i dojeździe odpoczynek dopiero około 15:45-16:00. Bez Akihabary i dodatkowego wyjścia przed pakowaniem o 17:00. Kolacja urodzinowa o 18:30 pozostaje stałym punktem.';
  at('2027-05-06','08:00')[2]+=' Przygotujcie też gotowy lunch do zabrania; po drodze nie będzie czasu na szukanie restauracji.';
  at('2027-05-06','{{metrohakone.odj}}')[2]+=' W czasie jazdy zjedzcie przygotowany lunch, jeśli pozwalają zasady i warunki na pokładzie; bez gorących, intensywnie pachnących potraw. Jeśli nie, zjedzcie po przyjeździe w dozwolonym miejscu na siedząco, wybierzcie późniejszą kolej górską i skróćcie postój w Ōwakudani.';
  text('2027-05-06','13:45','Dotarcie do Ōwakudani i spokojne oglądanie widoków','Przyjazd około 13:35-13:55; do rozpoczęcia zjazdu o 14:40 jest około 45-65 minut na widoki, toaletę i ewentualnie małą przekąskę. Główny lunch przygotowany wcześniej jemy podczas dojazdu, jeśli można. Nie szukamy tu restauracji dla siedmiu osób. Przy kolejkach skracamy postój, chroniąc meldunek i odpoczynek w Hanaori.');

@@ -16,10 +16,10 @@ export const STEPX = {
     '20:00':{map:'MIMARU Kyoto Station',taxi:HOTEL_KIOTO}},
   '2027-05-01':{'09:15':{map:'Kintetsu Kyoto Station'},'10:30':{map:'Nara Park'},'11:15':{map:'Todai-ji Daibutsuden'},'{{nara.lunch}}':{map:'Higashimuki Shopping Street, Nara'},'13:45':{map:'Nakatanidou, Nara'},'14:30':{map:'Kintetsu-Nara Station'}},
   '2027-05-02':{'09:00':{map:'Kinkaku-ji',taxi:['金閣寺','鹿苑寺','Kinkaku-ji, Złoty Pawilon']},'{{kinkakuji.start}}':{map:'Kinkaku-ji'},'{{koto.start}}':{map:'Tea Ceremony Koto, Kyoto'},
-    '15:45':{map:'MIMARU Kyoto Station',taxi:HOTEL_KIOTO}},
+    '15:00':{map:'Kinse Ryokan Kyoto'},'17:00':{map:'MIMARU Kyoto Station',taxi:HOTEL_KIOTO}},
   '2027-05-03':{'09:15':{map:'Kyoto Station Shinkansen Hachijo Gate'},'12:30':{map:'Akasaka Station, Chiyoda Line'},'13:15':{map:'MIMARU Tokyo Akasaka'},'17:00':{map:'Kaminarimon Gate, Asakusa'},'{{sumo.start}}':{map:'Asakusa Sumo Club'}},
   '2027-05-04':{'09:15':{map:'Meiji Jingu'},'11:00':{map:'Supreme Harajuku'},'14:00':{map:'Shibuya Scramble Square'},'14:30':{map:'Pokemon Center Shibuya'},'15:45':{map:'Miyashita Park'},'17:00':{map:'Shibuya Sky'}},
-  '2027-05-05':{'09:30':{map:'Hie Shrine, Akasaka'},'11:15':{map:'Pokemon Center TOKYO DX'}},
+  '2027-05-05':{'11:15':{map:'Pokemon Center TOKYO DX'},'12:30':{map:'Pokemon Cafe Nihombashi Tokyo'},'15:00':{map:'teamLab Borderless Azabudai Hills'},'15:30':{map:'teamLab Borderless Azabudai Hills'}},
   '2027-05-06':{'{{metrohakone.odj}}':{map:'Omotesando Station, Chiyoda Line'},'12:05':{map:'Hakone-Yumoto Station'},'13:20':{map:'Owakudani Station'},'14:40':{map:'Togendai Station'},'15:30':{map:'Hakone Ashinoko Hanaori'}},
   '2027-05-07':{'09:00':{map:'Odawara Station',taxi:['小田原駅','西口（新幹線側）','Dworzec Odawara, wyjście zachodnie, od strony shinkansena']},'{{odawara.przyj}}':{map:'Odawara Station Shinkansen'},'{{kodama.przyj}}':{map:'Shinagawa Station'},'14:00':{map:'Narita Airport Terminal 1 Departures'}},
 };
@@ -29,10 +29,10 @@ export const DAYRAIN = {
   '2027-04-29':'Sprawdzajcie informacje JR po wylądowaniu. Przy opóźnieniu zmieńcie rezerwację dalszego pociągu przed odjazdem; poinformujcie hotel o późnym meldunku.',
   '2027-04-30':'Lekki deszcz: krótka dolna pętla Fushimi. Silny deszcz: zamiast Kiyomizu pałac Ninomaru w zamku Nijō (pod dachem) albo Nishiki i pasaż Teramachi; sjesta zostaje.',
   '2027-05-01':'Jelenie są w parku także w deszczu. Z parasolami skróćcie spacer i wejdźcie do Tōdai-ji, które jest pod dachem. Przy ulewie wróćcie wcześniej albo zamieńcie dzień na Nishiki i kryte pasaże w Kioto.',
-  '2027-05-02':'Złoty Pawilon ogląda się z zewnątrz, więc przy ulewie skróćcie go do widoku znad stawu; KOTO jest pod dachem. Dojazdy taksówką. Po lunchu wybierzcie Nishiki (kryty targ) albo hotel.',
+  '2027-05-02':'Złoty Pawilon ogląda się z zewnątrz, więc przy ulewie skróćcie go do widoku znad stawu; KOTO jest pod dachem. Dojazdy taksówką. Po lunchu trójka jedzie na ikebanę, reszta może wrócić do hotelu.',
   '2027-05-03':'Krótka Asakusa z parasolem. Jeśli sumo jest zarezerwowane, zachowajcie dojazd na sesję i ograniczcie spacer.',
   '2027-05-04':'Sklepy i kawiarnia pozostają. Status dachu Shibuya Sky sprawdźcie u operatora; sama rezerwacja nie gwarantuje wejścia na otwarty taras. Nie kupujcie w ciemno drugiego punktu widokowego.',
-  '2027-05-05':'Pokémony są pod dachem. Reszta dnia może zostać w hotelu; Akihabara nie staje się obowiązkowa tylko dlatego, że pada.',
+  '2027-05-05':'Café i Borderless są pod dachem. W deszczu zrezygnujcie ze spaceru i wyjedźcie wcześniej na wspólną zbiórkę.',
   '2027-05-06':'Sprawdźcie kolejkę, statki i autobusy oddzielnie. Wiatr może zatrzymać także rejsy. Przy działających drogach jedźcie do hotelu autobusem według wskazówek recepcji; przy poważnych ostrzeżeniach potwierdźcie bezpieczny dojazd i wyjazd 7.05 z recepcją. Po terminie 2.05 o 23:59 JST rezygnacja może kosztować pełną cenę; nie anulujcie w założeniu darmowego zwrotu.',
   '2027-05-07':'Sprawdźcie drogi już 5.05, przed wjazdem 6.05, po południu 6.05 i rano 7.05. Przy poważnym ryzyku utraty dojazdu do lotniska rozważcie bezpieczny nocleg poza górami 6/7.05 z możliwą utratą opłaty Hanaori. Taksówka nie omija zamkniętej drogi. Chronimy lot, pomijamy zakupy i lunch.',
 };
@@ -43,7 +43,7 @@ export const DAYCROWD = {
   '2027-05-02':'Niedziela Golden Week. Przy Złotym Pawilonie tłum rośnie od około 10:00, dlatego wchodzimy wcześniej. Po herbacie najwyżej jedno miejsce; nie dokładamy Ryōan-ji tylko dlatego, że jest blisko.',
   '2027-05-03':'Święto Konstytucji. Pociąg i ewentualne sumo rezerwujcie z wyprzedzeniem. Obecność na miejscu nie gwarantuje biletu.',
   '2027-05-04':'Dzień Zieleni. To długi, intensywny dzień nawet z przerwą. Rano dwa wybrane sklepy streetwear wokół Cat Street, dwa kolejne tylko opcjonalnie, po południu bez kolejnych zakupów poza Pokémon Center w wariancie bez Café. Przy zmęczeniu skróćcie spacer, nie przerwę.',
-  '2027-05-05':'Dzień Dziecka. Jedna wizyta Pokémon, a Café tylko po zdobyciu rezerwacji. Wolne popołudnie zostaje.',
+  '2027-05-05':'Dzień Dziecka. Przy kolejce w TOKYO DX pomińcie sklep. Obie grupy spotykają się przy wejściu do Borderless o 15:00.',
   '2027-05-06':'Po głównych świętach nadal możliwe kolejki. Jeśli się przeciągają, skróćcie Ōwakudani zamiast spóźniać się do ryokanu.',
   '2027-05-07':'Miejscówki i kolejny realny pociąg są ważniejsze niż spacer po dworcu. Zaplanujcie dotarcie na lotnisko przed 14:30.',
 };
@@ -54,7 +54,7 @@ export const GEO = {
   '2027-04-29':[[35.772,140.393,'Narita (przylot {{lot.nrt.przylot}})'],[35.6285,139.7388,'Shinagawa (NEX → shinkansen)'],[34.9858,135.7588,'Kyoto Station - hotel po stronie południowej']],
   '2027-04-30':[[34.9671,135.7727,'Fushimi Inari - krótka pętla'],[34.9858,135.7588,'Kyoto Station - ramen i odpoczynek w hotelu'],[34.9949,135.7850,'Kiyomizu-dera - opcjonalnie po sjeście'],[34.9983,135.7808,'Sannenzaka i Ninenzaka - zejście pieszo'],[35.0037,135.7785,'Yasaka i Gion - wieczorny spacer']],
   '2027-05-01':[[34.9858,135.7588,'Kyoto Station - wyjazd i powrót'],[34.6842,135.8275,'Kintetsu-Nara - stacja'],[34.6851,135.8430,'Park Nara i jelenie'],[34.6890,135.8398,'Tōdai-ji - Wielki Budda'],[34.6826,135.8292,'Pasaż Higashimuki - lunch i mochi']],
-  '2027-05-02':[[35.0394,135.7292,'Kinkaku-ji - Złoty Pawilon'],[35.0394,135.7312,'KOTO - herbaciarnia tuż obok; adres w rezerwacji'],[35.032420,135.720016,'Kinugasa - sklep przy Ryōan-ji, opcja po herbacie'],[35.0050,135.7649,'Nishiki Market - opcja po herbacie'],[34.9858,135.7588,'Kyoto Station - hotel i pakowanie; pranie tylko dla chętnych']],
+  '2027-05-02':[[35.0394,135.7292,'Kinkaku-ji - Złoty Pawilon'],[35.0394,135.7312,'KOTO - herbaciarnia tuż obok; adres w rezerwacji'],[35.032420,135.720016,'Kinugasa - sklep przy Ryōan-ji, opcja po herbacie'],[34.9858,135.7588,'Kyoto Station - hotel i pakowanie; pranie tylko dla chętnych']],
   '2027-05-03':[[34.9858,135.7588,'Kyoto Station'],[35.681,139.767,'Tokyo Station'],[35.6723,139.7367,'Akasaka - okolica bazy; hotel z linku w karcie'],[35.7148,139.7967,'Asakusa / Sensō-ji'],[35.7124,139.7929,'Asakusa Sumo Club - pokaz o {{sumo.start}}, do rezerwacji']],
   '2027-05-04':[[35.6764,139.6993,'Meiji Jingū - dla chętnych'],[35.6702,139.7026,'Harajuku'],[35.6688,139.7068,'Cat Street - Supreme, Stüssy, BAPE, Palace'],[35.6619,139.6987,'Shibuya PARCO / Pokémon Center - wariant bez Café'],[35.6595,139.7005,'Shibuya Sky - po zdobyciu biletu']],
   '2027-05-05':[[35.6745,139.7395,'Hie-jinja - krótki spacer, opcja'],[35.6817,139.7740,'Pokémon Center TOKYO DX; Café tylko z rezerwacją'],[35.7022,139.7741,'Akihabara - opcja na 60-90 minut']],
@@ -151,23 +151,24 @@ export const DAYS = [
  tips:['Na Kintetsu płaci się kartą IC albo biletem z automatu; rezerwacja jest potrzebna tylko na pociąg z miejscówkami.','Jelenie są dzikie. Młodsze dziecko niech karmi je razem z dorosłym, a mapy i bilety schowajcie do plecaka, bo jelenie potrafią je zjeść.','Osaka pozostaje wariantem na ten dzień, nie dodatkową wycieczką.'],
  links:[A('nara-park','Park Nara i jelenie'),A('todaiji','Tōdai-ji'),A('kasuga','Kasuga Taisha - poza planem podstawowym'),A('mochi','Nakatanidō - mochi'),A('osaka-variant','Osaka - wariant zamiast Nary')],more:[]},
 
-{date:'2027-05-02',dow:'niedziela',dd:'2 maja',city:'kioto',title:'Złoty Pawilon, herbata KOTO i wolne popołudnie',level:'y',stay:'kioto',
- lead:'Poranek na północnym zachodzie Kioto: Złoty Pawilon i ceremonia herbaty tuż obok. Po lunchu najwyżej jedno: sklep Kinugasa, targ Nishiki albo odpoczynek.',
- chips:['Start 09:00','KOTO o {{koto.start}}','Po lunchu jedno z trzech'],
- brief:{start:'09:00 z hotelu',end:'około 19:00',focus:'Kinkaku-ji i KOTO; popołudnie zależnie od energii.',must:'Godzina KOTO po rezerwacji; pakowanie przed zmianą miasta; pranie tylko w razie potrzeby.',cut:'Kinugasa i Nishiki. Nie dodajemy Ryōan-ji ani kaligrafii.',check:'Kinkaku-ji jest otwarty od 9:00; w niedzielę Golden Week tłum rośnie od około 10:00. KOTO prowadzi wspólne sesje o {{koto.sesje}}; celujemy w pierwszą. O 23:59 mija bezpłatne odwołanie Hanaori.'},
+{date:'2027-05-02',dow:'niedziela',dd:'2 maja',city:'kioto',title:'Złoty Pawilon, KOTO i ikebana',level:'y',stay:'kioto',
+ lead:'Po Złotym Pawilonie, herbacie KOTO i wspólnym lunchu Asia, Marcin i Martyna układają kwiaty. Pozostała czwórka ma wolne do kolacji.',
+ chips:['Start 09:00','KOTO o {{koto.start}}','Ikebana dla trzech osób'],
+ brief:{start:'09:00 z hotelu',end:'około 19:00',focus:'Kinkaku-ji i KOTO dla wszystkich. Ikebana dla Asi, Marcina i Martyny.',must:'KOTO i ikebana po potwierdzeniu godzin. Pakowanie przed zmianą miasta.',cut:'Kinugasa i Nishiki. Nie dodajemy Ryōan-ji ani kaligrafii.',check:'Kinkaku-ji jest otwarty od 9:00; w niedzielę Golden Week tłum rośnie od około 10:00. KOTO prowadzi wspólne sesje o {{koto.sesje}}; celujemy w pierwszą. O 23:59 mija bezpłatne odwołanie Hanaori.'},
  tl:[
   ['09:00','Dwie taksówki do Kinkaku-ji','Siedem osób to dwa samochody, około pół godziny jazdy. Jedno auto dla wszystkich to tylko dziewięcioosobowy van Yasaka Taxi zamówiony wcześniej, około 40% droższy za kilometr niż zwykła taksówka. Tańsza alternatywa to autobus 205 z dworca, około 40 minut, w święto zatłoczony.'],
   ['{{kinkakuji.start}}','Kinkaku-ji: Złoty Pawilon','Około godziny. Trasa jest jednokierunkowa, wokół stawu i przez ogród; do wnętrza pawilonu się nie wchodzi. Obecnie 500 JPY dorosły i 300 JPY uczeń.'],
   ['10:45','Przerwa przy herbaciarni','KOTO jest kilka minut pieszo od wyjścia z pawilonu. Zostaje czas na napój i toaletę; bądźcie na miejscu około 11:30. Czyste skarpetki i buty łatwe do zdjęcia; tego dnia bez mocnych perfum, żeby nie przesłaniały aromatu herbaty. O zdjęcia zapytajcie prowadzącego.','bufor'],
   ['{{koto.start}}','Tea Ceremony KOTO','Pierwsza sesja dnia: {{koto.start}}-12:30, po angielsku, bez obowiązkowego kimona. Cała siódemka w tej samej sesji. Jeśli nie udało się zarezerwować jednej sesji dla wszystkich: dwie po sobie, 11:45 i 13:00, po jednej na rodzinę.','rezerwacja','Potrzebujemy siedmiu miejsc w tej samej sesji. Sesja wspólna ma w szczycie sezonu około 13 miejsc. KOTO ma też plan prywatny NO4 dla grup od siedmiu osób (około 12 miejsc, ta sama cena za osobę) i przy większych grupach poleca właśnie go; zapytanie o udział 4 dorosłych i 3 dzieci wysłano 26.11.2026. Czekamy na odpowiedź; nie zakładamy przydziału bez potwierdzenia. Według obecnego cennika {{koto.cena}} za naszą rodzinę i 9 100 JPY za drugą; cena na 2027 do potwierdzenia.'],
   ['12:45','Lunch i spokojna przerwa','W okolicy albo po drodze do centrum. Odpoczynek siedzący.','bufor'],
-  ['13:45','Każda rodzina wybiera jedno z trzech','Kinugasa to sklep z chustami furoshiki i wachlarzami przy Ryōan-ji: 6 minut autobusem 59 albo krótka taksówka, 20-30 minut na zakupy. Warsztat pakowania tylko po wcześniejszym uzgodnieniu ze sklepem. Nishiki to około 45 minut na targ w centrum. Przy zmęczeniu jedźcie prosto do hotelu. To dobry moment, żeby się rozdzielić: każda rodzina idzie we własnym tempie, a wieczorem każda pakuje się u siebie.','opcja'],
-  ['15:45','Hotel i odpoczynek; pranie opcjonalnie','Jeśli wybraliście wariant z praniem: pranie oraz suszenie dwóch rodzin wymagają wolnych urządzeń i osobnego czasu. Uzgodnijcie kolejność korzystania z pralni; nie zakładajcie dwóch wolnych pralek jednocześnie. Jutro wyjazd do Tokio.','bufor'],
+  ['14:00','Podział grupy po lunchu','Asia, Marcin i Martyna jadą taksówką na ikebanę. Adres sprawdźcie w potwierdzeniu. Pozostała czwórka może odpocząć w hotelu albo zajrzeć do Kinugasy.'],
+  ['15:00','Ikebana • Asia, Marcin i Martyna','Do 17:00 każdy przygotowuje dwie kompozycje kwiatowe, klasyczną i własną. Proponowane miejsce to Kinse Ryokan.','rezerwacja','Zapytajcie o prywatne zajęcia po angielsku dla trzech osób, w tym Martyny. Termin, miejsce i cena wymagają potwierdzenia.'],
+  ['17:00','Powrót z warsztatów','Po zajęciach wracamy do MIMARU Kyoto Station. Wszyscy spotykamy się w hotelu przed kolacją.','bufor'],
   ['18:30','Kolacja i pakowanie','Blisko hotelu. Jutro zmiana miasta. Przed snem sprawdźcie prognozę dla Hakone na 6-7.05: do 23:59 można jeszcze bezpłatnie odwołać Hanaori.'],
  ],
  facts:[['Umiarkowanie; bez górskich podejść','Chodzenie'],['Taksówka / autobus + pieszo','Transport']],
- tips:['Marcel kończy 13 lat dopiero 5 maja. Na KOTO 2 maja sprawdzamy taryfę 6-12 lat; w kolei nadal jest taryfą dorosłą.','Jeśli Kinugasa potwierdzi warsztat furoshiki, zajmuje on popołudnie zamiast Nishiki. Warsztat Marumasu pozostaje zapasem; nie rezerwujcie obu.'],
- links:[A('kinkakuji','Kinkaku-ji'),A('tea-koto','Tea Ceremony KOTO'),A('kinugasa','Sklep Kinugasa - opcja'),A('nishiki','Nishiki - opcja'),A('furoshiki','Marumasu - warsztat zapasowy')],more:[]},
+ tips:['Przed wyjazdem na warsztaty sprawdźcie adres z odpowiedzi organizatora. Jeśli termin będzie niedostępny, zachowujemy czas na odpoczynek.'],
+ links:[A('kinkakuji','Kinkaku-ji'),A('tea-koto','Tea Ceremony KOTO'),A('ikebana','Ikebana w Kioto'),A('kinugasa','Kinugasa dla chętnych')],more:[]},
 
 {date:'2027-05-03',dow:'poniedziałek',dd:'3 maja',city:'tokio',title:'Do Tokio, Asakusa i pokaz sumo',level:'r',stay:'tokio1',
  lead:'Zmiana miasta, lunch i godzina w pokoju. Wieczorem krótka Asakusa z zewnątrz, bo świątynię zamykają o 17:00, i pokaz sumo z kolacją, do rezerwacji.',
@@ -189,7 +190,7 @@ export const DAYS = [
  tips:['Po sumo wracacie późno: jutro domyślnie wychodzicie około 10:15 i pomijacie Meiji.','Dziecko 13-letnie ma w JR zwykle taryfę dorosłą; dziecięca karta IC jest dla młodszego dziecka.'],
  links:[A('sensoji','Sensō-ji'),A('sumo-show','Pokaz sumo'),A('smartex','SmartEX')],more:[]},
 
-{date:'2027-05-04',dow:'wtorek',dd:'4 maja',city:'tokio',title:'Harajuku i panorama Tokio',level:'r',stay:'tokio1',
+{date:'2027-05-04',dow:'wtorek',dd:'4 maja',city:'tokio',title:'Harajuku i Shibuya Sky dla wszystkich',level:'r',stay:'tokio1',
  lead:'Las Meiji dla chętnych, dwa wybrane sklepy streetwear w Harajuku, dwa kolejne tylko przy zapasie czasu i widok z Shibuya Sky. Jeśli nie będzie stolika w Pokémon Café, po południu dochodzi Pokémon Center Shibuya. Godzina odpoczynku zostaje.',
  chips:['Start 10:15','Dwa sklepy + dwa opcjonalne','Shibuya Sky po zakupie biletu'],
  brief:{start:'10:15 wspólne wyjście; Meiji osobno dla chętnych',end:'około 20:30',focus:'Harajuku i Shibuya w jednym rejonie miasta.',must:'Godzina odpoczynku; Shibuya Sky dopiero po zakupie konkretnego slotu.',cut:'Meiji i Takeshita przy zmęczeniu lub kolejkach. Po 13:00 nie dodawajcie sklepów z ubraniami; czego nie zdążycie, zostaje na Shibuyę przy zapasie.',check:'Slot {{sky.slot}} to cel. Przy zamkniętym dachu zasady zmiany lub zwrotu zależą od biletu; sprawdźcie je przed zakupem.'},
@@ -202,29 +203,31 @@ export const DAYS = [
   ['14:30','Pokémon Center Shibuya','Tylko jeśli nie macie rezerwacji w Pokémon Café na jutro: wtedy to jedyna wizyta u Pokémonów. Sklep jest w Shibuya PARCO, na 6. piętrze. Jeśli wydaje bilety na godzinę wejścia, weźcie termin kończący się przed 16:30; gdy takiego nie ma, odpuśćcie. Z rezerwacją Café ten punkt wypada, a przerwa zaczyna się wcześniej.','opcja'],
   ['15:45','Miyashita Park lub kawiarnia','Godzina siedzenia, napoje i toaleta. W deszczu wybierzcie wnętrze.','bufor'],
   ['17:00','Wejście do Shibuya Sky; Hachikō tylko przy zapasie','Cel: 14. piętro około 17:00, czas na dziecięcy bilet, toalety i kolejkę przed slotem. Godziny wejścia przestrzegajcie zgodnie z biletem; nie przesuwamy jej dla sklepów. Miejcie przy sobie paszporty.',,'Siedem biletów na ten sam slot: sześć online (jeden zakup mieści do 8 biletów) i jeden dziecięcy dla Martyny w kasie. Bilet dziecięcy obejmuje też 12-latków ze szkoły podstawowej, więc Marcel i Tomasz mogą się kwalifikować, ale nie wiadomo, czy kasa uzna polską szkołę; bezpieczniej kupić im bilety online razem z dorosłymi.'],
-  ['{{sky.start}}','Shibuya Sky','Sloty są 20-minutowe; celem jest {{sky.slot}}, czyli widoki przed zachodem ({{sky.zachod}}) i po nim. Zależne od zakupionego slotu i pogody.','rezerwacja'],
+  ['{{sky.start}}','Shibuya Sky • cała siódemka','Sloty są 20-minutowe; celem jest {{sky.slot}}, czyli widoki przed zachodem ({{sky.zachod}}) i po nim. Zależne od zakupionego slotu i pogody.','rezerwacja'],
   ['19:15','Kolacja dla siedmiu i powrót','Sushi albo yakiniku z rezerwacją; bez niej w Shibui czeka się długo. Bez dodatkowych zakupów po kolacji.'],
  ],
  facts:[['Umiarkowanie; dużo przy wszystkich opcjach','Chodzenie'],['Metro + pieszo','Transport']],
  tips:['Aktualne okno sprzedaży i zasady dziecięcego biletu sprawdźcie na oficjalnej stronie Shibuya Sky przed zakupem.','Zakupy tax-free w 2027 działają w nowym systemie zwrotu. Zachowujcie dokumenty i towary do kontroli wywozu; szczegóły w Niezbędniku.'],
  links:[A('meiji','Meiji Jingū - opcja'),A('streetwear','Streetwear'),A('pokemon-shibuya','Pokémon Center Shibuya - wariant bez Café'),A('shibuya-sky','Shibuya Sky')],more:[]},
 
-{date:'2027-05-05',dow:'środa',dd:'5 maja',city:'tokio',title:'Urodziny Marcela i wolne popołudnie',level:'g',stay:'tokio1',
- lead:'Marcel kończy dziś 13 lat. Z rezerwacją w Pokémon Café: Nihombashi, sklep i kawiarnia. Bez niej: jedna atrakcja, którą wybierze Marcel. Popołudnie jest wolne, wieczorem kolacja urodzinowa.',
- chips:['13. urodziny Marcela','Dzień Dziecka','Wolne popołudnie'],
- brief:{start:'09:30 lub później',end:'około 19:30',focus:'Z Café: Pokémon Center TOKYO DX i kawiarnia. Bez Café: atrakcja wybrana przez Marcela.',must:'Café tylko z potwierdzoną rezerwacją. Wieczorem pakowanie i sprawdzenie bagażu.',cut:'Hie-jinja i Akihabara.',check:'12:30 jest przykładem slotu, nie rezerwacją. Termin sprzedaży na maj 2027 nie został potwierdzony w audycie z 12.11.2026; sprawdzajcie NEWS operatora. Cały dzień dopasujcie do zdobytej godziny.'},
+{date:'2027-05-05',dow:'środa',dd:'5 maja',city:'tokio',title:'Urodziny Marcela • Pokémon Café i teamLab Borderless',level:'r',stay:'tokio1',
+ lead:'Marcel kończy 13 lat. Urban, Marcin, Marcel i Tomasz idą do Pokémon Café. Sylwia, Asia i Martyna mają własny lunch. Po południu cała siódemka zwiedza teamLab Borderless i świętuje przy kolacji.',
+ chips:['13. urodziny Marcela','Pokémon Café × 4','teamLab Borderless × 7'],
+ brief:{start:'09:30 śniadanie',end:'około 20:00',focus:'Pokémon Café dla chłopaków i teamLab Borderless dla całej siódemki.',must:'Spotkanie o 15:00 przy wejściu do Borderless w Azabudai Hills i kolacja o 18:30.',cut:'Zakupy w TOKYO DX. Bez stolika w Café chłopaki jedzą zwykły lunch.',check:'Stolik dla czterech i siedem wejść do muzeum wymagają osobnych rezerwacji. Godziny są planowane.'},
  tl:[
-  ['09:30','Śniadanie i Hie-jinja dla chętnych','Krótki spacer do chramu; czas dojścia sprawdźcie z hotelu. Przy zmęczeniu śniadanie trwa dłużej.','opcja'],
-  ['10:30','Wyjście: Nihombashi albo atrakcja Marcela','Wariant z Café: metro do Nihombashi, z dojściami około 30-45 minut. Wariant bez Café: dojazd do atrakcji wybranej przez Marcela. Na teamLab Planets w Toyosu kupcie wcześniej bilety z wejściem około 11:00-11:30.'],
-  ['11:15','Pokémon Center TOKYO DX albo atrakcja Marcela','Wariant z Café: Takashimaya S.C. East, 5. piętro; wtedy to jedyny Pokémon Center w programie. W święto możliwe kolejki lub bilety na godzinę wejścia. Wariant bez Café: czas należy do Marcela. Na teamLab Planets zostawcie 2,5-3 godziny, czyli do około 14:00.','opcja'],
-  ['12:30','Pokémon Café albo zwykły lunch','Café wyłącznie po potwierdzeniu slotu. Przy rezerwacji bądźcie 15 minut wcześniej; bez niej nie czekajcie godzinami na zwolniony stolik. W wariancie teamLab lunch jest później, około 14:00, w Toyosu albo po powrocie w okolice hotelu.','opcja','Siedem osób wymaga dwóch rezerwacji (4+3) i dwóch adresów e-mail. Wybierzcie tę samą godzinę oraz typ miejsc; dla prośby o sąsiednie stoliki operator zaleca to samo nazwisko rezerwującego i wcześniejszy kontakt. Sąsiedztwo nie jest gwarantowane. Zasady: <a href="https://www.pokemon-cafe.jp/en/cafe/faq/" target="_blank" rel="noopener">oficjalne FAQ Pokémon Café</a>. Bez obu potwierdzeń nie uznajemy Café za wspólną rezerwację.'],
-  ['15:00','Wolne popołudnie','Domyślnie hotel i odpoczynek. Jeśli pranie jest potrzebne, zacznijcie teraz i zostawcie zapas na suszenie; nie planujcie go przed samą kolacją. Akihabara jest poza wspólnym programem urodzin. Pojedyncza rodzina może wybrać ją zamiast odpoczynku tylko przy zapasie czasu; wspólna kolacja zostaje o 18:30.','bufor'],
-  ['17:00','Pakowanie i ważenie bagaży','Sprawdźcie limit każdego bagażu. Ewentualną dopłatę wyceńcie w Manage Booking. Pranie tylko wcześniej, podczas odpoczynku; kolacja urodzinowa o 18:30 zostaje bez zmian.'],
+  ['09:30','Śniadanie i pakowanie przed Hakone','Ważymy bagaże, sprawdzamy bilety do Hakone i ustalamy miejsce spotkania w Azabudai Hills.'],
+  ['10:30','Chłopaki ruszają do Nihombashi','Urban, Marcin, Marcel i Tomasz jadą do Takashimaya S.C. East. Sylwia, Asia i Martyna mają czas dla siebie i lunch w okolicy Azabudai Hills.'],
+  ['11:15','Pokémon Center TOKYO DX','Sklep na 5. piętrze obok kawiarni. Jeśli jest kolejka, zostawcie czas na dotarcie do stolika 15 minut przed rezerwacją.','opcja'],
+  ['12:30','Pokémon Café • Urban, Marcin, Marcel i Tomasz','Jeden stolik dla czterech osób. Planujemy 90 minut, do 14:00. Bez rezerwacji wybieramy inny lunch, a do muzeum idziemy zgodnie z planem.','rezerwacja','Wybierzcie godzinę, która pozwoli wyjść do 14:00.'],
+  ['14:00','Dojazd do Azabudai Hills','Chłopaki jadą z Nihombashi prosto do muzeum. Sylwia, Asia i Martyna dochodzą po lunchu. Obie grupy kierują się do Garden Plaza B, B1.'],
+  ['15:00','Zbiórka całej siódemki przy wejściu do Borderless','Sprawdzamy bilety i zostawiamy czas na szafki i toalety.','bufor'],
+  ['15:30','teamLab Borderless • cała siódemka','Dwie godziny na wspólne odkrywanie sal ze światłem i projekcjami w Azabudai Hills. Spotkanie przy wyjściu o 17:30.','rezerwacja','Kupcie siedem biletów na tę samą godzinę. Wybierzcie Borderless w Azabudai Hills.'],
+  ['17:30','Wyjście z muzeum i przejazd na kolację','Godzina na zebranie grupy i spokojny dojazd do restauracji.','bufor'],
   ['18:30','Kolacja urodzinowa Marcela w siódemkę','Stolik dla siedmiu według rezerwacji, najlepiej blisko hotelu. Miejsce wybiera solenizant. Potem dokończenie pakowania i spokojny wieczór.','rezerwacja','Stolik dla siedmiu osób zarezerwujcie z wyprzedzeniem: Dzień Dziecka to święto i restauracje są pełne.'],
  ],
- facts:[['Niewiele w wariancie podstawowym','Chodzenie'],['Metro','Transport']],
- tips:['Brak stolika w Café nie psuje dnia: Pokémon Center odwiedzacie wtedy 4.05 w Shibui, a dziś wybiera Marcel.','teamLab Planets zwiedza się boso i częściowo w wodzie do kolan. Pokażcie Marcelowi zdjęcia, zanim kupicie bilety.','Nie zakładajcie konkretnej dopłaty za bagaż. Cena i termin zakupu wynikają z Waszej rezerwacji w Etihad.'],
- links:[A('pokemon','Pokémon Center i Café'),A('teamlab','teamLab Planets - wariant bez Café'),A('akihabara','Akihabara - opcja')],more:[]},
+ facts:[['Około dwóch godzin w muzeum','Chodzenie'],['Metro i spacer','Transport']],
+ tips:['W dniu wizyty Marcel kończy 13 lat. Przy wyborze biletów uwzględnijcie wiek w dniu wejścia.'],
+ links:[A('pokemon','Pokémon Café'),A('borderless','teamLab Borderless')],more:[]},
 
 {date:'2027-05-06',dow:'czwartek',dd:'6 maja',city:'hakone',title:'Hakone i odpoczynek nad jeziorem',level:'y',stay:'hakone',
  lead:'Kolejki i Ōwakudani przy dobrej pogodzie, a od popołudnia ryokan, kolacja i onsen. Najważniejszy jest spokojny pobyt w Hanaori.',
@@ -282,10 +285,6 @@ const nara=DAYS.find(d=>d.date==='2027-05-01');
 nara.tl.find(s=>s[0]==='11:15')[2]+=' Wariant Nigatsu-dō: po Wielkim Buddzie przejdźcie w stronę pawilonu, zamiast wracać od razu na lunch. Około 12:05-12:45 spacer z podejściem i schodami; lunch około 13:30, bez pokazu mochi, powrót pociągiem około 15:30 i hotel około 16:30. To wariant zamiast podstawowego popołudnia, nie dodatkowy punkt. Rodziny mogą wybrać różne wersje.';
 nara.brief.cut='Pokaz mochi i kolejki. Nigatsu-dō opcjonalnie zamiast mochi, z późniejszym lunchem i powrotem; nie łączymy go z Kasuga Taisha.';
 nara.more.push(['Spokojniejszy wariant: Nigatsu-dō','Po Tōdai-ji spacer do Nigatsu-dō zamiast pokazu mochi. Są schody i dodatkowe chodzenie. Lunch około 13:30, pociąg około 15:30, hotel około 16:30. <a href="https://www.visitnara.jp/venues/A01059/" target="_blank" rel="noopener">Oficjalny opis i lokalizacja</a>.']);
-const may2=DAYS.find(d=>d.date==='2027-05-02');
-may2.lead='Złoty Pawilon i ceremonia herbaty KOTO. Po lunchu domyślnie Kinugasa albo odpoczynek; lokalny pasaż Sanjo Shotengai to alternatywa dla zatłoczonego Nishiki.';
-may2.tl.find(s=>s[0]==='13:45')[2]='Wybierzcie jedno: sklep Kinugasa (20-30 minut zakupów, warsztat tylko po potwierdzeniu), odpoczynek w hotelu albo spacer po Sanjo Shotengai. Ten lokalny pasaż jest alternatywą dla Nishiki, a nie dodatkowym przystankiem; nie oferuje identycznego doświadczenia targu z degustacjami. Nishiki pozostaje świadomym wyborem tylko przy akceptacji tłumu. Rodziny mogą się rozdzielić. Nie dokładamy kolejnych świątyń.';
-may2.chips[2]='Kinugasa, pasaż albo odpoczynek';
 DAYS.find(d=>d.date==='2027-05-04').tips.push('Zostajemy przy dwóch wybranych sklepach i Cat Street. Bez dokładania Takeshita Street. Jeśli zachód nie jest priorytetem, przy zakupie Shibuya Sky rozważcie wcześniejszy dostępny slot i dopasujcie resztę dnia. Nie zmieniajcie już kupionych biletów bez sprawdzenia warunków.');
 for(const d of DAYS.filter(d=>d.date>='2027-04-30'&&d.date<='2027-05-06')) d.tips.push('Bez rezerwacji czekamy na jedzenie najwyżej 15-20 minut, potem wybieramy inny lokal. Dopuszczamy stoliki 4+3. Przed rozdzieleniem ustalamy punkt i godzinę spotkania; każdy dorosły wie, za które dziecko odpowiada.');
 const crowdLink='<a class="btn" href="https://global.kyoto.travel/en/comfort/" target="_blank" rel="noopener">Sprawdź tłumy w Kioto ↗</a>';
@@ -302,5 +301,4 @@ t('2027-05-01','Przy kolejkach w lokalach: sushi w liściu persymony z Kakinoha 
 t('2027-05-02','Lody z płatkiem złota przy sklepie Kinkaku-ji (około 700 ¥) to drobna atrakcja dla dzieci.');
 t('2027-05-03','Zamiast zamkniętego wnętrza Sensō-ji: bezpłatny taras na 8. piętrze centrum informacji naprzeciw Kaminarimon, z widokiem na Nakamise i Skytree. Na przekąskę melonpan z Asakusa Kagetsudō.');
 t('2027-05-04','Gdy Shibuya Sky przepadnie: taras MAGNET by SHIBUYA109 nad skrzyżowaniem, bez rezerwacji, około 1600 ¥ z napojem. Nie kupujcie obu.');
-t('2027-05-05','Bezpłatny taras Midori no Niwa w Takanawa Gateway City (28. piętro) to opcja na wolne popołudnie.');
 t('2027-05-07','Pokémon Store w Terminalu 1 Narity jest na 4. piętrze, w skrzydle południowym, przed kontrolą bezpieczeństwa.');}

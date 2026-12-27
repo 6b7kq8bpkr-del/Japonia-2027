@@ -81,13 +81,13 @@ const DAYPHOTOS = {
   '2027-05-02':[['kinkakuji','Kinkaku-ji: Złoty Pawilon'],['tea','Ceremonia herbaty (zdjęcie poglądowe)'],['furoshiki','Furoshiki: chusty ze sklepu Kinugasa (zdjęcie poglądowe)'],['nishiki','Nishiki Market']],
   '2027-05-03':[['sensoji','Sensō-ji: brama Kaminarimon'],['sumo','Sumo: wejście zawodników na ring (zdjęcie z turnieju)']],
   '2027-05-04':[['meiji','Meiji Jingū: brama torii'],['harajuku','Harajuku: naleśnik z ulicy Takeshita'],['shibuya','Skrzyżowanie Shibuya o zmierzchu']],
-  '2027-05-05':[['pokemon','Pokémon Center (zdjęcie z innego sklepu w Tokio)'],['teamlab','teamLab Planets: wariant bez Café'],['akihabara','Akihabara wieczorem']],
+  '2027-05-05':[['pokemon','Pokémon Center (zdjęcie z innego sklepu w Tokio)']],
   '2027-05-06':[['romancecar','Romancecar do Hakone'],['hakonetozan','Kolej górska Hakone Tozan'],['owakudani','Ōwakudani i kolej linowa'],['ashi','Torii chramu Hakone nad jeziorem Ashi']],
   '2027-05-07':[['fuji','Jezioro Ashi i Fudżi'],['nex','Narita Express na lotnisko']],
 };
 const photo = (k,cap,sizes) => { const z=ZDJECIA[k]; return '<figure><img src="'+small(z.src)+'" srcset="'+small(z.src)+' 760w, '+z.src+' '+z.w+'w" sizes="'+sizes+'" width="'+z.w+'" height="'+z.h+'" alt="'+esc(cap)+'" loading="lazy" decoding="async"><figcaption>'+cap+'</figcaption></figure>'; };
 // zdjęcie w karcie atrakcji: id karty -> klucz zdjęcia
-const CARDIMG = {fushimi:'fushimi',nijo:'nijo','tea-koto':'tea',kinugasa:'furoshiki',nishiki:'nishiki',gion:'yasaka','sushiro-esaka':'sushi','housing-living':'osakamuseum',dotonbori:'dotonbori','osaka-castle':'osakacastle',
+const CARDIMG = {ikebana:'bamboo',borderless:'shibuya',fushimi:'fushimi',nijo:'nijo','tea-koto':'tea',kinugasa:'furoshiki',nishiki:'nishiki',gion:'yasaka','sushiro-esaka':'sushi','housing-living':'osakamuseum',dotonbori:'dotonbori','osaka-castle':'osakacastle',
   'sumo-show':'sumo',sensoji:'sensoji',meiji:'meiji','shibuya-sky':'shibuya',pokemon:'pokemon',akihabara:'akihabara',streetwear:'harajuku','hakone-pass':'romancecar',owakudani:'owakudani',ashi:'ashi',nex:'nex',smartex:'shinkansen',
   kinkakuji:'kinkakuji',arashiyama:'bamboo','nara-park':'deer',todaiji:'todaiji',stopover:'abudhabi',
   mosque:'mosquealley',louvread:'louvre',kiyomizu:'kiyomizu','ramen-koji':'ramen',sensu:'sensu',kura:'kaiten',furoshiki:'furoshiki',kasuga:'kasuga',mochi:'mochi','pokemon-shibuya':'parco',vjw:'narita',takkyubin:'yamato',
@@ -368,7 +368,7 @@ function indexPage(){
       <li><b>Dwie rodziny, loty i shinkanseny kupione.</b> Loty i oba długie przejazdy kolejowe są kupione dla obu rodzin. Pociągi drugiej rodziny są osobnymi rezerwacjami na naszym koncie SmartEX. Hotele w Japonii są potwierdzone dla obu rodzin; voucher stopover drugiej rodziny pozostaje do otrzymania. Wspólne bilety na atrakcje kupuje jedna osoba.</li>
       <li><b>Taksówka zabiera cztery osoby.</b> Siedem osób to dwa samochody: minivany i duże auta z aplikacji mieszczą najwyżej sześć. Jedno auto dla wszystkich to tylko dziewięcioosobowy van zamówiony wcześniej. Tam, gdzie się da, jedziemy metrem, pociągiem albo autobusem.</li>
       <li><b>Stolik dla siedmiu trzeba zarezerwować.</b> Zwłaszcza w Gion 30.04, w Shibui 4.05 i na urodziny Marcela 5.05. Małe bary posadzą nas osobno.</li>
-      <li><b>Wspólne sesje kupujemy razem:</b> herbata KOTO, pokaz sumo, Shibuya Sky, Romancecar i miejsca w shinkansenach w tym samym wagonie.</li>
+      <li><b>Wspólne sesje kupujemy razem:</b> herbata KOTO, pokaz sumo, Shibuya Sky, teamLab Borderless, Romancecar i miejsca w shinkansenach w tym samym wagonie.</li>
       <li><b>Punkt zbiórki zawsze przed wejściem w tłum.</b> Fushimi Inari, Asakusa i Shibuya w Golden Week łatwo nas rozdzielą; każda rodzina ma własny internet w telefonie i wspólny czat.</li>
       <li><b>Kto się zgubi, zostaje w miejscu.</b> Każde dziecko ma w kieszeni kartkę z nazwą i adresem hotelu po japońsku oraz numerem telefonu rodzica. Przy zbiórce czekamy 10 minut, potem dzwonimy.</li>
       <li><b>Koszty wspólne dzielimy na osoby.</b> Van, taksówki i wspólne bilety dzielimy według liczby osób: 4 do 3. Rozliczamy się raz, po powrocie.</li>
@@ -588,10 +588,10 @@ function decyzjePage(){
     '<section id="do-zalatwienia"><h2 class="stitle">Do załatwienia</h2><p class="lead-p">Sprawy są ułożone według terminu, a przy każdej strona odlicza dni i oznacza te, które można już załatwić albo które są po terminie. Zaznaczenia zapisują się tylko na tym urządzeniu. Przypomnienia w telefonie daje plik kalendarza: <a href="terminy.ics">dodaj terminy do kalendarza</a>.</p><div class="card"><div class="ckhead"><b id="ckcount">0</b><span id="cknext"></span></div><div class="ckbar"><div id="ckfill"></div></div><ul class="cklist">'+checklist+'</ul><button class="reset" type="button" id="ckreset">Wyczyść zaznaczenia</button></div></section>'+
     '<section><h2 class="stitle">Potwierdzone elementy</h2><div class="card"><p class="note" style="margin-top:0">Numery rezerwacji trzymamy poza stroną: w potwierdzeniach i w osobnym pliku zapisanym w telefonach dorosłych.</p><ul class="tips">'+BOOKINGS.filter(b=>/^✅/.test(b.when)).map(b=>'<li><b>'+b.what+'</b>: '+b.note+'</li>').join('')+'</ul></div></section>'+
     '<section id="terminy"><h2 class="stitle">Terminy i pogoda</h2>'+deadlineList()+'<p class="note">Prognoza 7 dni wcześniej jest wskazówką, nie gwarancją. Ostrzeżenia pogodowe, status transportu i zasady anulowania są osobnymi rzeczami. Termin bezpłatnego odwołania Hanaori mija przed wyjazdem do Hakone.</p></section>'+
-    railOverview()+'<section id="rytm"><h2 class="stitle">Rytm grupy: dwie rodziny, troje dzieci</h2><p class="lead-p">Najbardziej wymagające podróże to 29.04 i 7.05. Intensywny jest także długi spacer przez Harajuku i Shibuyę 4.05; Nara 1.05 kończy się powrotem do hotelu około 16:35. Zmiana bazy i sumo 3.05 to także intensywny dzień - chronimy godzinę przerwy po meldunku. Chronimy przerwy i wolne popołudnie 5.05; przy zmęczeniu skracamy opcje, nie odpoczynek. Lekki program 27.04 oznacza mało zwiedzania, nie brak zmęczenia lotem.</p><div class="card" style="overflow-x:auto"><table class="rhythm"><thead><tr><th>Dzień</th><th>Cel</th><th>Tempo</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
+    railOverview()+'<section id="rytm"><h2 class="stitle">Rytm grupy: dwie rodziny, troje dzieci</h2><p class="lead-p">Najbardziej wymagające podróże to 29.04 i 7.05. Intensywny jest także długi spacer przez Harajuku i Shibuyę 4.05; Nara 1.05 kończy się powrotem do hotelu około 16:35. Zmiana bazy i sumo 3.05 to także intensywny dzień - chronimy godzinę przerwy po meldunku. 5.05 po osobnych lunchach spotykamy się przy wejściu do teamLab Borderless. Lekki program 27.04 oznacza mało zwiedzania, nie brak zmęczenia lotem.</p><div class="card" style="overflow-x:auto"><table class="rhythm"><thead><tr><th>Dzień</th><th>Cel</th><th>Tempo</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
     '<section id="zmiany"><h2 class="stitle">Jak modyfikować plan</h2><div class="card more">'+
-    '<details open><summary>Co chronimy przy zmęczeniu?</summary><p>Loty, dojazdy na rezerwacje i odpoczynek. 30.04 odpuszczacie Kiyomizu; 1.05 pomijacie Kasuga Taisha; 2.05 po herbacie wracacie prosto do hotelu; 4.05 pomijacie Meiji, a w sklepach nie czekacie w kolejkach; 5.05 Akihabara jest dodatkiem. Opuszczona atrakcja nie przechodzi automatycznie na jutro.</p></details>'+
-    '<details><summary>Jak zdjęcia zmieniły program?</summary><p>1.05 jedziemy do Nary; Osaka z Sushiro Esaka ze zdjęcia została wariantem. 2.05 herbata w KOTO ze zdjęcia łączy się ze Złotym Pawilonem, który stoi tuż obok; sklep Kinugasa i Nishiki są opcją na popołudnie. 30.04 po sjeście jest opcjonalne Kiyomizu z zejściem do Gion. Hotele i zarezerwowane shinkanseny bez zmian. <a href="atrakcje.html#guide-tips">Identyfikacja zdjęć i źródła →</a></p></details>'+
+    '<details open><summary>Co chronimy przy zmęczeniu?</summary><p>Loty, dojazdy na rezerwacje i odpoczynek. 30.04 odpuszczacie Kiyomizu; 1.05 pomijacie Kasuga Taisha; 2.05 osoby poza ikebaną mogą wrócić po lunchu do hotelu; 4.05 pomijacie Meiji, a w sklepach nie czekacie w kolejkach; 5.05 można pominąć sklep TOKYO DX. Opuszczona atrakcja nie przechodzi automatycznie na jutro.</p></details>'+
+    '<details><summary>Jak zdjęcia zmieniły program?</summary><p>1.05 jedziemy do Nary; Osaka z Sushiro Esaka ze zdjęcia została wariantem. 2.05 herbata w KOTO ze zdjęcia łączy się ze Złotym Pawilonem, który stoi tuż obok; po lunchu Asia, Marcin i Martyna mają ikebanę. 30.04 po sjeście jest opcjonalne Kiyomizu z zejściem do Gion. Hotele i zarezerwowane shinkanseny bez zmian. <a href="atrakcje.html#guide-tips">Identyfikacja zdjęć i źródła →</a></p></details>'+
     '<details><summary>Czy zachować też Osakę i Arashiyamę?</summary><p>Nie dokładamy ich do trzech pełnych dni w Kioto. Osaka może zastąpić cały dzień Nary; Arashiyama wymaga rezygnacji z poranka przy Złotym Pawilonie i KOTO. Wariant Osaki zachowaliśmy w katalogu.</p></details>'+
     '<details><summary>Dlaczego 4 noce Kioto, 3 Tokio i 1 Hakone?</summary><p>Trzy bazy pozwalają dodać Narę jako jednodniową wycieczkę bez przepakowywania. Dalszych miast nie dokładamy. Hakone jest na końcu, dlatego zabezpieczamy poranny wyjazd na lot.</p></details>'+
     '<details><summary>Co naprawdę oznacza odwrócona trasa w Golden Week?</summary><p>Kioto 29.04-3.05 nadal wypada w popularnym okresie, a nie poza świętami. Przeniesienie do Tokio 3.05 ogranicza pobyt w Kioto podczas kolejnych świąt, lecz nie gwarantuje pustych atrakcji. Potrzebne są miejscówki i realne bufory.</p></details>'+
@@ -839,7 +839,7 @@ function drukPage(){
 
 
     <h3>Terminy i rezerwacje</h3>
-    <p class="note">Loty i dwa długie shinkanseny są kupione dla obu rodzin. Hotele w Japonii potwierdzone dla obu rodzin. KOTO, sumo, Café i taras wymagają rezerwacji. Dla Café potrzebne dwie rezerwacje 4+3, dwa adresy e-mail i ten sam slot; sąsiedztwo nie jest gwarantowane. Daty sprzedaży wymagają ponownej kontroli w 2027.</p>
+    <p class="note">Loty i dwa długie shinkanseny są kupione dla obu rodzin. Hotele w Japonii potwierdzone dla obu rodzin. KOTO, ikebana, sumo, Pokémon Café, teamLab Borderless i Shibuya Sky wymagają rezerwacji. Dla Café potrzebne dwie rezerwacje 4+3, dwa adresy e-mail i ten sam slot; sąsiedztwo nie jest gwarantowane. Daty sprzedaży wymagają ponownej kontroli w 2027.</p>
     <p class="note">Wszystkie daty są w poprzedniej sekcji „Terminy i przypomnienia”.</p>
     <h3>Transport i pieniądze</h3>
     <p class="note">Shinkanseny: SmartEX. NEX: JR East. Romancecar: Odakyu. Terminy, warunki zmiany i miejscówki sprawdzajcie w każdym systemie osobno. Na przylocie rezerwacja kolei powinna pozwalać na opóźnienie lotu i formalności.</p>
@@ -851,7 +851,7 @@ function drukPage(){
       <li><b>Prąd:</b> 100 V, gniazdka typu A (dwa płaskie bolce) — potrzebny adapter.</li>
       <li><b>Alarmowe:</b> 110 policja · 119 pogotowie i straż. Woda z kranu jest zdatna do picia.</li>
       <li><b>Zwyczaje:</b> buty zdejmujemy w ryokanie i świątyniach; w pociągach cisza; koszy na śmieci prawie nie ma.</li>
-      <li><b>Pranie:</b> pralnie samoobsługowe w obu MIMARU. Jeśli wybieracie wariant z praniem: 2.05 po powrocie do Kioto od 15:45; opcjonalnie 5.05 od 15:00, przed pakowaniem i kolacją. Dwie rodziny uzgadniają kolejność; nie zakładamy dwóch wolnych pralek. Opłaty i dostępność maszyn potwierdźcie na miejscu. W Hakone prania nie ma.</li>
+      <li><b>Pranie:</b> pralnie samoobsługowe w obu MIMARU. Jeśli wybieracie wariant z praniem: 2.05 po lunchu osoby poza ikebaną mogą zająć się praniem. Dwie rodziny uzgadniają kolejność; nie zakładamy dwóch wolnych pralek. Opłaty i dostępność maszyn potwierdźcie na miejscu. W Hakone prania nie ma.</li>
       <li><b>Bagaż:</b> tylko podręczny — 7 kg i 56×36×23 cm na osobę, <b>razem z wagą plecaka</b>. Jedna para butów na nogach, bez laptopa i ręcznika. Z praniem: 4 koszulki i 5 kompletów bielizny. Bez prania: 5-6 koszulek w plecaku plus jedna na sobie, bielizna na każdy dzień. Sprawdźcie wagę własnego zestawu; każda rodzina wybiera wariant osobno. Bez bagażu rejestrowanego w obie strony — zakupy muszą zmieścić się w limicie; ewentualną dopłatę i termin zakupu sprawdźcie w Manage Booking po ważeniu 5.05. Nie zakładamy stałej ceny.</li>
       <li><b>Tax-free w 2027:</b> nowy system zwrotu po potwierdzeniu wywozu. Płaćcie zgodnie z zasadami sklepu, zachowajcie dokumenty i dostęp do towarów przed nadaniem bagażu. Nie zakładajcie automatycznego zwrotu gotówki na lotnisku.</li>
     </ul>
@@ -1153,14 +1153,13 @@ function pogodaPage(){
       <thead><tr><th>Kiedy</th><th>Gdzie</th><th>Co robimy</th></tr></thead>
       <tbody>
         <tr><td class="dcol">29.04, czwartek, wieczór</td><td>MIMARU Kyoto Station</td><td>Nie pranie, tylko ratunek: strój z Abu Zabi po dniu w 40°C przepierzcie ręcznie i powieście. Reszta czeka.</td></tr>
-        <tr><td class="dcol"><b>2.05, niedziela, po 16:15</b></td><td><b>MIMARU Kyoto Station</b></td><td><b>Pranie tylko w wybranym wariancie.</b> Po popołudniowym powrocie do hotelu. Dostępność maszyn, detergent i cenę sprawdźcie na miejscu. Zarezerwujcie około 2-3 godzin z suszeniem; kolacja blisko hotelu.</td></tr>
-        <tr><td class="dcol">5.05, środa, 15:00</td><td>MIMARU Tokyo Akasaka</td><td>Dogrywka podczas odpoczynku, z zapasem na suszenie przed pakowaniem i kolacją urodzinową. Dwie rodziny uzgadniają dostęp do pralek. Detergent kupujecie na recepcji.</td></tr>
+        <tr><td class="dcol"><b>2.05, niedziela, po lunchu</b></td><td><b>MIMARU Kyoto Station</b></td><td><b>Pranie tylko w wybranym wariancie.</b> Po powrocie do hotelu osoby poza warsztatem mogą zacząć pranie. Dostępność maszyn, detergent i cenę sprawdźcie na miejscu. Zarezerwujcie około 2-3 godzin z suszeniem; kolacja blisko hotelu.</td></tr>
       </tbody>
     </table></div></div>
     <div class="card" style="margin-top:1rem"><ul class="tips">
       <li><b>Pierzcie po południu, nie wieczorem.</b> Maszyny mogą być zajęte o każdej porze. Sprawdźcie ich dostępność i nie odkładajcie prania na ostatnią chwilę.</li>
       <li><b>Suszarka jest wolniejsza niż pralka.</b> Pranie 30 minut, suszenie realnie 60–90 minut. Maszyny mogą być zajęte. Jeden rodzic może dopilnować prania, a drugi wyjść z dziećmi na krótki posiłek; nie planujcie na ten wieczór sztywnej rezerwacji.</li>
-      <li><b>Nie ma prania w Hakone.</b> Ryokan to jedna noc i jedziemy stamtąd prosto na lotnisko, więc 5.05 w Tokio to ostatnia okazja.</li>
+      <li><b>Nie ma prania w Hakone.</b> Ryokan to jedna noc i jedziemy stamtąd prosto na lotnisko, więc 5.05 pakujemy się rano przed wyjściem.</li>
     </ul></div>
 
     <h2 class="stitle" style="margin-top:2.125rem">Pogoda w bagażu — od 40°C do 9°C</h2>
@@ -1360,7 +1359,7 @@ function atrakcjePage(){
     <div class="card"><ul class="tips">
       <li><a href="days/2027-04-30.html">30.04: Fushimi, ramen, sjesta i Gion</a>. Po sjeście opcjonalne <a href="#kiyomizu">Kiyomizu</a> i zejście pieszo do Gion; <a href="#nijo">Ninomaru</a> jest zamiennikiem pod dachem.</li>
       <li><a href="days/2027-05-01.html">1.05: dzień w Narze</a>. Jelenie, Tōdai-ji i pasaż przy stacji. <a href="#osaka-variant">Osaka z Sushiro Esaka zostaje alternatywą</a>.</li>
-      <li><a href="days/2027-05-02.html">2.05: Złoty Pawilon i KOTO</a>. Herbaciarnia ze zdjęcia stoi tuż przy <a href="#kinkakuji">Kinkaku-ji</a>. Sklep przy Ryōan-ji wskazany pinezką to najprawdopodobniej Kinugasa; jest opcją na popołudnie, a warsztat pakowania wymaga uzgodnienia.</li>
+      <li><a href="days/2027-05-02.html">2.05: Złoty Pawilon, KOTO i ikebana</a>. Herbaciarnia ze zdjęcia stoi tuż przy <a href="#kinkakuji">Kinkaku-ji</a>. Sklep przy Ryōan-ji wskazany pinezką to najprawdopodobniej Kinugasa; mogą tam zajrzeć osoby, które nie idą na ikebanę.</li>
       <li>Wachlarze można obejrzeć w <a href="#kinugasa">Kinugasa</a>. <a href="#sensu">Miyawaki Baisenan</a> i <a href="#kura">Kura Sushi</a> to adresy zapasowe, bez obowiązkowych kolejnych zakupów i sushi.</li>
       <li><a href="pogoda.html#kwitnienie">Kwitnienie i ogrody Tokio</a>: przegląd publikacji zimą, decyzja o konkretnym spacerze 48-72 godziny wcześniej. Bez obietnicy majowej sakury.</li>
     </ul><p class="note">Weryfikacja nowych wskazówek: 20.09.2026. Linki do źródeł są przy miejscach. Godziny na Golden Week 2027 i dostępność sesji wymagają ponownego sprawdzenia; niczego tu nie zarezerwowano.</p></div>

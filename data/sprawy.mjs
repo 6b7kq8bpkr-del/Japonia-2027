@@ -55,10 +55,10 @@ export const BOOKINGS = [
     "note": "Terminy anulowania obu rodzin: Kioto 21.04 23:59 JST, Tokio 25.04 23:59 JST, Hanaori 2.05 23:59 JST (16:59 w Polsce). Daty sprawdzono w sześciu potwierdzeniach Booking 26.11.2026. Kalendarz organizatora ma już zdarzenia i przypomnienia tydzień, dzień i dwie godziny wcześniej - nie importujcie ich tam ponownie. Plik terminy.ics służy osobom, które nie mają jeszcze tych zdarzeń. Import nie jest automatyczną synchronizacją."
   },
   {
-    "id": "kinugasa-v3",
-    "when": "Jeśli chcecie warsztat",
-    "what": "Opcjonalnie: zapytać Kinugasa o furoshiki na popołudnie 2.05",
-    "note": "Pinezka ze zdjęcia wskazuje prawdopodobnie Kyo-komono Kinugasa przy Ryōan-ji. Sklep sprzedaje chusty i wachlarze; warsztatu nie ogłasza publicznie, znamy go z polecenia przewodnika. Jeśli Wam na nim zależy, zapytajcie o naukę pakowania, język, czas, cenę i udział dzieci 10 i 12 lat, z początkiem około 14:00, po herbacie. Bez potwierdzenia zostaje krótka wizyta w sklepie albo nic. Nie rezerwujcie równolegle Marumasu."
+    "id": "ikebana-v1",
+    "when": "Teraz, zapytanie o 2 maja",
+    "what": "Ikebana dla trzech osób • Asia, Marcin i Martyna",
+    "note": "Zapytajcie Kinse Ryokan o 2 maja, 15:00–17:00, język angielski, udział dziecka, koszt i adres. Na 2027 organizator przyjmuje zapytania e-mailem. https://kinseinn.com/ikebana"
   },
   {
     "id": "tea-koto-v4",
@@ -99,12 +99,12 @@ export const BOOKINGS = [
     "note": "Siedem biletów na ten sam slot: planistycznie sześć online, bilet Martyny w kasie w dniu wizyty. Na 14. piętrze bądźcie około 17:00. Wyjątek dla 12-letnich uczniów dotyczy zarówno Marcela, jak i Tomasza; ich taryfę potwierdźcie przed zakupem. Według obecnej zasady sprzedaż od 0:00 JST dwa tygodnie przed wejściem. Sloty są 20-minutowe; celem jest {{sky.slot}} (zachód słońca {{sky.zachod}}). Taryfa dorosła obowiązuje od 12 lat (obecnie 3 400 JPY po 15:00), ale zanim kupicie Marcelowi bilet dorosły, sprawdźcie wyjątek dla 12-letnich uczniów szkoły podstawowej: 4.05 ma jeszcze 12 lat. Nie wiemy, czy operator uzna polską szkołę; w razie wątpliwości zapytajcie albo kupcie bilet dorosły. Bilet dla dziecka poniżej 12 lat (1 200 JPY) jest według strony Shibuya Sky sprzedawany tylko w kasie na 14. piętrze w dniu wizyty. Przy biletach kupionych z zagranicy miejcie przy wejściu paszporty. Potwierdźcie te zasady w kwietniu 2027."
   },
   {
-    "id": "cafe-v6",
+    "id": "cafe-v7",
     "from": "2027-03-01",
     "due": "2027-04-05",
     "when": "Od 1.03.2027 sprawdzaj NEWS",
-    "what": "Sprawdzić otwarcie rezerwacji Pokémon Café dla 7 osób",
-    "note": "Oficjalne FAQ wymaga dla siedmiu osób dwóch rezerwacji i dwóch adresów e-mail: planujemy 4+3 na ten sam slot i typ miejsc. Prośbę o sąsiedztwo zgłoście wcześniej, zgodnie z zasadami operatora; nie jest gwarantowane. https://www.pokemon-cafe.jp/en/cafe/faq/. Na dzień audytu 12.11.2026 termin sprzedaży na maj 2027 nie jest potwierdzony. W 2026 operator ogłaszał w NEWS okna sprzedaży całych miesięcy. Dawna reguła 31 dni o 18:00 nie jest pewnym terminem dla maja 2027. Od wyniku zależą dwa dni. Ze stolikiem: 5.05 Nihombashi, Pokémon Center TOKYO DX i Café. Bez stolika: Pokémon Center Shibuya 4.05, a 5.05 atrakcja wybrana przez Marcela (na przykład teamLab Planets; bilety z wyprzedzeniem)."
+    "what": "Pokémon Café • jeden stolik dla czterech chłopaków",
+    "note": "Urban, Marcin, Marcel i Tomasz. Cel na 5 maja to 12:30 w Nihombashi. Śledźcie komunikaty na https://www.pokemon-cafe.jp/ja/cafe/news/ i wybierzcie stolik pozwalający wyjść do 14:00. Bez stolika jemy inny lunch. Wspólne wejście do teamLab Borderless zostaje."
   },
   {
     "id": "internet",

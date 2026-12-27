@@ -82,15 +82,15 @@ export const MISSING_BOOKINGS = [
   },
   {
     "id": "birthday-backup",
-    "taskId": "birthday-backup-v1",
+    "taskId": "birthday-borderless-v2",
     "taskIds": [
-      "birthday-backup-v1"
+      "birthday-borderless-v2"
     ],
     "date": "2027-04-05",
-    "label": "Kontrola 5.04, wcześniej po wyniku Café",
-    "title": "Urodziny: Pokémon Café albo teamLab",
-    "text": "Sprawdzić wynik rezerwacji Café na 5.05. Dla siedmiu osób plan 4+3. Termin sprzedaży maja nie jest jeszcze ogłoszony; śledzić NEWS od 1.03. Po niepowodzeniu od razu wybrać i kupić wariant zastępczy, np. teamLab. 5.04 jest punktem kontroli, nie datą otwarcia sprzedaży Café.",
-    "href": "rezerwacje.html",
+    "label": "Od marca, kontrola 5.04",
+    "title": "teamLab Borderless dla 7 osób • 5 maja",
+    "text": "Sprawdzać sprzedaż na https://www.teamlab.art/e/tokyo/ i kupić siedem biletów do Azabudai Hills na 15:30. Zakup niezależny od stolika w Pokémon Café dla czterech osób. 5 kwietnia to termin kontroli.",
+    "href": "atrakcje.html#borderless",
     "alarms": [
       "-P1D",
       "-PT1H"
