@@ -4,21 +4,21 @@
 // slot: opcje z tym samym slotem wykluczają się czasowo. book: teraz | zapytanie | okno.
 export const OPCJE_STAN = '8.12.2026';
 export const OPCJE_DNI = [
-  {day:'30.04',title:'Kioto: popołudnie od Kiyomizu do Gion',note:'Po sjeście zostaje około trzech godzin przed kolacją o 18:30. Kimono albo zwykły spacer; ubieranie siedmiu osób zajmuje 1-1,5 godziny i skraca odpoczynek.'},
-  {day:'1.05',title:'Kioto: wolne popołudnie i wieczór po Narze',note:'Z Nary wracamy około 15:30. To jedyne popołudnie w Kioto bez programu; zmieści się jedna rzecz, jeśli nikt nie jest zmęczony.'},
+  {day:'30.04',title:'Kioto • rano Kiyomizu, po południu kimona w Gion',note:'Po odpoczynku o 14:15 jedziemy do Okamoto Yasaka Jinja. Zwrot w tym samym salonie o 17:15.'},
+  {day:'1.05',title:'Kioto • wolny wieczór po Narze',note:'Powrót do hotelu około 16:35. Warsztaty po Narze pozostają poza agendą.'},
   {day:'2.05',title:'Kioto • Złoty Pawilon, KOTO i ikebana',note:'Po lunchu Asia, Marcin i Martyna jadą na ikebanę. Pozostałe cztery osoby mają wolne do kolacji.'},
-  {day:'3.05',title:'Tokio: przyjazd, Asakusa i wieczór',note:'W Asakusie jesteśmy dopiero około 17:00. Przed pokazem sumo zmieści się najwyżej jedna krótka rzecz, i to kosztem odpoczynku po meldunku.'},
-  {day:'4.05',title:'Tokio: Harajuku i Shibuya',note:'Dzień jest już pełny: sklepy, lunch, odpoczynek i taras o zachodzie. Każdy dodatek zastępuje sklepy albo Meiji.'},
+  {day:'3.05',title:'Tokio • Sensō-ji i sumo',note:'Wyjazd o 14:30, główny pawilon o 16:00. Nie dokładamy warsztatów przed sumo.'},
+  {day:'4.05',title:'Tokio • Harajuku i Shibuya',note:'KINTAN wyłącznie bez kolizji. Priorytety to Nintendo TOKYO, Hachikō, skrzyżowanie i wejście na Shibuya Sky.'},
   {day:'5.05',title:'Tokio • urodziny Marcela',note:'Pokémon Café dla chłopaków, osobny lunch dla Sylwii, Asi i Martyny. O 15:00 wszyscy spotykamy się przy wejściu do teamLab Borderless.'},
   {day:'6.05',title:'Hakone: ryokan nad jeziorem',note:'Po przyjeździe około 15:30 zostaje czas na kąpiel przed kolacją.'},
 ];
 export const OPCJE = [
   {id:'kimono-okamoto',oc:[4,3,3,4],day:'30.04',kind:'ceremonia',slot:'3004-pm',def:'tak',book:'zapytanie',cost:19700,tag:'postanowione',
-   name:'Kimono na spacer Kiyomizu-Gion',where:'Okamoto, sklep przy Kiyomizu-dera',time:'ubieranie 1-1,5 h, zwrot do 17:50',
-   desc:'Wypożyczenie kimona na popołudniowy spacer uliczkami Sannenzaka i Ninenzaka. Okamoto jako jedyna duża wypożyczalnia leży na naszej trasie i ma sklep przy chramie Yasaka, gdzie można oddać strój tuż przed kolacją.',
+   name:'Kimona w Gion',where:'Okamoto Yasaka Jinja',time:'15:00–17:15',
+   desc:'Wybieramy kimona, idziemy na spacer i zdjęcia przy Yasace. Wracamy do tego samego salonu.',
    price:'kobieta i mężczyzna po 3 980 JPY, dziecko 4 980 JPY (ceny netto, +10% podatku); fryzura 500-1 500 JPY; zwrot w innym sklepie 1 000 JPY od osoby',
    when:'Zapytać mailem teraz: grupa 7 osób, rozmiary dla dzieci, ostatnia godzina ubierania, dopłaty w Golden Week',
-   impact:'Wyjście z hotelu około 14:00, czyli sjesta krótsza o godzinę. Męskie kimona są od 155 cm wzrostu; rozmiar dla chłopców trzeba potwierdzić. Po kamiennych schodach idzie się w zori wolniej.',
+   impact:'Wyjeżdżamy o 14:15. Trzeba ustalić rozmiary dla dzieci, godzinę zwrotu i cenę.',
    link:'https://www.okamoto-kimono-en.com/'},
   {id:'maikoya-kimono-tea',oc:[3,3,2,2],day:'30.04',kind:'ceremonia',slot:'3004-pm',def:'nie',book:'teraz',cost:30800,
    name:'Herbata w kimonie w jednym pakiecie',where:'Maikoya, Gion / Kiyomizu',time:'90 min',
@@ -33,7 +33,7 @@ export const OPCJE = [
    desc:'Doroczny spektakl tańca gejsz i maiko z Gion, grany tylko w kwietniu. 30 kwietnia to ostatni dzień sezonu 2027 i jedyna okazja, żeby zobaczyć prawdziwy występ, a nie pokaz dla turystów.',
    price:'miejsca 5 000 i 7 000 JPY, z herbatą przed spektaklem 8 000 JPY; bilet uczniowski 3 000 JPY (zasady do potwierdzenia)',
    when:'Sprzedaż rusza 6.01.2027 o 10:00 czasu japońskiego (2:00 w Polsce)',
-   impact:'Zastępuje Kiyomizu i kimono: z hotelu prosto do Gion na 16:30, potem kolacja o 18:30 tuż obok. Godzina siedzenia w ciszy; dla dzieci może być długa.',
+   impact:'Zastępuje kimono: z hotelu prosto do Gion na 16:30, potem kolacja o 18:30 tuż obok. Godzina siedzenia w ciszy; dla dzieci może być długa.',
    link:'https://miyako-odori.jp/english/'},
 
   {id:'wagashi',oc:[4,4,5,4],day:'1.05',kind:'warsztat',slot:'0105-pm',def:'moze',book:'teraz',cost:13200,
@@ -62,7 +62,7 @@ export const OPCJE = [
    desc:'Parzenie matchy pod okiem mistrzyni szkoły Urasenke, po angielsku, w małej herbaciarni z polecenia przewodnika.',
    price:'dorosły 3 300 JPY, dziecko 6-12 lat 2 500 JPY. Kimono na czas ceremonii: dopłata 3 000 JPY od osoby. Sesja prywatna w stylu samurajskim: 7 700 i 4 500 JPY.',
    when:'Rezerwować teraz: KOTO odpowiedziało 26.11 i przysłało link do rezerwacji. Bezpłatne anulowanie do 2 dni przed sesją wspólną i do 3 dni przed prywatną',
-   impact:'Punkt planu podstawowego. Do rozstrzygnięcia: sesja wspólna (około 13 miejsc) czy plan dla grup w tej samej cenie, zamknięty dla naszej siódemki (trzeba zapytać, czy 4 dorosłych i 3 dzieci się kwalifikuje), oraz czy dopłacamy za kimono.',
+   impact:'Cel to sesja prywatna NO4 dla całej siódemki. W rezerwie sesja wspólna o tej samej godzinie.',
    link:'https://teaceremony-kyoto.com/plan-price'},
   {id:'ikebana',oc:[5,4,4,3],day:'2.05',kind:'warsztat',slot:'0205-pm',def:'tak',book:'zapytanie',cost:'',tag:'w planie',
    name:'Ikebana • Asia, Marcin i Martyna',where:'Kioto, proponowany Kinse Ryokan',time:'15:00–17:00 do potwierdzenia',

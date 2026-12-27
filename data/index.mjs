@@ -1,3 +1,4 @@
+import {programRodzinny} from './program-rodzinny.mjs';
 import {applyTimingCorrections} from './korekty-czasow.mjs';
 import {ODCINKI as RAW_ROUTES} from './odcinki.mjs';
 import {POKEMON} from './warianty.mjs';
@@ -14,11 +15,11 @@ export const fill = s => s.replace(/\{\{([a-z0-9.]+)(\|h)?\}\}/g, (m,k,h) => {
 const deep = v => typeof v==='string' ? fill(v) : Array.isArray(v) ? v.map(deep)
   : (v && typeof v==='object') ? Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x)])) : v;
 applyTimingCorrections(dni.DAYS, dni.STEPX, RAW_ROUTES);
+programRodzinny(dni, RAW_ROUTES);
 // Mapa podstawowego dnia nie prowadzi do muzeum usuniętego z agendy.
 dni.GEO['2027-04-28'].splice(1,1);
 for(const r of Object.values(RAW_ROUTES['2027-04-28']))r[4]=r[4].map(i=>i>1?i-1:i);
 export const DAYS = deep(dni.DAYS).map(d=>['2027-05-04','2027-05-05'].includes(d.date)?{...d,brief:{...d.brief,check:POKEMON.note+' '+d.brief.check}}:d);
-dni.DAYCROWD['2027-05-04']='Dzień Zieleni. Tylko dwa wybrane sklepy i bez kolejki dłuższej niż 15 minut. Chronimy 75 minut na lunch oraz godzinę odpoczynku. Pokémon Center tylko w wariancie bez Café; brak dogodnego wejścia nie oznacza rezygnacji z przerwy.';
 export const GEO = deep(dni.GEO), DAYRAIN = deep(dni.DAYRAIN), DAYCROWD = deep(dni.DAYCROWD);
 GEO['2027-05-05'] = POKEMON.maps.find(v=>v.id===POKEMON.state).points;
 export const STEPX = Object.fromEntries(Object.entries(dni.STEPX).map(([d,o])=>[d,Object.fromEntries(Object.entries(o).map(([k,v])=>[fill(k),v]))]));

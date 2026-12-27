@@ -141,9 +141,9 @@ SEQUENCE:5
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Japonia 2027: Kolacje: wybrać lokale dla 7 osób
-DESCRIPTION:Gion 30.04 o 18:30 oraz urodziny Marcela 5.05 o 18:30. Zarezerw
- ować po otwarciu kalendarza restauracji\; kontrola 31.03. Dopuszczamy sto
- liki 4+3. (Wybrać do 28.02\; rezerwować po otwarciu)
+DESCRIPTION:Gion 30.04 o 18:30 oraz urodziny Marcela w ESSE DUE Akasaka 5.0
+ 5 o 18:30. Zarezerwować po otwarciu kalendarza restauracji\; kontrola 31.
+ 03. Dopuszczamy stoliki 4+3. (Wybrać do 28.02\; rezerwować po otwarciu)
 URL:https://japonia-2027.vercel.app/rezerwacje.html
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -173,6 +173,24 @@ URL:https://japonia-2027.vercel.app/decyzje.html#do-zalatwienia
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Pokémon Café: zacząć śledzić komunikaty o sprzedaży
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aoniyoshi-check@japonia-2027
+DTSTAMP:20261203T150000Z
+LAST-MODIFIED:20261203T150000Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Japonia 2027: Aoniyoshi do Nary • sprawdzić sprzedaż
+DESCRIPTION:Potwierdzić rozkład na 1 maja i zasady zakupu dla siedmiu os
+ ób. Planowany wyjazd o 10:55. Data przypomnienia nie oznacza startu sprze
+ daży. (Termin kontrolny)
+URL:https://japonia-2027.vercel.app/days/2027-05-01.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Aoniyoshi do Nary • sprawdzić sprzedaż
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

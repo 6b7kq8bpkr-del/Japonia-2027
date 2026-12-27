@@ -73,7 +73,7 @@ export const MISSING_BOOKINGS = [
     "date": "2027-02-28",
     "label": "Wybrać do 28.02; rezerwować po otwarciu",
     "title": "Kolacje: wybrać lokale dla 7 osób",
-    "text": "Gion 30.04 o 18:30 oraz urodziny Marcela 5.05 o 18:30. Zarezerwować po otwarciu kalendarza restauracji; kontrola 31.03. Dopuszczamy stoliki 4+3.",
+    "text": "Gion 30.04 o 18:30 oraz urodziny Marcela w ESSE DUE Akasaka 5.05 o 18:30. Zarezerwować po otwarciu kalendarza restauracji; kontrola 31.03. Dopuszczamy stoliki 4+3.",
     "href": "rezerwacje.html",
     "alarms": [
       "-P1D",

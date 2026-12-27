@@ -1,6 +1,9 @@
 // Zadania i zdarzenia. ID checklist zmieniamy przy zmianie znaczenia; ID kalendarza pozostają stałe.
 import {TRIP} from './statusy.mjs';
 export const BOOKINGS = [
+  {id:'aoniyoshi-nara-v1',when:'Kontrola w marcu',due:'2027-03-25',what:'Aoniyoshi dla siedmiu osób • 1 maja',note:'Sprawdzić kurs 10:55 z Kioto i otwarcie sprzedaży. Kupić miejsca dla siedmiu pasażerów. Przy braku dostępności jedziemy zwykłym ekspresem. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
+  {id:'kimono-yasaka-v1',when:'Przed wyjazdem',what:'Okamoto Yasaka Jinja na 30 kwietnia',note:'Ustalić stroje dla całej grupy, godzinę 15:00 i zwrot w tym samym salonie o 17:15.'},
+  {id:'nintendo-4may-v1',when:'Rano 4 maja',due:'2027-05-04',what:'Sprawdzić wejście do Nintendo TOKYO',note:'Zweryfikować numerki na 6. piętro PARCO. KINTAN pomijamy przy kolizji z wejściem lub przejściem do Shibuya Sky.'},
   {
     "id": "koto-mail-v1",
     "done": true,
@@ -189,6 +192,7 @@ export const BOOKINGS = [
   }
 ];
 export const DEADLINES = [
+  {id:'aoniyoshi-check',date:'2027-03-25',label:'Termin kontrolny',title:'Aoniyoshi do Nary • sprawdzić sprzedaż',text:'Potwierdzić rozkład na 1 maja i zasady zakupu dla siedmiu osób. Planowany wyjazd o 10:55. Data przypomnienia nie oznacza startu sprzedaży.',href:'days/2027-05-01.html',taskIds:['aoniyoshi-nara-v1'],alarms:['-P1D']},
 {
   "date": "2027-03-29",
   "label": "29 marca, 03:00 PL / 10:00 JST",

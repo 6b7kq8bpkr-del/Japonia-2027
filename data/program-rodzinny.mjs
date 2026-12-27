@@ -1,0 +1,108 @@
+// Po korektach czasu podróży ujednolicamy program, mapy, wydruki i prezentację.
+export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
+ const day=date=>DAYS.find(d=>d.date===date);
+ const pins=(d,items)=>{for(const [time,map] of Object.entries(items))STEPX[d.date][time]={map}};
+ const ky=day('2027-04-30'),n=day('2027-05-01'),k=day('2027-05-02'),a=day('2027-05-03'),s=day('2027-05-04'),b=day('2027-05-05');
+ const at=(d,time)=>d.tl.find(x=>x[0]===time);
+ const swap=(obj,from,to)=>{obj[to]=obj[from];delete obj[from]};
+ const kr=routes[ky.date],kp=STEPX[ky.date];
+ ky.title='Kiyomizu-dera, Fushimi Inari i kimona w Gion';
+ ky.level='r';
+ ky.lead='Rano taras Kiyomizu-dera i czerwone bramy Fushimi Inari. Po ramenie i odpoczynku spacer w kimonach przy Yasace.';
+ ky.chips=['Wyjazd 07:15','Dwie świątynie','Kimona o 15:00'];
+ ky.brief={start:'07:15 z hotelu',end:'około 20:30',focus:'Kiyomizu-dera i Fushimi Inari przed południem.',must:'Taras świątyni, bramy torii, zwrot kimon i kolacja w Gion.',cut:'Dłuższy spacer w górę Fushimi i zakupy.',check:'Potwierdźcie poranne otwarcie Kiyomizu i godzinę zwrotu w Okamoto Yasaka Jinja.'};
+ ky.tl=[
+ ['07:15','Dwie taksówki pod Kiyomizu-dera','Po śniadaniu jedziemy do Gojōzaka. Ostatni odcinek prowadzi pieszo pod górę.'],
+ ['08:00','Kiyomizu-dera','Wejście do głównego pawilonu, drewniany taras i widok od strony Okuno-in. O 08:45 ruszamy w dół do taksówek.'],
+ ['09:00','Powrót na Kyoto Station','Jedziemy po karty IC i na pociąg JR. Przy kolejce do kasy kupujemy bilety jednorazowe.'],
+ ...ky.tl.slice(0,5),
+ ['13:15','Odpoczynek w hotelu','Godzina na odpoczynek przed wyjściem do Gion.','bufor'],
+ ['14:15','Dwie taksówki do Gion','Spotykamy się przed salonem Okamoto Yasaka Jinja.'],
+ ['15:00','Okamoto Yasaka Jinja • kimona','Do 90 minut na wybór strojów i ubieranie całej grupy. Bez dostępnej sesji spacerujemy we własnych ubraniach.','rezerwacja'],
+ ['16:30','Spacer w kimonach przy Yasace','Zdjęcia i spokojna pętla w pobliżu salonu. Wracamy tam na 17:15.'],
+ ['17:15','Zwrot kimon','Zostawiamy czas na przebranie i zwrot wszystkich dodatków.'],
+ ...ky.tl.slice(-3)];
+ at(ky,'09:30')[1]='Zakup kart IC na Kyoto Station';
+ at(ky,'10:20')[2]=at(ky,'10:20')[2].replace(' bez pobudki o świcie','');
+ ky.facts[0][0]='Dużo chodzenia i podejście do świątyni';
+ DAYCROWD[ky.date]='Pierwszy poranek po locie. Przy opóźnieniu skróćcie pętlę pod bramami Fushimi Inari, żeby zachować odpoczynek przed kimonami.';
+ ky.tips=ky.tips.filter((_,i)=>[0,4,5].includes(i));
+ DAYRAIN[ky.date]='Przy lekkim deszczu skracamy spacer i omijamy śliskie schody. Przy ulewie zamiast spaceru w kimonach wybieramy kryte pasaże.';
+ swap(kp,'15:30','07:15');swap(kp,'16:30','08:00');delete kp['17:15'];
+ pins(ky,{'09:00':'Kyoto Station','14:15':'Rental Kimono Okamoto Yasaka Shrine','16:30':'Yasaka Shrine Kyoto'});
+ delete kr['15:30'];delete kr['17:15'];
+ const kg=GEO[ky.date];GEO[ky.date]=[[...kg[2].slice(0,2),'Kiyomizu-dera • poranny taras'],kg[1],kg[0],kg[4]];
+ kr['09:50'][4]=[1,2];kr['11:35'][4]=[2,1];kr['20:00'][4]=[3,1];
+ n.title='Aoniyoshi do Nary, jelenie i Wielki Budda';
+ n.lead='Do Nary jedziemy pociągiem turystycznym. Po spacerze wśród jeleni wchodzimy do pawilonu Wielkiego Buddy. Wracamy zwykłym ekspresem Kintetsu.';
+ n.chips=['10:15 z hotelu','Aoniyoshi • cel 10:55','Tōdai-ji'];
+ n.brief={start:'10:15 z hotelu',end:'około 16:35',focus:'Aoniyoshi i Wielki Budda w Tōdai-ji.',must:'Bilety na przejazd, spacer przez park i wejście do pawilonu.',cut:'Mochi i dodatkowe postoje przy jeleniach.',check:'10:55–11:31 według obecnego rozkładu sobotniego. Na 1 maja 2027 potwierdźcie kurs i siedem miejsc. W razie braku biletów zwykły ekspres około 10:30.'};
+ n.tl=[['10:15','Na perony Kintetsu w Kioto','Wychodzimy z MIMARU. Przy bramkach sprawdzamy bilety obu rodzin.'],
+ ['10:55','Aoniyoshi • Kioto → Kintetsu-Nara','Planowany przyjazd o 11:31. Do przejazdu potrzebne są opłata podstawowa i miejscówki z dopłatą.','rezerwacja','<a href="https://www.kintetsu.co.jp/foreign/english/aoniyoshi/">Rozkład i rezerwacje Kintetsu</a>. Dla siedmiu osób potwierdźcie układ miejsc i opłatę za ewentualne wolne miejsce w parze.'],
+ ['11:45','Park Nara i jelenie','Idziemy przez park do bramy Nandaimon. Na zdjęcia zatrzymujemy się po drodze.'],
+ ['12:30','Tōdai-ji i Wielki Budda','Wchodzimy do Daibutsuden. Na zwiedzanie przeznaczamy 50 minut. O 13:20 ruszamy w stronę Higashimuki.'],
+ ['13:50','Lunch przy pasażu Higashimuki','Wybieramy lokal bez kolejki blisko stacji. W razie potrzeby zajmujemy dwa stoliki.'],
+ ['14:50','Mochi w Nakatanidō','Tylko bez kolejki. O 15:05 idziemy na pociąg.','opcja'],...n.tl.slice(-2)];
+ n.tips=n.tips.slice(1);n.more=[];DAYCROWD[n.date]='Golden Week. Idziemy prosto do Tōdai-ji, jeśli park jest zatłoczony.';
+ DAYRAIN[n.date]='W deszczu skracamy pobyt w parku i kierujemy się do krytego pawilonu Wielkiego Buddy.';
+ const nr=routes[n.date];swap(nr,'09:15','10:15');delete nr['09:35'];
+ nr['10:55']=['Kintetsu Kyoto Station','Kintetsu-Nara Station','Aoniyoshi','Przejazd z rezerwacją',[0,1],[[36,36],[0,0],[0,0],'Czas od odjazdu do przyjazdu według obecnego rozkładu sobotniego.']];
+ STEPX[n.date]={};pins(n,{'10:15':'Kintetsu Kyoto Station','11:45':'Nara Park','12:30':'Todai-ji Daibutsuden','13:50':'Higashimuki Nara','14:50':'Nakatanidou','15:30':'Kintetsu-Nara Station'});
+ at(k,'{{koto.start}}')[1]='KOTO • prywatna ceremonia NO4 dla siedmiu osób';
+ at(k,'{{koto.start}}')[2]='Cel to wspólna prywatna ceremonia o 11:45, po angielsku. Jeśli wariant NO4 nie będzie dostępny, szukamy siedmiu miejsc na jednej sesji wspólnej.';
+ at(k,'{{koto.start}}')[4]='KOTO przesłało odpowiedź i link do rezerwacji. Potwierdźcie wariant, godzinę i cenę przed zakupem.';
+ at(k,'14:00')[2]='Asia, Marcin i Martyna jadą taksówką na ikebanę. Pozostała czwórka może przejść do Kinugasy i obejrzeć ogród skalny Ryōan-ji około 15:00. Powrót taksówką około 16:00.';
+ k.tips.push('Czwórka bez warsztatów może też wrócić prosto do hotelu. Spotkanie wszystkich przed kolacją.');
+ a.title='Do Tokio, Sensō-ji i pokaz sumo';
+ a.lead='Po przyjeździe zostawiamy bagaże w Akasace. Po lunchu ruszamy do Asakusy, żeby zdążyć do głównego pawilonu przed zamknięciem.';
+ a.chips=['Nozomi {{n6.odj}}','Sensō-ji o 16:00','Sumo o {{sumo.start}}'];
+ Object.assign(a.brief,{focus:'Sensō-ji z wejściem do głównego pawilonu i wieczór sumo.',must:'O 14:30 wyjście z hotelu. Wejście do świątyni przed 17:00. W klubie o 17:40.',cut:'Zakupy na Nakamise. Przy opóźnieniu najpierw pawilon.',check:'Potwierdźcie z MIMARU możliwość przechowania walizek i późniejszego meldunku. Sprawdźcie godzinę zamknięcia głównego pawilonu.'});
+ a.tl=[...a.tl.slice(0,5),['14:30','Metro do Asakusy','Meldunek po powrocie z sumo. Zostawiamy do 70 minut na dojazd.'],
+ ['15:40','Kaminarimon i Nakamise','Przechodzimy pod czerwonym lampionem i idziemy aleją do bramy Hōzōmon. Zakupy dopiero po świątyni.'],
+ ['16:00','Sensō-ji • główny pawilon i dziedziniec','Najpierw główny pawilon, potem kadzielnica i widok na pagodę. Pawilon obecnie zamyka się o 17:00.'],
+ ['16:55','Nakamise i dojście do klubu sumo','Krótka przerwa na przekąski, jeśli czas pozwoli. W klubie spotykamy się najpóźniej o 17:40.'],...a.tl.slice(-2)];
+ at(a,'20:15')[2]='Powrót do MIMARU Tokyo Akasaka, odbiór bagaży i meldunek.';
+ a.tips=a.tips.filter(t=>!t.includes('zamkniętego wnętrza'));
+ DAYRAIN[a.date]='Najpierw główny pawilon, później krótki spacer pod zadaszeniami i dojście do klubu sumo.';
+ DAYCROWD[a.date]='W świątecznym tłumie trzymamy się razem. Przy opóźnieniu omijamy stragany na Nakamise.';
+ swap(routes[a.date],'16:00','14:30');swap(STEPX[a.date],'17:10','15:40');pins(a,{'16:00':'Senso-ji Main Hall','16:55':'Asakusa Sumo Club'});
+ s.title='Harajuku, Nintendo TOKYO i Shibuya Sky dla wszystkich';
+ s.lead='Marcel z dorosłym na zakupach, pozostała piątka w Meiji Jingū. Po lunchu spotykamy się w Shibui. KINTAN tylko jeśli pasuje do trasy i godziny wejścia do Nintendo.';
+ s.chips=['Dwie trasy rano','Nintendo TOKYO • PARCO 6F','Shibuya Sky × 7'];
+ s.brief={start:'09:50 Marcel z dorosłym, 10:15 pozostali',end:'około 20:30',focus:'Nintendo TOKYO, Shibuya Crossing, Hachikō i panorama dla wszystkich.',must:'Lunch obowiązkowy, restauracja dowolna. Wyjście do 14:30. Przy kasie Shibuya Sky o 17:00.',cut:'Najpierw KINTAN i dodatkowe sklepy. Lunch zostaje.',check:'Sprawdźcie zasady wejścia do Nintendo TOKYO. W święta sklep może wymagać numerków. Godzina tarasu według kupionych biletów.'};
+ s.tl=[
+ ['09:50','Marcel z dorosłym • metro do Harajuku','Najpierw sprawdźcie komunikat <a href="https://www.nintendo.com/jp/officialstore/index.html">Nintendo TOKYO</a>. Jeśli trzeba odebrać numerki rano, zacznijcie od PARCO zgodnie z zasadami sklepu i skróćcie zakupy.'],
+ ['10:15','Pozostała piątka • Meiji Jingū','Metro do Harajuku, spacer pod torii i dziedziniec. W drodze na spotkanie odpoczynek przy Mori no Terrace.'],
+ ['10:30','WEGO, Supreme, Stüssy i BAPE','Marcel wybiera dwa priorytety. WEGO o 10:30, Supreme od 11:00, potem Stüssy i BAPE, jeśli czas pozwoli. Maksymalnie 15 minut w kolejce.'],
+ ['12:45','Spotkanie przy stacji Omotesandō','Uzgadniamy wspólne wyjście ze stacji. Jeśli któraś grupa jest opóźniona, od razu idziemy na prosty lunch w kierunku Shibuyi.'],
+ ['13:00','Lunch • KINTAN tylko bez kolizji','Omotesando Yakiniku KINTAN wyłącznie przy dostępnym stoliku dla siedmiu, bez czekania i z wyjściem do 14:30. Jeśli Nintendo przydzieli wcześniejsze wejście, pomijamy grill i jemy w pobliżu PARCO.','opcja'],
+ ['14:30','Przejście do Shibuya PARCO','Do 30 minut marszu. Przy wcześniejszym wejściu do Nintendo przesuńcie spacer przed lunch.'],
+ ['15:00','Nintendo TOKYO • Shibuya PARCO, 6. piętro','Około 40 minut. Pierwszeństwo ma godzina na numerku. Jeśli wejście do sklepu jest niemożliwe, sprawdzamy ponownie po tarasie bez przesuwania biletów na Shibuya Sky.'],
+ ['15:40','Odpoczynek przy PARCO','Napoje, toaleta i chwila na siedząco.','bufor'],
+ ['16:15','Spacer w stronę stacji Shibuya','Do skrzyżowania kierujemy się od strony Center Gai.'],
+ ['16:30','Shibuya Crossing i pomnik Hachikō','Przechodzimy przez słynne skrzyżowanie w kierunku stacji. Zdjęcie przy Hachikō, potem przejście do Shibuya Scramble Square.'],
+ ['17:00','Zbiórka na 14. piętrze Shibuya Scramble Square','Wszyscy razem. Sprawdźcie bilet dziecięcy, dostęp do dachu i przygotujcie się do wejścia.'],
+ ...s.tl.slice(-2)];
+ s.tips=s.tips.filter(t=>!t.startsWith('Zostajemy przy dwóch'));
+ s.links=s.links.filter(l=>l.id!=='pokemon-shibuya');
+ s.links.push({id:'nintendo-tokyo',label:'Nintendo TOKYO'});
+ DAYCROWD[s.date]='Dzień Zieleni. Przed zakupami sprawdzamy zasady wejścia do Nintendo. Rezygnujemy z KINTAN, jeśli zabiera czas potrzebny na Shibuyę.';
+ const sg=GEO[s.date];GEO[s.date]=[sg[0],sg[1],sg[2],[35.6620,139.6987,'Nintendo TOKYO • Shibuya PARCO 6F'],[35.6595,139.7005,'Shibuya Crossing'],[35.6591,139.7006,'Hachikō'],[35.6585,139.7022,'Shibuya Sky']];
+ STEPX[s.date]={};pins(s,{'09:50':'Harajuku Station','10:15':'Meiji Jingu','12:45':'Omotesando Station','13:00':'Omotesando Yakiniku KINTAN','15:00':'Nintendo TOKYO Shibuya PARCO','16:15':'Shibuya Scramble Crossing','16:30':'Hachiko Statue Shibuya','17:00':'Shibuya Sky'});
+ routes[s.date]={'14:30':['Omotesando Station Tokyo','Shibuya PARCO','Pieszo','Nintendo TOKYO',[],[[0,0],[20,30],[0,0],'W razie wcześniejszej wejściówki przejdźcie do Shibuyi przed lunchem.']]};
+ b.title='Urodziny Marcela • Pokémon Café, teamLab Borderless i Shinjuku';
+ b.lead+=' Wieczorem krótki spacer pod neonami Shinjuku.';
+ b.brief.end='około 22:00';b.brief.focus+=' Po kolacji Shinjuku.';
+ at(b,'18:30')[1]='Kolacja urodzinowa Marcela • ESSE DUE Akasaka';
+ at(b,'18:30')[2]='Stolik dla siedmiu do potwierdzenia. Planujemy około 90 minut, do 20:00.';
+ b.tl.push(['20:00','Metro z Akasaki do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
+ ['20:40','Shinjuku nocą • kot 3D, neony i Godzilla','Zaczynamy od ekranu Cross Shinjuku Vision. Następnie spacer do Godzilla Road i zdjęcie głowy Godzilli z ulicy. Zostajemy razem na głównych ulicach.'],
+ ['21:20','Powrót do Akasaki','Powrót metrem do hotelu około 22:00. Bagaże na jutro przygotowaliśmy rano.']);
+ pins(b,{'18:30':'ESSE DUE Akasaka','20:00':'Shinjuku Station East Exit','20:40':'Cross Shinjuku Vision','21:20':'Shinjuku Station'});
+ b.facts[0][0]='Muzeum i wieczorny spacer';
+ b.tips.push('<a href="https://www.google.com/maps/dir/?api=1&origin=Cross+Shinjuku+Vision&destination=Godzilla+Head+Shinjuku&travelmode=walking">Trasa piesza od ekranu z kotem do Godzilli</a>. Jeśli kolacja się przedłuży, skróćcie spacer.');
+ const h=day('2027-05-06');
+ h.tl.splice(1,0,['09:00','Bento i przekąski na drogę','Kupujemy lunch przed wyjściem na stację.']);
+ at(h,'13:45')[1]='Ōwakudani • widoki i czarne jajka';
+ at(h,'13:45')[2]+=' Czarne jajka tylko przy kolejce do 10 minut.';
+}
