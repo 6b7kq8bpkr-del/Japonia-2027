@@ -727,23 +727,24 @@ BEGIN:VEVENT
 UID:hakone-pass-ready@japonia-2027
 DTSTAMP:20261203T150000Z
 LAST-MODIFIED:20261203T150000Z
-SEQUENCE:5
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
-SUMMARY:Japonia 2027: Hakone Free Pass: przygotować bilety dla 7 osób
-DESCRIPTION:Dobrać wersję do dojazdu z Omotesandō i powrotu przez Odawar
- ę. Romancecar wymaga osobnego miejsca/dopłaty. Bilety przygotować przed
-  6.05\, żeby nie kupować ich w czasie 17-minutowej przesiadki w Hakone-Y
- umoto. (Przygotować do 5.05 przed kolacją)
+SUMMARY:Japonia 2027: Hakone • przygotować bilety odcinkowe dla 7 osób
+DESCRIPTION:Sprawdźcie zakres biletu z Tokio oraz dopłatę Romancecar. Pr
+ zygotujcie przejazd przez Gōrę do Sōunzan. Na gondolę kupcie jeden bil
+ et do Tōgendai z postojem w Ōwakudani. Bez rejsu\, powrót autem 7 maja.
+  Jeśli zmieni się powrót\, porównajcie taryfy ponownie. (Przygotować
+  do 5.05 przed kolacją)
 URL:https://japonia-2027.vercel.app/rezerwacje.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hakone Free Pass: przygotować bilety dla 7 osób
+DESCRIPTION:Hakone • przygotować bilety odcinkowe dla 7 osób
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hakone Free Pass: przygotować bilety dla 7 osób
+DESCRIPTION:Hakone • przygotować bilety odcinkowe dla 7 osób
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

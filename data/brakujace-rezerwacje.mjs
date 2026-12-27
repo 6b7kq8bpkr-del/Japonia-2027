@@ -98,14 +98,15 @@ export const MISSING_BOOKINGS = [
   },
   {
     "id": "hakone-pass-ready",
-    "taskId": "hakone-pass-v1",
+    "sequence": 6,
+    "taskId": "hakone-segments-v2",
     "taskIds": [
-      "hakone-pass-v1"
+      "hakone-segments-v2"
     ],
     "date": "2027-05-05",
     "label": "Przygotować do 5.05 przed kolacją",
-    "title": "Hakone Free Pass: przygotować bilety dla 7 osób",
-    "text": "Dobrać wersję do dojazdu z Omotesandō i powrotu przez Odawarę. Romancecar wymaga osobnego miejsca/dopłaty. Bilety przygotować przed 6.05, żeby nie kupować ich w czasie 17-minutowej przesiadki w Hakone-Yumoto.",
+    "title": "Hakone • przygotować bilety odcinkowe dla 7 osób",
+    "text": "Sprawdźcie zakres biletu z Tokio oraz dopłatę Romancecar. Przygotujcie przejazd przez Gōrę do Sōunzan. Na gondolę kupcie jeden bilet do Tōgendai z postojem w Ōwakudani. Bez rejsu, powrót autem 7 maja. Jeśli zmieni się powrót, porównajcie taryfy ponownie.",
     "href": "rezerwacje.html",
     "alarms": [
       "-P1D",
