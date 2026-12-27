@@ -34,8 +34,8 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  move('2027-05-01','10:30','10:45');
  text('2027-05-01','10:45','Dotarcie do parku Nara i początek spaceru',null);
  at('2027-05-01','10:45')[2]='Dotarcie około 10:30-10:45; spacer z jeleniami do około 11:10, potem przejście do Tōdai-ji. '+at('2027-05-01','10:45')[2];
- at('2027-05-02','{{kinkakuji.start}}')[2]='Przy wejściu będziemy około 08:50–09:15. Wchodzimy od 09:00 po zakupie biletów. Na ogród mamy 40–45 minut. Pozostały czas do 10:45 zostawiamy na kolejkę, zdjęcia i odpoczynek. '+at('2027-05-02','{{kinkakuji.start}}')[2].replace('Około godziny. ','');
- text('2027-05-02','10:45','Wyjście z Kinkaku-ji i dojście do KOTO',null);
+ at('2027-05-02','{{kinkakuji.start}}')[2]='Przy wejściu będziemy około 08:50–09:15. Wchodzimy od 09:00 po zakupie biletów. Na ogród mamy 40–45 minut. Pozostały czas do 10:15 zostawiamy na kolejkę, zdjęcia i odpoczynek. '+at('2027-05-02','{{kinkakuji.start}}')[2].replace('Około godziny. ','');
+
  // Oddzielamy dotarcie do recepcji od dojazdu z dworca.
  move('2027-05-03','13:15','13:20');
  text('2027-05-03','16:00','Wyjście z hotelu do Asakusy',null);
@@ -88,7 +88,7 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  day('2027-05-01').chips=['Start 09:15','Spokojny park i Wielki Budda','Hotel około 16:35'];
  day('2027-05-01').lead='Wycieczka z Kioto: park z jeleniami, Wielki Budda i spokojny lunch przy pasażu. Wracamy po południu do tego samego hotelu; bez dokładania kolejnych świątyń.';
  day('2027-05-01').more=[['Jeśli chcecie Nigatsu-dō lub Kasuga Taisha','Wybierzcie jedno zamiast części programu albo uzgodnijcie późniejszy powrót. Nie skracamy lunchu ani nie traktujemy dodatkowej świątyni jako obowiązku.']];
- at('2027-05-02','12:45')[2]='Lunch na siedząco około 12:45-14:00, w okolicy KOTO. O 14:00 wyjazd na ikebanę.';
+
  at('2027-05-03','17:10')[2]='Tylko krótki przystanek przy Kaminarimon i dojście na pokaz, u organizatora o 17:40. Nie próbujemy zwiedzić całego Nakamise i dziedzińca w pół godziny. Przy późniejszym dotarciu idźcie prosto do klubu. Wnętrza Sensō-ji są poza tym programem. Sumo z kolacją pozostaje głównym punktem wieczoru.';
  at('2027-05-03','20:15')[2]='Po pokazie wracamy do hotelu, bez dodatkowego spaceru po świątyni. W hotelu około 21:15-21:30.';
  // Shibuya: PARCO po drodze, kasa Sky dopiero przed wejściem, bez powrotów przez dzielnicę.

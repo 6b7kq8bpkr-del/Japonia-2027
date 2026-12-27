@@ -7,33 +7,32 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  const at=(d,time)=>d.tl.find(x=>x[0]===time);
  const swap=(obj,from,to)=>{obj[to]=obj[from];delete obj[from]};
  const kr=routes[ky.date],kp=STEPX[ky.date];
- ky.title='Kiyomizu-dera, Fushimi Inari i kimona w Gion';
+ ky.title='Kiyomizu-dera, Fushimi Inari i spacer do Gion';
  ky.level='r';
- ky.lead='Rano taras Kiyomizu-dera i czerwone bramy Fushimi Inari. Po ramenie i odpoczynku spacer w kimonach przy Yasace.';
- ky.chips=['Wyjazd 07:15','Dwie świątynie','Kimona o 15:00'];
- ky.brief={start:'07:15 z hotelu',end:'około 20:30',focus:'Kiyomizu-dera i Fushimi Inari przed południem.',must:'Taras świątyni, bramy torii, zwrot kimon i kolacja w Gion.',cut:'Dłuższy spacer w górę Fushimi i zakupy.',check:'Potwierdźcie poranne otwarcie Kiyomizu i godzinę zwrotu w Okamoto Yasaka Jinja.'};
+ ky.lead='Rano taras Kiyomizu-dera i czerwone bramy Fushimi Inari. Po ramenie i odpoczynku spacer przez Sannenzakę i Ninenzakę do pagody Yasaka i Gion.';
+ ky.chips=['Wyjazd 07:15','Dwie świątynie','Spacer od 16:00'];
+ ky.brief={start:'07:15 z hotelu',end:'około 20:30',focus:'Kiyomizu-dera i Fushimi Inari przed południem.',must:'Taras świątyni, bramy torii, pagoda Yasaka i kolacja w Gion.',cut:'Dłuższy spacer w górę Fushimi i zakupy.',check:'Okamoto Yasaka Jinja • rezerwacja dla siedmiu osób 30.04 o 15:00 pozostaje aktywna. Dopiero po opłaceniu KOTO anulujcie ją e-mailem i zachowajcie potwierdzenie. Spacer jest planem po anulowaniu.'};
  ky.tl=[
  ['07:15','Dwie taksówki pod Kiyomizu-dera','Po śniadaniu jedziemy do Gojōzaka. Ostatni odcinek prowadzi pieszo pod górę.'],
  ['08:00','Kiyomizu-dera','Wejście do głównego pawilonu, drewniany taras i widok od strony Okuno-in. O 08:45 ruszamy w dół do taksówek.'],
  ['09:00','Powrót na Kyoto Station','Jedziemy po karty IC i na pociąg JR. Przy kolejce do kasy kupujemy bilety jednorazowe.'],
  ...ky.tl.slice(0,5),
- ['13:15','Odpoczynek w hotelu','Godzina na odpoczynek przed wyjściem do Gion.','bufor'],
- ['14:15','Dwie taksówki do Gion','Spotykamy się przed salonem Okamoto Yasaka Jinja.'],
- ['15:00','Okamoto Yasaka Jinja • kimona','Do 90 minut na wybór strojów i ubieranie całej grupy. Bez dostępnej sesji spacerujemy we własnych ubraniach.','rezerwacja'],
- ['16:30','Spacer w kimonach przy Yasace','Zdjęcia i spokojna pętla w pobliżu salonu. Wracamy tam na 17:15.'],
- ['17:15','Zwrot kimon','Zostawiamy czas na przebranie i zwrot wszystkich dodatków.'],
+ ['13:15','Odpoczynek w hotelu','Do 15:30 mamy czas na odpoczynek po porannym zwiedzaniu.','bufor'],
+ ['15:30','Przejazd do Higashiyamy','Dwie taksówki z hotelu w okolice Gojōzaka. Ostatni odcinek przechodzimy pieszo. Przy korkach skracamy zakupy.'],
+ ['16:00','Sannenzaka i Ninenzaka','Schodzimy zabytkowymi uliczkami w stronę pagody. Zatrzymujemy się na zdjęcia i przekąskę. Przy tłoku spotykamy się u dołu schodów.'],
+ ['17:00','Pagoda Yasaka i spacer do Gion','Oglądamy pagodę Hōkan-ji z ulicy, potem idziemy w kierunku Yasaka Jinja.'],
  ...ky.tl.slice(-3)];
  at(ky,'09:30')[1]='Zakup kart IC na Kyoto Station';
  at(ky,'10:20')[2]=at(ky,'10:20')[2].replace(' bez pobudki o świcie','');
  ky.facts[0][0]='Dużo chodzenia i podejście do świątyni';
- DAYCROWD[ky.date]='Pierwszy poranek po locie. Przy opóźnieniu skróćcie pętlę pod bramami Fushimi Inari, żeby zachować odpoczynek przed kimonami.';
+ DAYCROWD[ky.date]='Pierwszy poranek po locie. Przy opóźnieniu skróćcie pętlę pod bramami Fushimi Inari, żeby zachować odpoczynek przed spacerem.';
  ky.tips=ky.tips.filter((_,i)=>[0,4,5].includes(i));
- DAYRAIN[ky.date]='Przy lekkim deszczu skracamy spacer i omijamy śliskie schody. Przy ulewie zamiast spaceru w kimonach wybieramy kryte pasaże.';
+ DAYRAIN[ky.date]='Przy lekkim deszczu skracamy spacer i omijamy śliskie schody. Przy ulewie zamiast spaceru po schodach wybieramy kryte pasaże.';
  swap(kp,'15:30','07:15');swap(kp,'16:30','08:00');delete kp['17:15'];
- pins(ky,{'09:00':'Kyoto Station','14:15':'Rental Kimono Okamoto Yasaka Shrine','16:30':'Yasaka Shrine Kyoto'});
+ pins(ky,{'09:00':'Kyoto Station','15:30':'Gojozaka Kyoto','16:00':'Sannenzaka Kyoto','17:00':'Hokanji Yasaka Pagoda Kyoto'});
  delete kr['15:30'];delete kr['17:15'];
- const kg=GEO[ky.date];GEO[ky.date]=[[...kg[2].slice(0,2),'Kiyomizu-dera • poranny taras'],kg[1],kg[0],kg[4]];
- kr['09:50'][4]=[1,2];kr['11:35'][4]=[2,1];kr['20:00'][4]=[3,1];
+ const kg=GEO[ky.date];GEO[ky.date]=[[...kg[2].slice(0,2),'Kiyomizu-dera • poranny taras'],kg[1],kg[0],kg[1],[34.9971,135.7814,'16:00 • Sannenzaka','Sannenzaka Kyoto'],[34.9981,135.78084,'Ninenzaka','Ninenzaka Kyoto'],[34.99855,135.77925,'17:00 • Pagoda Yasaka','Hokanji Yasaka Pagoda Kyoto'],kg[4]];
+ kr['09:50'][4]=[1,2];kr['11:35'][4]=[2,1];kr['20:00'][4]=[7,1];
  n.title='Aoniyoshi do Nary, jelenie i Wielki Budda';
  n.lead='Do Nary jedziemy pociągiem turystycznym. Po spacerze wśród jeleni wchodzimy do pawilonu Wielkiego Buddy. Wracamy zwykłym ekspresem Kintetsu.';
  n.chips=['10:15 z hotelu','Aoniyoshi • cel 10:55','Tōdai-ji'];
@@ -49,9 +48,11 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  const nr=routes[n.date];swap(nr,'09:15','10:15');delete nr['09:35'];
  nr['10:55']=['Kintetsu Kyoto Station','Kintetsu-Nara Station','Aoniyoshi','Przejazd z rezerwacją',[0,1],[[36,36],[0,0],[0,0],'Czas od odjazdu do przyjazdu według obecnego rozkładu sobotniego.']];
  STEPX[n.date]={};pins(n,{'10:15':'Kintetsu Kyoto Station','11:45':'Nara Park','12:30':'Todai-ji Daibutsuden','13:50':'Higashimuki Nara','14:50':'Nakatanidou','15:30':'Kintetsu-Nara Station'});
- at(k,'{{koto.start}}')[1]='KOTO • prywatna ceremonia NO4 dla siedmiu osób';
- at(k,'{{koto.start}}')[2]='Cel to wspólna prywatna ceremonia o 11:45, po angielsku. Jeśli wariant NO4 nie będzie dostępny, szukamy siedmiu miejsc na jednej sesji wspólnej.';
- at(k,'{{koto.start}}')[4]='KOTO przesłało odpowiedź i link do rezerwacji. Potwierdźcie wariant, godzinę i cenę przed zakupem.';
+ k.title='Złoty Pawilon, kimona w KOTO i ikebana';
+ k.lead='O 11:20 cała siódemka ma być w KOTO na przebieranie. Po ceremonii i lunchu dzielimy się na dwie grupy.';
+ k.chips=['Start 08:15','KOTO • przybycie 11:20','Kinse • czekamy na odpowiedź'];
+ Object.assign(k.brief,{must:'KOTO o 11:20. Po ceremonii przebranie, lunch i wyjazd trójki o 14:00, jeśli Kinse potwierdzi zajęcia.',cut:'Przy opóźnieniu skracamy przerwę przy pawilonie i rezygnujemy z dodatkowych zakupów.',check:'KOTO przyjęło rezerwację dla 7 osób. Do opłacenia kartą z góry. Kinse • zapytanie wysłane. O 23:59 JST mija termin bezpłatnego anulowania Hanaori.'});
+ pins(k,{'11:20':'Tea Ceremony Koto Kyoto'});
  at(k,'14:00')[2]='Asia, Marcin i Martyna jadą taksówką na ikebanę. Pozostała czwórka może przejść do Kinugasy i obejrzeć ogród skalny Ryōan-ji około 15:00. Powrót taksówką około 16:00.';
  k.tips.push('Czwórka bez warsztatów może też wrócić prosto do hotelu. Spotkanie wszystkich przed kolacją.');
  a.title='Do Tokio, Sensō-ji i pokaz sumo';
@@ -98,6 +99,8 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  at(b,'18:30')[1]='Kolacja urodzinowa Marcela • Itamae Sushi Akasaka';
  at(b,'18:30')[2]='Chcemy zamawiać nigiri z karty. Siedem miejsc obok siebie przy ladzie, z widokiem na pracę szefa, wymaga potwierdzenia. Budżet z napojami dla siódemki około 1 050 zł. Planujemy około 90 minut, do 20:00. Jeśli kolacja się przedłuży, pomijamy Shinjuku i wracamy do hotelu.';
  at(b,'18:30')[4]='Status 27.12.2026 • termin majowy jeszcze niedostępny w kalendarzu. Lokal podaje, że rezerwacje wymagają zestawu. Tabelog dla innej daty udostępniał same miejsca. Przed rezerwacją potwierdźcie zamawianie z karty i 7 sąsiednich miejsc przy ladzie. <a href="tel:+81366597288">+81 3 6659 7288</a> · <a href="https://itamae.co.jp/shop/akasaka/">Restauracja</a> · <a href="https://tabelog.com/en/tokyo/A1308/A130801/13269600/">Tabelog</a> · <a href="https://itamae.co.jp/menu/nigiri_teiban/">Nigiri ze zdjęciami</a>.';
+ b.tips=b.tips.map(t=>t.replace('Dopuszczamy stoliki 4+3.', 'Na urodziny prosimy o siedem miejsc obok siebie.'));
+ b.tips.push('<a href="https://www.hotpepper.jp/strJ004633511/course/">Hot Pepper • rezerwacja bez zestawu (席のみ予約)</a>. Wybór samych miejsc nie gwarantuje miejsc obok siebie przy ladzie. Potwierdźcie je bezpośrednio z lokalem.');
  b.tips.push('Pytanie do obsługi • 2027年5月5日（水・祝）18時30分に、大人4名と子ども3名で、職人さんが握る様子が見えるカウンター席を7名横並びで予約できますか？息子の13歳の誕生日です。コースではなく、当日お好みで注文したいです。予約はいつから可能でしょうか？');
  b.tl.push(['20:00','Opcjonalnie • metro z Akasaka-mitsuke do Shinjuku','Kierujemy się na wschodnią stronę stacji JR Shinjuku.'],
  ['20:40','Shinjuku nocą • kot 3D, neony i Godzilla','Zaczynamy od ekranu Cross Shinjuku Vision. Następnie spacer do Godzilla Road i zdjęcie głowy Godzilli z ulicy. Zostajemy razem na głównych ulicach.'],

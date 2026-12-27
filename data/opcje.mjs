@@ -2,9 +2,9 @@
 // Ceny z oficjalnych stron operatorów, stan 8.12.2026. cost = JPY dla naszej czwórki (2 dorosłych, 12/13 lat, 10 lat); '' = cena nieznana.
 // oc: nasza ocena 1-5 w czterech kryteriach [tylko w Japonii, frajda dla dzieci 10-13, dopasowanie do planu, wartość za cenę]; wagi 3:3:2:2 dają wynik 0-10.
 // slot: opcje z tym samym slotem wykluczają się czasowo. book: teraz | zapytanie | okno.
-export const OPCJE_STAN = '8.12.2026';
+export const OPCJE_STAN = '28.12.2026';
 export const OPCJE_DNI = [
-  {day:'30.04',title:'Kioto • rano Kiyomizu, po południu kimona w Gion',note:'Po odpoczynku o 14:15 jedziemy do Okamoto Yasaka Jinja. Zwrot w tym samym salonie o 17:15.'},
+  {day:'30.04',title:'Kioto • świątynie i spacer do Gion',note:'Po odpoczynku o 15:30 ruszamy do Higashiyamy. Okamoto pozostaje aktywne do anulowania po opłaceniu KOTO.'},
   {day:'1.05',title:'Kioto • wolny wieczór po Narze',note:'Powrót do hotelu około 16:35. Warsztaty po Narze pozostają poza agendą.'},
   {day:'2.05',title:'Kioto • Złoty Pawilon, KOTO i ikebana',note:'Po lunchu Asia, Marcin i Martyna jadą na ikebanę. Pozostałe cztery osoby mają wolne do kolacji.'},
   {day:'3.05',title:'Tokio • Sensō-ji i sumo',note:'Wyjazd o 14:30, główny pawilon o 16:00. Nie dokładamy warsztatów przed sumo.'},
@@ -13,12 +13,12 @@ export const OPCJE_DNI = [
   {day:'6.05',title:'Hakone: ryokan nad jeziorem',note:'Po przyjeździe około 15:30 zostaje czas na kąpiel przed kolacją.'},
 ];
 export const OPCJE = [
-  {id:'kimono-okamoto',oc:[4,3,3,4],day:'30.04',kind:'ceremonia',slot:'3004-pm',def:'tak',book:'zapytanie',cost:19700,tag:'postanowione',
+  {id:'kimono-okamoto',oc:[4,3,3,4],day:'30.04',kind:'ceremonia',slot:'3004-pm',def:'nie',book:'done',cost:19700,tag:'aktywna rezerwacja zapasowa',
    name:'Kimona w Gion',where:'Okamoto Yasaka Jinja',time:'15:00–17:15',
-   desc:'Wybieramy kimona, idziemy na spacer i zdjęcia przy Yasace. Wracamy do tego samego salonu.',
+   desc:'Rezerwacja na 30 kwietnia o 15:00 potwierdzona e-mailem dla siedmiu osób. Do czasu zapłaty za KOTO zachowujemy ją jako zabezpieczenie.',
    price:'kobieta i mężczyzna po 3 980 JPY, dziecko 4 980 JPY (ceny netto, +10% podatku); fryzura 500-1 500 JPY; zwrot w innym sklepie 1 000 JPY od osoby',
-   when:'Zapytać mailem teraz: grupa 7 osób, rozmiary dla dzieci, ostatnia godzina ubierania, dopłaty w Golden Week',
-   impact:'Wyjeżdżamy o 14:15. Trzeba ustalić rozmiary dla dzieci, godzinę zwrotu i cenę.',
+   when:'Anulować wyłącznie po opłaceniu KOTO i zachować odpowiedź salonu.',
+   impact:'W głównym programie jest spacer do Gion. Nie wliczamy drugiego wynajmu do budżetu.',
    link:'https://www.okamoto-kimono-en.com/'},
   {id:'maikoya-kimono-tea',oc:[3,3,2,2],day:'30.04',kind:'ceremonia',slot:'3004-pm',def:'nie',book:'teraz',cost:30800,
    name:'Herbata w kimonie w jednym pakiecie',where:'Maikoya, Gion / Kiyomizu',time:'90 min',
@@ -33,7 +33,7 @@ export const OPCJE = [
    desc:'Doroczny spektakl tańca gejsz i maiko z Gion, grany tylko w kwietniu. 30 kwietnia to ostatni dzień sezonu 2027 i jedyna okazja, żeby zobaczyć prawdziwy występ, a nie pokaz dla turystów.',
    price:'miejsca 5 000 i 7 000 JPY, z herbatą przed spektaklem 8 000 JPY; bilet uczniowski 3 000 JPY (zasady do potwierdzenia)',
    when:'Sprzedaż rusza 6.01.2027 o 10:00 czasu japońskiego (2:00 w Polsce)',
-   impact:'Zastępuje kimono: z hotelu prosto do Gion na 16:30, potem kolacja o 18:30 tuż obok. Godzina siedzenia w ciszy; dla dzieci może być długa.',
+   impact:'Zastępuje spacer: z hotelu prosto do Gion na 16:30, potem kolacja o 18:30 tuż obok. Godzina siedzenia w ciszy; dla dzieci może być długa.',
    link:'https://miyako-odori.jp/english/'},
 
   {id:'wagashi',oc:[4,4,5,4],day:'1.05',kind:'warsztat',slot:'0105-pm',def:'moze',book:'teraz',cost:13200,
@@ -57,18 +57,18 @@ export const OPCJE = [
    when:'Rezerwacja online; teatr jest nieczynny w niedziele i czwartki, więc niedziela 2.05 odpada',
    impact:'Po powrocie z Nary trzeba jechać prosto do teatru. Wyklucza warsztat wagashi.',
    link:'https://www.samurai-kenbu.jp/kyoto/booking/'},
-  {id:'koto',oc:[5,3,5,5],day:'2.05',kind:'ceremonia',slot:'0205-tea',def:'tak',book:'teraz',cost:'{{koto.cena}}',tag:'w planie',
-   name:'Ceremonia herbaty KOTO',where:'Tea Ceremony KOTO, obok Złotego Pawilonu',time:'45 min, sesja {{koto.start}}',
+  {id:'koto',oc:[5,3,5,5],day:'2.05',kind:'ceremonia',slot:'0205-tea',def:'tak',book:'done',cost:'{{koto.cena}}',tag:'do opłacenia',
+   name:'Ceremonia herbaty KOTO',where:'Tea Ceremony KOTO, obok Złotego Pawilonu',time:'11:20 przebieranie, {{koto.start}} planowany początek',
    desc:'Parzenie matchy pod okiem mistrzyni szkoły Urasenke, po angielsku, w małej herbaciarni z polecenia przewodnika.',
-   price:'dorosły 3 300 JPY, dziecko 6-12 lat 2 500 JPY. Kimono na czas ceremonii: dopłata 3 000 JPY od osoby. Sesja prywatna w stylu samurajskim: 7 700 i 4 500 JPY.',
-   when:'Rezerwować teraz: KOTO odpowiedziało 26.11 i przysłało link do rezerwacji. Bezpłatne anulowanie do 2 dni przed sesją wspólną i do 3 dni przed prywatną',
-   impact:'Cel to sesja prywatna NO4 dla całej siódemki. W rezerwie sesja wspólna o tej samej godzinie.',
+   price:'Prywatna sesja 26 400 JPY i stroje 24 000 JPY. Łącznie 50 400 JPY za grupę według minimum 8 dorosłych. Koszt podzielony proporcjonalnie do liczby uczestników.',
+   when:'KOTO przyjęło rezerwację. Do zapłaty z góry kartą przez link z maila.',
+   impact:'Po opłaceniu anulujcie Okamoto. Potwierdźcie czas zakończenia przed lunchem o 13:00.',
    link:'https://teaceremony-kyoto.com/plan-price'},
-  {id:'ikebana',oc:[5,4,4,3],day:'2.05',kind:'warsztat',slot:'0205-pm',def:'tak',book:'zapytanie',cost:'',tag:'w planie',
+  {id:'ikebana',oc:[5,4,4,3],day:'2.05',kind:'warsztat',slot:'0205-pm',def:'tak',book:'sent',cost:'',tag:'czekamy na odpowiedź',
    name:'Ikebana • Asia, Marcin i Martyna',where:'Kioto, proponowany Kinse Ryokan',time:'15:00–17:00 do potwierdzenia',
    desc:'Prywatne zajęcia po angielsku od 10 lat. Każdy układa dwie kompozycje kwiatowe, klasyczną i autorską.',
    price:'Do ustalenia dla trzech osób. Do kosztów naszej rodziny doliczymy udział Martyny.',
-   when:'Zapytanie e-mailem o 2 maja 2027, cenę i dostępność',impact:'Po wspólnym lunchu godzina na przejazd. Pozostali mają wolne do kolacji.',
+   when:'Zapytanie wysłane. W styczniu sprawdzamy cenę i potwierdzenie terminu',impact:'Po wspólnym lunchu godzina na przejazd. Pozostali mają wolne do kolacji.',
    link:'https://kinseinn.com/ikebana'},
   {id:'furoshiki-kinugasa',oc:[4,3,4,3],day:'2.05',kind:'warsztat',slot:'0205-pm',def:'moze',book:'zapytanie',cost:'',
    name:'Pakowanie prezentów w chustę furoshiki: Kinugasa',where:'Kyo-komono Kinugasa, przy Ryōan-ji',time:'do ustalenia',
@@ -130,8 +130,8 @@ export const OPCJE = [
   {id:'sky',oc:[4,4,5,4],day:'4.05',kind:'pokaz',slot:'0405-sky',def:'tak',book:'okno',cost:11400,tag:'postanowione',
    name:'Shibuya Sky • 7 osób o zachodzie słońca',where:'Shibuya Scramble Square, taras na dachu',time:'około 1 h, wejście {{sky.slot}}',
    desc:'Otwarty taras na 229 metrach z widokiem na skrzyżowanie Shibuya, a przy dobrej pogodzie na Fudżi.',
-   price:'od 12 lat 3 400 JPY (wejście po 15:00), dziecko poniżej 12 lat 1 200 JPY w kasie w dniu wizyty',
-   when:'Sprzedaż rusza 19.04.2027 około 17:00 czasu polskiego; sloty o zachodzie znikają w kilka minut',
+   price:'od 12 lat 3 400 JPY (wejście po 15:00), bilet dziecięcy 1 200 JPY w kasie w dniu wizyty. Dotyczy też 12-letnich uczniów szkoły podstawowej. Potwierdźcie status obu chłopców',
+   when:'Planowany start sprzedaży 19.04.2027 około 17:00 czasu polskiego; sloty o zachodzie znikają w kilka minut',
    impact:'Wspólne wejście dla siedmiu osób. Na 14. piętrze spotykamy się o 17:00.',
    link:'atrakcje.html#shibuya-sky'},
 

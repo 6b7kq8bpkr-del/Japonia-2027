@@ -14,7 +14,10 @@ export const POKEMON = {
 };
 
 export function mapModes(date,points){
-  if(date==='2027-05-05')return POKEMON.maps;
+  if(date==='2027-05-05')return [...POKEMON.maps,...POKEMON.maps.map(m=>({
+    id:m.id+'-hotel',label:(m.id==='boys'?'Chłopaki':'Sylwia, Asia i Martyna')+' • po sushi do hotelu',
+    points:[...m.points.slice(0,m.points.indexOf(dinner)+1),[...base.slice(0,2),'Powrót do MIMARU Tokyo Akasaka','MIMARU Tokyo Akasaka']]
+  }))];
   if(date==='2027-05-06')return [
     {id:'local',label:'Na miejscu w Hakone',points:points.slice(1)},
     {id:'arrival',label:'Dojazd z Tokio',points}

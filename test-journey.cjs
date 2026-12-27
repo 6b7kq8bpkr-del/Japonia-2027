@@ -6,14 +6,24 @@ const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=requ
  assert.equal(B.total(B.OUR_HOTELS),500443);
  assert.deepEqual(B.HAKONE.ours,{pass:19500,tickets:10910,saving:206});
  assert.deepEqual(B.HAKONE.other,{pass:18000,tickets:9600,saving:202});
- assert.equal(B.CALC.transport,5268);
+ assert.equal(B.CALC.transport,5329);
  assert.equal(B.CALC.sushiExtra,350);
  const {POKEMON,ITAMAE}=await import('./data/warianty.mjs');
  for(const m of POKEMON.maps)assert.equal(m.points.filter(p=>p[3]===ITAMAE && p[2].includes('18:30')).length,1);
  assert(BOOKINGS.some(x=>x.id==='itamae-7-v1' && x.due==='2027-03-01'));
  const {DP_KOSZTY}=await import('./data/druga-para.mjs');
- assert.equal(DP_KOSZTY.find(x=>x.co.startsWith('Pozostała kolej')).zl,1998);
+ assert.equal(DP_KOSZTY.find(x=>x.co.startsWith('Pozostała kolej')).zl,2051);
  assert(BOOKINGS.some(x=>x.id==='hakone-segments-v2' && x.due==='2027-05-05'));
+ const c=B.CALC;
+ assert.equal(Math.round(B.TICKET.total+c.nights*c.nightRate+c.days*c.foodRate+c.sushiExtra+c.transport+c.attractions+c.extras),44000);
+ const {mapModes}=await import('./data/warianty.mjs');
+ const returns=mapModes('2027-05-05').filter(m=>m.id.endsWith('-hotel'));
+ assert.equal(returns.length,2);
+ for(const m of returns){assert.equal(m.points.at(-2)[3],ITAMAE);assert.match(m.points.at(-1)[2],/MIMARU/);assert(!JSON.stringify(m).includes('Shinjuku'));}
+ assert(BOOKINGS.some(x=>x.id==='okamoto-cancel-after-payment'&&!x.done&&!x.due));
+ assert(BOOKINGS.some(x=>x.id==='koto-pay-v1'&&!x.done));
+ assert(DAYS.find(d=>d.date==='2027-05-02').tl.some(x=>x[0]==='11:20'&&x[3]==='zarezerwowane'));
+ assert(DAYS.find(d=>d.date==='2027-04-30').tl.some(x=>x[0]==='16:00'&&x[1].includes('Ninenzaka')));
  const pairs=[['29.04','n51.odj','n51.przyj'],['3.05','n6.odj','n6.przyj'],['7.05','kodama.odj','kodama.przyj']];
  for(const [date,start,end] of pairs){const row=railRows.find(r=>r[0]===date&&/Nozomi|Kodama/.test(r[2]));assert(row[2].includes(F[start])&&row[2].includes(F[end]));assert.equal(row[3],'done');}
  assert(railRows.find(r=>r[0]==='1.05'&&r[1]==='Kintetsu-Nara → Kioto')[5].includes('16:35'));

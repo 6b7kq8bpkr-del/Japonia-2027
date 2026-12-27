@@ -3,14 +3,13 @@ import {TRIP} from './statusy.mjs';
 export const BOOKINGS = [
   {id:'aoniyoshi-buy-v1',when:'1.04 • 03:30 PL',due:'2027-04-01',what:'Kupić Aoniyoshi na 1 maja • Kioto → Nara',note:'O 03:30 w Polsce (10:30 w Japonii) wybierzcie kurs 10:55. Salon dla 3 osób i dwie pary miejsc Twin. Sprawdźcie potwierdzenia dla całej siódemki. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
   {id:'aoniyoshi-nara-v1',when:'Kontrola w marcu',due:'2027-03-25',what:'Aoniyoshi dla siedmiu osób • 1 maja',note:'Sprawdzić kurs 10:55 z Kioto i termin sprzedaży. Zakup 1 kwietnia to oddzielne zadanie. Przy braku dostępności jedziemy zwykłym ekspresem. https://www.kintetsu.co.jp/foreign/english/aoniyoshi/'},
-  {id:'kimono-yasaka-v1',when:'Przed wyjazdem',what:'Okamoto Yasaka Jinja na 30 kwietnia',note:'Ustalić stroje dla całej grupy, godzinę 15:00 i zwrot w tym samym salonie o 17:15.'},
+  {id:'okamoto-cancel-after-payment',when:'Tylko po opłaceniu KOTO',what:'Anulować Okamoto po potwierdzeniu wpłaty za KOTO',note:'Rezerwacja jest aktywna. Yasaka Jinja, 30 kwietnia o 15:00, siedem osób. Odpowiedzcie w wątku z potwierdzeniem Okamoto dopiero po opłaceniu KOTO. Zaznaczcie wykonanie po otrzymaniu potwierdzenia anulowania.'},
   {
     "id": "koto-mail-v1",
     "done": true,
-    "due": "2026-11-26",
-    "when": "✅ Wysłano 26.11.2026",
-    "what": "KOTO odpowiedziało - rezerwacja nadal do zrobienia",
-    "note": "Mail dotyczy prywatnej ceremonii po angielsku 2.05.2027 o 11:45 lub 13:00 dla 4 dorosłych i 3 dzieci (10, 12 i 12 lat), bez kimona. Pytamy o plan NO4, dostępność, łączną cenę, płatność i anulowanie. To zapytanie, nie potwierdzona rezerwacja. <a href=\"decyzje.html#koto-mail\">Status zapytania</a>."
+    "when": "Potwierdzenie z 28.12.2026",
+    "what": "Rezerwacja KOTO przyjęta dla 7 osób",
+    "note": "2 maja o 11:20 • przebieranie w kimona, potem prywatna ceremonia. Płatność pozostaje osobnym zadaniem."
   },
   {
     "id": "kodama-done-v2",
@@ -31,9 +30,9 @@ export const BOOKINGS = [
   {
     "id": "hanaori-transfer-v5",
     "due": "2027-04-20",
-    "when": "Uzgodnić do 20.04; potwierdzić 6.05 przed 16:00",
+    "when": "Wycena w styczniu, zamówienie do 20.04; potwierdzić 6.05 przed 16:00",
     "what": "Zamówić transfer Hanaori-Odawara na 7.05 o 09:00 dla 7 osób",
-    "note": "Transfer nie jest zarezerwowany. Potrzebne dwa auta albo zamówiony wcześniej dziewięcioosobowy van dla siedmiu osób z bagażem (zwykły minivan mieści najwyżej sześć); szacunek hotelu dotyczył jednego auta. Hotel podał około {{hanaori.taxi}} i możliwe {{hanaori.van}} za wybór typu auta. Potrzebne siedem miejsc pasażerskich i przestrzeń na bagaże, cel Odawara {{odawara.przyj}}. Potwierdźcie cenę, dostępność i warunki anulowania; nie zakładajcie dostępności taxi dopiero po problemie z autobusem."
+    "note": "Transfer nie jest zarezerwowany. W styczniu poproście o pełną wycenę. Potrzebne dwa auta albo zamówiony wcześniej dziewięcioosobowy van dla siedmiu osób z bagażem (zwykły minivan mieści najwyżej sześć); szacunek hotelu dotyczył jednego auta. Hotel podał około {{hanaori.taxi}} i możliwe {{hanaori.van}} za wybór typu auta. Potrzebne siedem miejsc pasażerskich i przestrzeń na bagaże, cel Odawara {{odawara.przyj}}. Potwierdźcie cenę, dostępność i warunki anulowania; nie zakładajcie dostępności taxi dopiero po problemie z autobusem."
   },
   {
     "id": "hanaori-bath-v5",
@@ -44,8 +43,8 @@ export const BOOKINGS = [
   },
   {
     "id": "nasze-platnosci-v1",
-    "due": "2026-12-15",
-    "when": "Do połowy grudnia",
+    "due": "2027-01-08",
+    "when": "Kontrola 8 stycznia",
     "what": "Sprawdzić w Booking daty pobrania płatności za nasze trzy hotele",
     "note": "Potwierdzenia mówią tylko o płatności odroczonej. Druga rodzina ma daty 19.04, 23.04 i 30.04; nasze mogą być podobne. Wpiszcie je do prywatnej zakładki rezerwacji i kalendarza."
   },
@@ -57,20 +56,7 @@ export const BOOKINGS = [
     "what": "Terminy anulowania obu rodzin są w kalendarzu",
     "note": "Terminy anulowania obu rodzin: Kioto 21.04 23:59 JST, Tokio 25.04 23:59 JST, Hanaori 2.05 23:59 JST (16:59 w Polsce). Daty sprawdzono w sześciu potwierdzeniach Booking 26.11.2026. Kalendarz organizatora ma już zdarzenia i przypomnienia tydzień, dzień i dwie godziny wcześniej - nie importujcie ich tam ponownie. Plik terminy.ics służy osobom, które nie mają jeszcze tych zdarzeń. Import nie jest automatyczną synchronizacją."
   },
-  {
-    "id": "ikebana-v1",
-    "when": "Teraz, zapytanie o 2 maja",
-    "what": "Ikebana dla trzech osób • Asia, Marcin i Martyna",
-    "note": "Zapytajcie Kinse Ryokan o 2 maja, 15:00–17:00, język angielski, udział dziecka, koszt i adres. Na 2027 organizator przyjmuje zapytania e-mailem. https://kinseinn.com/ikebana"
-  },
-  {
-    "id": "tea-koto-v4",
-    "from": "2026-11-13",
-    "due": "2027-03-31",
-    "when": "Odpowiedź otrzymana; sprawdzić dostępność teraz",
-    "what": "Zarezerwować KOTO 2.05 na {{koto.start}} dla 7 osób",
-    "note": "Jedna ceremonia dla siedmiu osób, około 45 min, bez dodatkowej kaligrafii i bez całodniowego kimona. Zapytanie o plan prywatny NO4 dla 4 dorosłych i 3 dzieci wysłano 26.11.2026. KOTO odpowiedziało 26.11 (27.11 czasu Japonii), przesłało link do rezerwacji i zasady anulowania. Odpowiedź nie jest rezerwacją; sprawdźcie dostępność, właściwy plan i cenę całej siódemki. Nie wysyłajcie ponownie tego samego zapytania. Sesja wspólna ma w szczycie około 13 miejsc. Na 2.05 Marcel ma jeszcze 12 lat: obecny cennik KOTO 2 × 3300 + 2 × 2500 = {{koto.cena}}; potwierdźcie cenę i dostępność na 2027. Wspólne sesje zaczynają się o {{koto.sesje}}; sesji o 10:30 nie ma. Celujemy w pierwszą."
-  },
+
   {
     "id": "sumo-v3",
     "due": "2027-03-31",
@@ -99,7 +85,7 @@ export const BOOKINGS = [
     "due": "2027-04-19",
     "when": "19.04.2027 około 17:00 PL",
     "what": "Shibuya Sky na 4.05 dla 7 osób",
-    "note": "Siedem biletów na ten sam slot: planistycznie sześć online, bilet Martyny w kasie w dniu wizyty. Na 14. piętrze bądźcie około 17:00. Wyjątek dla 12-letnich uczniów dotyczy zarówno Marcela, jak i Tomasza; ich taryfę potwierdźcie przed zakupem. Według obecnej zasady sprzedaż od 0:00 JST dwa tygodnie przed wejściem. Sloty są 20-minutowe; celem jest {{sky.slot}} (zachód słońca {{sky.zachod}}). Taryfa dorosła obowiązuje od 12 lat (obecnie 3 400 JPY po 15:00), ale zanim kupicie Marcelowi bilet dorosły, sprawdźcie wyjątek dla 12-letnich uczniów szkoły podstawowej: 4.05 ma jeszcze 12 lat. Nie wiemy, czy operator uzna polską szkołę; w razie wątpliwości zapytajcie albo kupcie bilet dorosły. Bilet dla dziecka poniżej 12 lat (1 200 JPY) jest według strony Shibuya Sky sprzedawany tylko w kasie na 14. piętrze w dniu wizyty. Przy biletach kupionych z zagranicy miejcie przy wejściu paszporty. Potwierdźcie te zasady w kwietniu 2027."
+    "note": "Dla siódemki zaplanujcie 4 bilety dorosłe i dziecięcy dla Martyny. Przed zakupem potwierdźcie, czy Marcel i Tomasz jako 12-letni uczniowie polskiej podstawówki kwalifikują się do taryfy dziecięcej. Na 14. piętrze bądźcie około 17:00. Wyjątek dla 12-letnich uczniów dotyczy zarówno Marcela, jak i Tomasza; ich taryfę potwierdźcie przed zakupem. Według obecnej zasady sprzedaż od 0:00 JST dwa tygodnie przed wejściem. Sloty są 20-minutowe; celem jest {{sky.slot}} (zachód słońca {{sky.zachod}}). Taryfa dorosła obowiązuje od 12 lat (obecnie 3 400 JPY po 15:00), ale zanim kupicie Marcelowi bilet dorosły, sprawdźcie wyjątek dla 12-letnich uczniów szkoły podstawowej: 4.05 ma jeszcze 12 lat. Nie wiemy, czy operator uzna polską szkołę; uzyskajcie odpowiedź operatora przed zakupem. Bilet dla dziecka poniżej 12 lat (1 200 JPY) jest według strony Shibuya Sky sprzedawany tylko w kasie na 14. piętrze w dniu wizyty. Przy biletach kupionych z zagranicy miejcie przy wejściu paszporty. Potwierdźcie te zasady w kwietniu 2027."
   },
   {
     "id": "cafe-v7",
@@ -231,10 +217,11 @@ export const DEADLINES = [
     "date": "2027-03-31",
     "label": "do 31 marca",
     "title": "Kontrola rezerwacji • KOTO, sumo i kolacje",
-    "text": "Termin planistyczny: do końca marca kupcie sesję KOTO na 2.05 i bilety na sumo 3.05, zanim Golden Week się wyprzeda. Sprawdźcie ponownie Itamae Sushi na 5 maja, jeśli brakuje potwierdzenia miejsc przy ladzie.",
+    "text": "Sprawdźcie potwierdzenie płatności KOTO, anulowanie Okamoto po wpłacie oraz zakup biletów na sumo 3.05. Sprawdźcie ponownie Itamae Sushi na 5 maja, jeśli brakuje potwierdzenia miejsc przy ladzie.",
     "href": "decyzje.html#do-zalatwienia",
     "id": "attractions-booking",
-    "taskIds": ["tea-koto-v4", "sumo-v3"],
+    "sequence": 7,
+    "taskIds": ["koto-pay-v1", "sumo-v3"],
     "uid": "2027-03-31-2@japonia-2027"
   },
   {
@@ -366,16 +353,7 @@ export const DEADLINES = [
     "id": "hakone-weather",
     "uid": "2027-05-05-12@japonia-2027"
   },
-  {
-    "id": "koto-enquiry",
-    "taskIds": ["koto-mail-v1"],
-    "date": "2026-11-26",
-    "label": "Wysłano 26.11.2026",
-    "title": "KOTO: odpowiedź otrzymana, zakup do wykonania",
-    "text": "KOTO przesłało link rezerwacyjny i zasady anulowania. Sprawdźcie właściwy plan oraz dostępność 2.05 o 11:45 dla siedmiu osób; zakup nie jest potwierdzony.",
-    "alarms": [],
-    "href": "decyzje.html#do-zalatwienia"
-  },
+
   {
     "id": "kodama-purchase-check",
     "taskIds": ["kodama-done-v2"],
@@ -387,9 +365,10 @@ export const DEADLINES = [
   },
   {
     "id": "our-payment-dates",
+    "sequence": 7,
     "taskIds": ["nasze-platnosci-v1"],
-    "date": "2026-12-15",
-    "label": "15.12.2026",
+    "date": "2027-01-08",
+    "label": "8 stycznia • kontrola",
     "title": "Sprawdzić daty płatności naszej rodziny",
     "text": "Sprawdźcie nasze trzy rezerwacje Booking i zapiszcie rzeczywiste daty obciążenia. Nie kopiujemy terminów drugiej rodziny.",
     "href": "decyzje.html#do-zalatwienia"
