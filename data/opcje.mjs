@@ -171,11 +171,11 @@ export const OPCJE = [
    impact:'Zastępuje lunch, ale kosztuje tyle co pokaz sumo.',
    link:'https://tsukiji-cooking.com/'},
 
-  {id:'onsen',oc:[5,3,5,5],day:'6.05',kind:'ceremonia',slot:'0605-onsen',def:'tak',book:'zapytanie',cost:'{{hanaori.bath}}',tag:'w planie',
-   name:'Prywatna łaźnia termalna kashikiri',where:'Hakone Ashinoko Hanaori',time:'40 min, około 17:00',
-   desc:'Zamknięta łaźnia z wodą termalną tylko dla jednej rodziny. Hotel ma dwie, więc obie rodziny mogą kąpać się w tym samym czasie.',
+  {id:'onsen',oc:[5,3,5,5],day:'6.05',kind:'ceremonia',slot:'0605-onsen',def:'tak',book:'done',cost:'{{hanaori.bath}}',tag:'zarezerwowane',
+   name:'Prywatna łaźnia termalna kashikiri',where:'Hakone Ashinoko Hanaori',time:'40 min na rodzinę',
+   desc:'Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45.',
    price:'{{hanaori.bath}} za łaźnię',
-   when:'Zapytać recepcję, kiedy otwiera się zapis dla gości; rezerwacja przed pobytem, bez opłaty za anulowanie',
-   impact:'Kąpiel kończy się co najmniej pół godziny przed kolacją. Bez wolnej łaźni zostaje prywatna wanna przy pokoju, bez wody termalnej.',
+   when:'Oba terminy potwierdzone przez hotel',
+   impact:'W razie opóźnienia skontaktujcie się z hotelem. Cena pozostaje bez zmian.',
    link:'hotele.html'},
 ];

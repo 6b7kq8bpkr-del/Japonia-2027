@@ -59,7 +59,6 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  move('2027-05-06','15:45','15:55');move('2027-05-06','15:30','15:45');
  at('2027-05-06','15:45')[2]='Dotarcie do recepcji około 15:25-15:45; na meldunek i wejście do pokoju rezerwujemy czas do około 16:00. '+at('2027-05-06','15:45')[2];
  at('2027-05-06','15:55')[2]='Potwierdzenie telefoniczne przed 16:00, jeśli jeszcze jesteście w drodze; nie uzależniajcie go od zakończenia meldunku. '+at('2027-05-06','15:55')[2];
- move('2027-05-06','16:30','17:00');at('2027-05-06','17:00')[2]=at('2027-05-06','17:00')[2].replaceAll('16:30','17:00')+' Godzina 17:00 jest propozycją do rezerwacji, nie potwierdzonym terminem. Przy braku dostępności wybierzcie wolny termin pasujący do kolacji albo wannę w pokoju.';
  day('2027-05-06').brief.end='około 20:30';
  day('2027-05-06').brief.focus='Dotrzeć do Hanaori na meldunek około 15:30-16:00 i odpocząć.';
  day('2027-05-06').brief.must='Nocleg i kolacja w Hanaori; meldunek około 15:30-16:00.';
@@ -108,7 +107,6 @@ export function applyTimingCorrections(DAYS, STEPX, routes){
  at('2027-05-06','08:00')[2]+=' Przygotujcie też gotowy lunch do zabrania; po drodze nie będzie czasu na szukanie restauracji.';
  at('2027-05-06','{{metrohakone.odj}}')[2]+=' W czasie jazdy zjedzcie przygotowany lunch, jeśli pozwalają zasady i warunki na pokładzie; bez gorących, intensywnie pachnących potraw. Jeśli nie, zjedzcie po przyjeździe w dozwolonym miejscu na siedząco, wybierzcie późniejszą kolej górską i skróćcie postój w Ōwakudani.';
  text('2027-05-06','13:45','Dotarcie do Ōwakudani i spokojne oglądanie widoków','Przyjazd około 13:35-13:55; do rozpoczęcia zjazdu o 14:40 jest około 45-65 minut na widoki, toaletę i ewentualnie małą przekąskę. Główny lunch przygotowany wcześniej jemy podczas dojazdu, jeśli można. Nie szukamy tu restauracji dla siedmiu osób. Przy kolejkach skracamy postój, chroniąc meldunek i odpoczynek w Hanaori.');
- at('2027-05-06','17:00')[2]=at('2027-05-06','17:00')[2].replace('około 17:00 kąpiel kończy się','kąpiel o 17:00 kończy się około 17:40');
  at('2027-05-07','{{kodama.przyj}}')[2]='Na przesiadkę do NEX jest 70 minut: minimum 30 minut zostawiamy na przejście, bramki i toalety. Z pozostałego zapasu kupujemy jedzenie na wynos, bez restauracji z obsługą. Spokojniejszy posiłek na lotnisku po odprawie i kontroli, jeśli zostanie czas przed boardingiem.';
 
  // Instrukcja dojazdu: te same opisy trafiają na stronę, wydruk i pokaz.

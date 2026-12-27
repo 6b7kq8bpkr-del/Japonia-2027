@@ -68,30 +68,6 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:onsen-booking-window@japonia-2027
-DTSTAMP:20261203T150000Z
-LAST-MODIFIED:20261203T150000Z
-SEQUENCE:5
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Japonia 2027: Hanaori: ustalić otwarcie zapisów na prywatny onsen
-DESCRIPTION:Zapytać o dwie prywatne łaźnie 6.05 o 17:00-17:40. Termin ot
- warcia zapisów nie jest potwierdzony\; rezerwować po jego ustaleniu. Bez
-  rezerwacji zostają wanny przy pokojach. Nie planujemy kąpieli publiczny
- ch z dziećmi. (Zapytać teraz\; kontrola 7.12)
-URL:https://japonia-2027.vercel.app/rezerwacje.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hanaori: ustalić otwarcie zapisów na prywatny onsen
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hanaori: ustalić otwarcie zapisów na prywatny onsen
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:our-payment-dates@japonia-2027
 DTSTAMP:20261203T150000Z
 LAST-MODIFIED:20261203T150000Z
@@ -436,15 +412,14 @@ LAST-MODIFIED:20261203T150000Z
 SEQUENCE:5
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
-SUMMARY:Japonia 2027: Hanaori: zamówić transfer\, opcjonalnie prywatny on
- sen
-DESCRIPTION:Transfer 7.05 o 09:00 dla siedmiu osób z bagażami nadal do za
- mówienia. Prywatne łaźnie 6.05 są opcją\, nie potwierdzoną rezerwacj
- ą. Ustalcie cenę i warunki obu usług. (20.04.2027)
+SUMMARY:Japonia 2027: Hanaori • zamówić transfer
+DESCRIPTION:Sprawdźcie transfer na 7 maja o 09:00 dla siedmiu osób. Hotel
+  potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmi
+ u osób o 19:45. (20.04.2027)
 URL:https://japonia-2027.vercel.app/decyzje.html#do-zalatwienia
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Hanaori: zamówić transfer\, opcjonalnie prywatny onsen
+DESCRIPTION:Hanaori • zamówić transfer
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

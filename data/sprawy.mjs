@@ -37,10 +37,10 @@ export const BOOKINGS = [
   },
   {
     "id": "hanaori-bath-v5",
-    "due": "2027-04-20",
-    "when": "Przed pobytem, jeśli wybieracie wspólny onsen",
-    "what": "Zarezerwować dwie łaźnie kashikiri 6.05 około 17:00, po jednej na rodzinę",
-    "note": "Hanaori ma dwie prywatne łaźnie, więc obie rodziny mogą się kąpać jednocześnie. Według strony hotelu: 40 minut, {{hanaori.bath}} za łaźnię, czynne 15:00-22:00 i rano 7:00-9:30, rezerwacja online tylko dla gości; kiedy otwiera się zapis, trzeba zapytać recepcję (+81 460-83-8739). Bez opłaty za anulowanie według maila hotelu. Kąpiel kończy się co najmniej 30 minut przed kolacją. Na dziś nie planujemy publicznych kąpieli z dziećmi. Bez dostępnego kashikiri korzystamy z prywatnej wanny przy pokoju, bez wody termalnej."
+    "done": true,
+    "when": "Potwierdzone przez hotel",
+    "what": "Hanaori • dwie prywatne kąpiele i kolacja",
+    "note": "Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45."
   },
   {
     "id": "nasze-platnosci-v1",
@@ -422,8 +422,8 @@ export const DEADLINES = [
     "taskIds": ["hanaori-transfer-v5", "hanaori-bath-v5"],
     "date": "2027-04-20",
     "label": "20.04.2027",
-    "title": "Hanaori: zamówić transfer, opcjonalnie prywatny onsen",
-    "text": "Transfer 7.05 o 09:00 dla siedmiu osób z bagażami nadal do zamówienia. Prywatne łaźnie 6.05 są opcją, nie potwierdzoną rezerwacją. Ustalcie cenę i warunki obu usług.",
+    "title": "Hanaori • zamówić transfer",
+    "text": "Sprawdźcie transfer na 7 maja o 09:00 dla siedmiu osób. Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45.",
     "href": "decyzje.html#do-zalatwienia"
   },
   {

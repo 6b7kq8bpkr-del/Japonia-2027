@@ -33,22 +33,6 @@ export const MISSING_BOOKINGS = [
     ]
   },
   {
-    "id": "onsen-booking-window",
-    "taskId": "onsen-window-v1",
-    "taskIds": [
-      "onsen-window-v1"
-    ],
-    "date": "2026-12-07",
-    "label": "Zapytać teraz; kontrola 7.12",
-    "title": "Hanaori: ustalić otwarcie zapisów na prywatny onsen",
-    "text": "Zapytać o dwie prywatne łaźnie 6.05 o 17:00-17:40. Termin otwarcia zapisów nie jest potwierdzony; rezerwować po jego ustaleniu. Bez rezerwacji zostają wanny przy pokojach. Nie planujemy kąpieli publicznych z dziećmi.",
-    "href": "rezerwacje.html",
-    "alarms": [
-      "-P1D",
-      "-PT1H"
-    ]
-  },
-  {
     "id": "sumo-booking-target",
     "taskId": "sumo-v3",
     "taskIds": [

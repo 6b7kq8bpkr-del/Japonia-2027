@@ -568,7 +568,7 @@ function hotelePage(){
   <section>
     <div class="card"><ul class="tips">
       <li><b>Rezerwacje są potwierdzone.</b> Przy ewentualnej zmianie najpierw sprawdźcie dostępność nowego pokoju dla czterech osób i oba terminy anulowania. Pobyt w Kiocie wypada podczas Golden Week.</li>
-      <li>Ryokan w Hakone: Hanaori nad jeziorem Ashi, pokój Deluxe dla 4 osób z prywatną wanną bez wody termalnej, kolacją i śniadaniem. Rodzinny onsen jest osobną, niezarezerwowaną opcją. Bezpłatne anulowanie tylko do 2.05.2027, 23:59 JST.</li>
+      <li>Ryokan w Hakone: Hanaori nad jeziorem Ashi, pokój Deluxe dla 4 osób z prywatną wanną bez wody termalnej, kolacją i śniadaniem. Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45. Bezpłatne anulowanie tylko do 2.05.2027, 23:59 JST.</li>
       <li>Numery potwierdzeń, płatności i rozliczenia: <a href="rezerwacje.html">zakładka prywatna</a>. Terminy anulowania sprawdzajcie dla własnej rodziny.</li>
 
       <li>Adresy dla taksówkarza najlepiej pokazywać z Google Maps po japońsku — kliknięcie zdjęcia hotelu otwiera właściwe miejsce od razu.</li>
@@ -599,19 +599,7 @@ function decyzjePage(){
     '<details><summary>Co z budżetem?</summary><p>Hotele są zarezerwowane w JPY, lecz w potwierdzeniach nie były jeszcze opłacone. Koszt w złotych zależy od płatności i kursu; podatki miejscowe mogą być dodatkowe. Loty są kupione, a ich koszt jest znany: {{bilety.suma}} za cztery e-bilety.</p></details>'+
     '</div></section>'+
     `<section id="koto-mail"><h2 class="stitle">KOTO: odpowiedź otrzymana, rezerwacja do wykonania</h2><p class="lead-p">Zapytanie po angielsku wysłano 26.11.2026 do reservation@teaceremony-kyoto.com. Ceremonia nie jest jeszcze zarezerwowana.</p><p>Poprosiliśmy o prywatną sesję 2.05.2027 o 11:45, ewentualnie 13:00, dla czworga dorosłych i trojga dzieci w wieku 10, 12 i 12 lat, bez wynajmu kimona. Zapytaliśmy o kwalifikację do planu NO4, dostępność, łączną cenę z opłatami, czas trwania, sposób płatności oraz warunki anulowania i zmiany daty.</p><p class="note">KOTO odpowiedziało 26.11 (27.11 czasu Japonii), przesłało link rezerwacyjny oraz zasady anulowania. Następny krok: sprawdzić plan NO4, cenę i dostępność, a następnie kupić sesję dla całej siódemki. Nie wysyłamy ponownie tego samego zapytania.</p></section>`+
-    `<section id="hotel-mail"><h2 class="stitle">Hanaori: propozycja odpowiedzi do hotelu</h2><p class="lead-p">Hotel przedstawił opcje, ale kąpiel termalna i transfer nie są zarezerwowane. Wanna w pokoju nie ma wody termalnej. Poniższy tekst jest propozycją wiadomości, nie został wysłany.</p><details class="card"><summary>Otwórz tekst po angielsku</summary><pre style="white-space:pre-wrap;font:0.875rem/1.6 var(--sans)">Dear Hanaori team,
-
-Thank you very much for your kind and detailed reply. We understand that the open-air bath in our Deluxe room does not use hot-spring water.
-
-Could you please confirm availability for a private family hot-spring bath for four guests on 6 May 2027 at 17:00, for 40 minutes? You previously quoted JPY 3,000 in total. Please confirm the current price and cancellation conditions.
-
-We would also be grateful for your assistance with a taxi or van departing Hanaori at 09:00 on 7 May, aiming to reach Odawara Station by {{odawara.przyj}}. We are four guests with four cabin-size backpacks. Our international flight departs Narita at {{lot.nrt.odlot}}. Please confirm the vehicle capacity, total fare, booking procedure and cancellation deadline, including any fee for requesting a particular vehicle type.
-
-We would appreciate confirmation of these details before proceeding with the additional bookings.
-
-Thank you for your time and assistance.
-Kind regards,
-[imię i nazwisko]</pre></details><p class="note">Orientacyjnie: transfer {{hanaori.taxi}} + ewentualne {{hanaori.van}} za typ auta, kąpiel {{hanaori.bath}}. Razem do około 16 tys. JPY (około 384 zł przy planistycznym kursie 2,40 zł/100 JPY), w ramach rezerwy na transport i dodatki, nie jako opłacone usługi. Cena transferu nie jest gwarantowana.</p></section>`+
+    `<section id="hotel-mail"><h2 class="stitle">Hanaori • potwierdzenie hotelu</h2><p>Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45. Kąpiel {{hanaori.bath}} za rodzinę. Szacunek za transfer {{hanaori.taxi}} plus ewentualne {{hanaori.van}} za typ auta.</p></section>`+
     '<section id="zdjecia"><h2 class="stitle">Zdjęcia: autorzy i licencje</h2><p class="lead-p">Zdjęcia pochodzą z Wikimedia Commons. Część jest poglądowa i nie przedstawia dokładnie miejsca z naszej rezerwacji; podpis mówi o tym wprost.</p>'+creditsList()+'<p class="note">Pozostałe zdjęcia (meczet, dworzec w Tokio, hotele): Wikimedia Commons, licencje CC.</p></section>'+
     '<section><h2 class="stitle">Źródła do ponownego sprawdzenia</h2><div class="linklist"><a href="https://ashinoko-hanaori.orixhotelsandresorts.com/news/10593/" target="_blank" rel="noopener">Hanaori: zmiana shuttle</a><a href="https://www.hakonenavi.jp/international/en/status_information" target="_blank" rel="noopener">Transport Hakone</a><a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener">Shibuya Sky</a><a href="https://www.pokemon-cafe.jp/ja/cafe/news/" target="_blank" rel="noopener">Pokémon Café: NEWS</a><a href="https://www.etihad.com/en/manage/check-in" target="_blank" rel="noopener">Odprawa Etihad</a></div><p class="note">Audyt harmonogramu: 12.11.2026; oferta kąpieli i transferu z odpowiedzi hotelu z 26.09.2026, do ponownego potwierdzenia. Dane pokojów i terminów odwołania z potwierdzeń Booking; dokumenty i numery pozostają prywatne. <a href="loty.html">Historia wyboru lotów</a>.</p></section>'+footer('');
   return shell({title:'Przygotowania i decyzje · Japonia 2027',desc:'Co jeszcze zarezerwować, terminy odwołania hoteli i zasady spokojnej rodzinnej agendy.',prefix:'',active:'decyzje.html',inner,pillsIdx:null});
@@ -1254,7 +1242,7 @@ function niezbednikPage(){
       '<b>Buty zdejmujemy tam, gdzie wskazuje gospodarz lub oznaczenia</b>, szczególnie w tradycyjnych wnętrzach. Nie oznacza to zdejmowania butów na całym terenie świątyni.',
       '<b>W transporcie rozmawiamy cicho</b>, telefon wyciszony, bez rozmów telefonicznych w wagonie. Najpierw pozwalamy wysiąść, potem wchodzimy zgodnie z kolejką; plecak zdejmujemy w tłoku.',
       '<b>Posiłek na siedząco:</b> ekiben pasuje do dalekobieżnego shinkansena; w zatłoczonym metrze nie planujemy jedzenia. Na targu korzystajcie z miejsca wskazanego przez sprzedawcę.',
-      '<b>Kąpiele:</b> na dziś wybieramy wyłącznie prywatne, bez publicznych łaźni z dziećmi. Hanaori Deluxe ma prywatną wannę na świeżym powietrzu, ale bez wody termalnej. Bez dostępnego kashikiri zostaje wanna przy pokoju. Wspólny rodzinny onsen kashikiri wymaga osobnej rezerwacji (propozycja 6.05 około 17:00: dwie łaźnie naraz, po jednej na rodzinę, 40 minut, {{hanaori.bath}} za łaźnię). Nie jest jeszcze zamówiony.'])}
+      '<b>Kąpiele:</b> Hotel potwierdził prywatne kąpiele 6 maja o 17:30 i 18:00. Kolacja dla siedmiu osób o 19:45. Wanna przy pokoju nie ma wody termalnej.'])}
     ${seg('🛍️ Tax-free',[
       '<b>Od 1.11.2026 obowiązuje nowy system zwrotu</b>, więc dotyczy waszego wyjazdu. W sklepie tax-free okazujecie paszport i płacicie kwotę brutto; zwrot następuje po potwierdzeniu wywozu przez urząd celny, zgodnie z procedurą sklepu/operatora.',
       'Zachowajcie towary i dokumenty do kontroli przed wywozem, także przed oddaniem bagażu rejestrowanego. Nie zakładajcie automatycznej wypłaty gotówki na lotnisku. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00019.html" target="_blank" rel="noopener">Oficjalne zasady nowego systemu →</a>',
@@ -1374,7 +1362,7 @@ function atrakcjePage(){
 /* ---- katalog opcji do rozstrzygnięcia ---- */
 function opcjePage(){
   const KIND={ceremonia:'Ceremonie i kimono',warsztat:'Warsztaty',pokaz:'Pokazy i widoki',dzieci:'Dla dzieci'};
-  const BOOK={teraz:'Rezerwacja możliwa teraz',zapytanie:'Wymaga zapytania',okno:'Sprzedaż otworzy się później'};
+  const BOOK={done:'Zarezerwowane',teraz:'Rezerwacja możliwa teraz',zapytanie:'Wymaga zapytania',okno:'Sprzedaż otworzy się później'};
   const esc=s=>String(s).replace(/"/g,'&quot;');
   const num=v=>typeof v==='number'?v:(v===''?'':Number(fill(v).replace(/\D/g,'')));
   const OCL=['Tylko w Japonii','Frajda dla dzieci','Dopasowanie do planu','Wartość za cenę'], OCW=[3,3,2,2];
