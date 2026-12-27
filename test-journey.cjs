@@ -20,10 +20,12 @@ const {F}=require('./lib/facts.cjs'),{railRows}=require('./lib/rail.cjs'),B=requ
   }
  }}
  const step=(date,name)=>DAYS.find(d=>d.date===date).tl.find(r=>r[1].includes(name));
- for(const [date,name] of [['2027-04-30','Kiyomizu-dera'],['2027-05-01','Wielki Budda'],['2027-05-03','Sensō-ji'],['2027-05-04','Nintendo TOKYO'],['2027-05-04','Hachikō'],['2027-05-05','Shinjuku nocą']]){
+ for(const [date,name] of [['2027-04-30','Kiyomizu-dera'],['2027-05-01','Wielki Budda'],['2027-05-03','Sensō-ji'],['2027-05-04','Hachikō'],['2027-05-05','Shinjuku nocą']]){
    const item=step(date,name); assert(item,name); assert.notEqual(item[3],'opcja',name);
  }
  assert.equal(step('2027-05-01','Aoniyoshi')[3],'rezerwacja');
+ assert.equal(step('2027-05-04','Nintendo'),undefined);
+ assert.equal(step('2027-05-04','Czas wolny')[3],'bufor');
  assert.equal(step('2027-05-04','KINTAN')[3],'opcja');
  // Execute the real service worker against isolated in-memory caches, never production.
  const root='https://local.test/';const key=r=>new URL(typeof r==='string'?r:r.url,root).href;

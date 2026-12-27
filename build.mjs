@@ -87,7 +87,7 @@ const DAYPHOTOS = {
 };
 const photo = (k,cap,sizes) => { const z=ZDJECIA[k]; return '<figure><img src="'+small(z.src)+'" srcset="'+small(z.src)+' 760w, '+z.src+' '+z.w+'w" sizes="'+sizes+'" width="'+z.w+'" height="'+z.h+'" alt="'+esc(cap)+'" loading="lazy" decoding="async"><figcaption>'+cap+'</figcaption></figure>'; };
 // zdjęcie w karcie atrakcji: id karty -> klucz zdjęcia
-const CARDIMG = {'nintendo-tokyo':'parco',ikebana:'bamboo',borderless:'shibuya',fushimi:'fushimi',nijo:'nijo','tea-koto':'tea',kinugasa:'furoshiki',nishiki:'nishiki',gion:'yasaka','sushiro-esaka':'sushi','housing-living':'osakamuseum',dotonbori:'dotonbori','osaka-castle':'osakacastle',
+const CARDIMG = {ikebana:'bamboo',borderless:'shibuya',fushimi:'fushimi',nijo:'nijo','tea-koto':'tea',kinugasa:'furoshiki',nishiki:'nishiki',gion:'yasaka','sushiro-esaka':'sushi','housing-living':'osakamuseum',dotonbori:'dotonbori','osaka-castle':'osakacastle',
   'sumo-show':'sumo',sensoji:'sensoji',meiji:'meiji','shibuya-sky':'shibuya',pokemon:'pokemon',akihabara:'akihabara',streetwear:'harajuku','hakone-pass':'romancecar',owakudani:'owakudani',ashi:'ashi',nex:'nex',smartex:'shinkansen',
   kinkakuji:'kinkakuji',arashiyama:'bamboo','nara-park':'deer',todaiji:'todaiji',stopover:'abudhabi',
   mosque:'mosquealley',louvread:'louvre',kiyomizu:'kiyomizu','ramen-koji':'ramen',sensu:'sensu',kura:'kaiten',furoshiki:'furoshiki',kasuga:'kasuga',mochi:'mochi','pokemon-shibuya':'parco',vjw:'narita',takkyubin:'yamato',

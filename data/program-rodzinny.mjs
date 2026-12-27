@@ -66,30 +66,30 @@ export function programRodzinny({DAYS,STEPX,GEO,DAYRAIN,DAYCROWD},routes){
  DAYRAIN[a.date]='Najpierw główny pawilon, później krótki spacer pod zadaszeniami i dojście do klubu sumo.';
  DAYCROWD[a.date]='W świątecznym tłumie trzymamy się razem. Przy opóźnieniu omijamy stragany na Nakamise.';
  swap(routes[a.date],'16:00','14:30');swap(STEPX[a.date],'17:10','15:40');pins(a,{'16:00':'Senso-ji Main Hall','16:55':'Asakusa Sumo Club'});
- s.title='Harajuku, Nintendo TOKYO i Shibuya Sky dla wszystkich';
- s.lead='Marcel z dorosłym na zakupach, pozostała piątka w Meiji Jingū. Po lunchu spotykamy się w Shibui. KINTAN tylko jeśli pasuje do trasy i godziny wejścia do Nintendo.';
- s.chips=['Dwie trasy rano','Nintendo TOKYO • PARCO 6F','Shibuya Sky × 7'];
- s.brief={start:'09:50 Marcel z dorosłym, 10:15 pozostali',end:'około 20:30',focus:'Nintendo TOKYO, Shibuya Crossing, Hachikō i panorama dla wszystkich.',must:'Lunch obowiązkowy, restauracja dowolna. Wyjście do 14:30. Przy kasie Shibuya Sky o 17:00.',cut:'Najpierw KINTAN i dodatkowe sklepy. Lunch zostaje.',check:'Sprawdźcie zasady wejścia do Nintendo TOKYO. W święta sklep może wymagać numerków. Godzina tarasu według kupionych biletów.'};
+ s.title='Harajuku i Shibuya Sky dla wszystkich';
+ s.lead='Marcel z dorosłym na zakupach, pozostała piątka w Meiji Jingū. O 12:45 spotykamy się przy stacji Omotesandō. Po lunchu mamy czas wolny w Shibui.';
+ s.chips=['Dwie trasy rano','Czas wolny w Shibui','Shibuya Sky × 7'];
+ s.brief={start:'09:50 Marcel z dorosłym, 10:15 pozostali',end:'około 20:30',focus:'Shibuya Crossing, Hachikō i panorama dla wszystkich.',must:'Lunch obowiązkowy, restauracja dowolna. Wyjście do 14:30. Przy kasie Shibuya Sky o 17:00.',cut:'Najpierw KINTAN i dodatkowe sklepy. Lunch zostaje.',check:'Godzina tarasu według kupionych biletów.'};
  s.tl=[
- ['09:50','Marcel z dorosłym • metro do Harajuku','Najpierw sprawdźcie komunikat <a href="https://www.nintendo.com/jp/officialstore/index.html">Nintendo TOKYO</a>. Jeśli trzeba odebrać numerki rano, zacznijcie od PARCO zgodnie z zasadami sklepu i skróćcie zakupy.'],
+ ['09:50','Marcel z dorosłym • metro do Harajuku','Jedziemy prosto do Harajuku. Przed rozdzieleniem grup ustalamy wyjście ze stacji Omotesandō na spotkanie o 12:45.'],
  ['10:15','Pozostała piątka • Meiji Jingū','Metro do Harajuku, spacer pod torii i dziedziniec. W drodze na spotkanie odpoczynek przy Mori no Terrace.'],
  ['10:30','WEGO, Supreme, Stüssy i BAPE','Marcel wybiera dwa priorytety. WEGO o 10:30, Supreme od 11:00, potem Stüssy i BAPE, jeśli czas pozwoli. Maksymalnie 15 minut w kolejce.'],
  ['12:45','Spotkanie przy stacji Omotesandō','Uzgadniamy wspólne wyjście ze stacji. Jeśli któraś grupa jest opóźniona, od razu idziemy na prosty lunch w kierunku Shibuyi.'],
- ['13:00','Lunch • KINTAN tylko bez kolizji','Omotesando Yakiniku KINTAN wyłącznie przy dostępnym stoliku dla siedmiu, bez czekania i z wyjściem do 14:30. Jeśli Nintendo przydzieli wcześniejsze wejście, pomijamy grill i jemy w pobliżu PARCO.','opcja'],
- ['14:30','Przejście do Shibuya PARCO','Do 30 minut marszu. Przy wcześniejszym wejściu do Nintendo przesuńcie spacer przed lunch.'],
- ['15:00','Nintendo TOKYO • Shibuya PARCO, 6. piętro','Około 40 minut. Pierwszeństwo ma godzina na numerku. Jeśli wejście do sklepu jest niemożliwe, sprawdzamy ponownie po tarasie bez przesuwania biletów na Shibuya Sky.'],
- ['15:40','Odpoczynek przy PARCO','Napoje, toaleta i chwila na siedząco.','bufor'],
+ ['13:00','Lunch • KINTAN tylko bez kolizji','Omotesando Yakiniku KINTAN wyłącznie przy dostępnym stoliku dla siedmiu, bez czekania i z wyjściem do 14:30. Jeśli trzeba czekać, wybieramy inny lokal po drodze do Shibuyi.','opcja'],
+ ['14:30','Spacer do Shibuyi','Idziemy z Omotesandō w stronę Shibuya Center Gai. Na spacer mamy około 30 minut.'],
+ ['15:00','Czas wolny i odpoczynek w Shibui','Do 16:15 mamy czas na spokojny spacer, napoje i odpoczynek. Przed rozejściem się ustalamy wspólne miejsce zbiórki przy Center Gai.','bufor'],
+
  ['16:15','Spacer w stronę stacji Shibuya','Do skrzyżowania kierujemy się od strony Center Gai.'],
  ['16:30','Shibuya Crossing i pomnik Hachikō','Przechodzimy przez słynne skrzyżowanie w kierunku stacji. Zdjęcie przy Hachikō, potem przejście do Shibuya Scramble Square.'],
  ['17:00','Zbiórka na 14. piętrze Shibuya Scramble Square','Wszyscy razem. Sprawdźcie bilet dziecięcy, dostęp do dachu i przygotujcie się do wejścia.'],
  ...s.tl.slice(-2)];
  s.tips=s.tips.filter(t=>!t.startsWith('Zostajemy przy dwóch'));
  s.links=s.links.filter(l=>l.id!=='pokemon-shibuya');
- s.links.push({id:'nintendo-tokyo',label:'Nintendo TOKYO'});
- DAYCROWD[s.date]='Dzień Zieleni. Przed zakupami sprawdzamy zasady wejścia do Nintendo. Rezygnujemy z KINTAN, jeśli zabiera czas potrzebny na Shibuyę.';
- const sg=GEO[s.date];GEO[s.date]=[sg[0],sg[1],sg[2],[35.6620,139.6987,'Nintendo TOKYO • Shibuya PARCO 6F'],[35.6595,139.7005,'Shibuya Crossing'],[35.6591,139.7006,'Hachikō'],[35.6585,139.7022,'Shibuya Sky']];
- STEPX[s.date]={};pins(s,{'09:50':'Harajuku Station','10:15':'Meiji Jingu','12:45':'Omotesando Station','13:00':'Omotesando Yakiniku KINTAN','15:00':'Nintendo TOKYO Shibuya PARCO','16:15':'Shibuya Scramble Crossing','16:30':'Hachiko Statue Shibuya','17:00':'Shibuya Sky'});
- routes[s.date]={'14:30':['Omotesando Station Tokyo','Shibuya PARCO','Pieszo','Nintendo TOKYO',[],[[0,0],[20,30],[0,0],'W razie wcześniejszej wejściówki przejdźcie do Shibuyi przed lunchem.']]};
+
+ DAYCROWD[s.date]='Dzień Zieleni. Rezygnujemy z KINTAN, jeśli zabiera czas potrzebny na Shibuyę.';
+ const sg=GEO[s.date];GEO[s.date]=[sg[0],sg[1],sg[2],[35.6595,139.7005,'Shibuya Crossing'],[35.6591,139.7006,'Hachikō'],[35.6585,139.7022,'Shibuya Sky']];
+ STEPX[s.date]={};pins(s,{'09:50':'Harajuku Station','10:15':'Meiji Jingu','12:45':'Omotesando Station','13:00':'Omotesando Yakiniku KINTAN','16:15':'Shibuya Scramble Crossing','16:30':'Hachiko Statue Shibuya','17:00':'Shibuya Sky'});
+ routes[s.date]={'14:30':['Omotesando Station Tokyo','Shibuya Center Gai Tokyo','Pieszo','Czas wolny w Shibui',[],[[0,0],[20,30],[0,0],'Przy większym tłoku skracamy czas wolny.']]};
  b.title='Urodziny Marcela • Pokémon Café, teamLab Borderless i Shinjuku';
  b.lead+=' Wieczorem krótki spacer pod neonami Shinjuku.';
  b.brief.end='około 22:00';b.brief.focus+=' Po kolacji Shinjuku.';
